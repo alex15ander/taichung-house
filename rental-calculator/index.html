@@ -614,26 +614,108 @@
       .site-header { padding-top: 12px; }
       body { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
     }
+  
+
+    /* Unified e-card sub-page header (copied from buy knowledge page) */
+    .ecard-header-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+    }
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 8px;
+      background: transparent;
+      border: 0;
+      color: #0F2042;
+      text-align: left;
+    }
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2042;
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #E8E8ED;
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+    }
+    .nav-back-pill:hover {
+      background-color: #DEDEE3;
+    }
+    .header-hero {
+      text-align: left;
+      padding: 8px 0 4px;
+    }
+    .page-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0F2042;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .page-subtitle {
+      font-size: 17px;
+      color: #6E6E73;
+      line-height: 1.4;
+    }
+    @media (max-width: 399px) {
+      .page-title { font-size: 30px; }
+    }
+
   </style>
 </head>
 <body>
+<div class="ecard-header-wrap">
   <header class="site-header">
-    <div class="wrap header-row">
-      <div class="brand">
-        <img class="logo" src="logo.png" width="256" height="256" alt="翔買鶴厝">
-        <div>
-          <div class="brand-name">翔買鶴厝</div>
-          <div class="brand-sub">台中收租投資</div>
-        </div>
-      </div>
-      
+    <nav class="brand-nav-bar" aria-label="導覽">
+      <a href="https://alex15ander.github.io/ecard/#apps" class="brand-nav-link" title="回電子名片小應用分頁">
+        <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+        <span>翔買鶴厝</span>
+      </a>
+      <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+    </nav>
+    <div class="header-hero">
+      <h1 class="page-title">套房租金投報率</h1>
+      <p class="page-subtitle">把總價、租金與貸款條件填進去，即可看到現金回報率，以及毛投報、淨投報與第 1 年現金流。</p>
     </div>
   </header>
+</div>
 
   <main class="wrap">
     <section class="hero">
-      <h1>套房租金投報率試算</h1>
-      <p class="lead">把總價、租金與貸款條件填進去，即可看到現金回報率，以及毛投報、淨投報與第 1 年現金流。</p>
       <div class="example-banner" role="note">
         <span class="banner-mark" aria-hidden="true">!</span>
         <div>頁面上的預設值全部是<strong>範例數字，請改成你的物件</strong>。這些數字不是某區行情、不是保證租金，也不代表銀行會按此成數核貸。改完數字後，結果會立即重算。</div>

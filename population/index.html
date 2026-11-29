@@ -459,23 +459,109 @@
     @media (prefers-reduced-motion: reduce) {
       .segmented-btn, .chip-btn, .period-btn { transition: none; }
     }
+  
+
+    /* Unified e-card sub-page header (copied from buy knowledge page) */
+    .ecard-header-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+    }
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 8px;
+      background: transparent;
+      border: 0;
+      color: #0F2042;
+      text-align: left;
+    }
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2042;
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #E8E8ED;
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+    }
+    .nav-back-pill:hover {
+      background-color: #DEDEE3;
+    }
+    .header-hero {
+      text-align: left;
+      padding: 8px 0 4px;
+    }
+    .page-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0F2042;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .page-subtitle {
+      font-size: 17px;
+      color: #6E6E73;
+      line-height: 1.4;
+    }
+    @media (max-width: 399px) {
+      .page-title { font-size: 30px; }
+    }
+
   </style>
 </head>
 <body data-source="fallback">
 
 <div class="app-container">
 
-  <!-- 頁首 -->
-  <header class="site-header">
-    <div class="header-top-row">
-      <a class="brand-link" href="../" title="回到台中行情頁">
-        <span>翔買鶴厝｜台中買房收租顧問</span>
-      </a>
-    </div>
-    <h1 class="page-title">台灣人口統計</h1>
-    <p class="page-subtitle">看懂哪一區的人口在增加、年輕人多不多</p>
-  </header>
-
+  <div class="ecard-header-wrap">
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a href="https://alex15ander.github.io/ecard/#apps" class="brand-nav-link" title="回電子名片小應用分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">全台／台中人口</h1>
+        <p class="page-subtitle">看懂哪一區的人口在增加、年輕人多不多</p>
+      </div>
+    </header>
+  </div>
+  
   <div class="empty-banner" id="empty-banner" role="status">資料載入中。若一直沒出現數字，請重新整理頁面。</div>
 
   <!-- 篩選卡片 -->
