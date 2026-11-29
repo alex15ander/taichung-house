@@ -105,7 +105,7 @@
 <header class="site-header"><div class="wrap brand">
   <img class="logo" src="logo.png" width="256" height="256" alt="翔買鶴厝">
   <div><div class="brand-name">翔買鶴厝</div><div class="brand-sub">台中收租投資</div></div>
-  <span class="badge">試算 · 資料查證 2026-11-19</span>
+  <span class="badge">試算 · 資料查證 2026-11-29</span>
 </div></header>
 
 <nav class="tabs" aria-label="版本切換"><div class="wrap" role="tablist">
@@ -161,7 +161,7 @@
     <div class="rule s"><h3>社會住宅包租代管（住宅法§23、§22）</h3><ul>
       <li>把住宅交給租屋服務事業「包租」（業者承租轉租）或「代租代管」<a class="src" href="#S2">S2</a><a class="src" href="#S18">S18</a></li>
       <li>租金每屋每月 <strong>15,000 元免稅</strong>；超過部分標準必要費用 <strong>60%</strong> <a class="src" href="#S2">S2</a><a class="src" href="#S4b">S4b</a></li>
-      <li>台中：房屋稅 <strong>1.2%</strong>、地價稅<strong>減徵 80%</strong>（興辦期間）<a class="src" href="#S12">S12</a></li>
+      <li>台中：房屋稅 <strong>1.2%</strong>、地價稅<strong>得按自用稅率 2‰</strong>，實際減免以地方稅務局核定為準 <a class="src" href="#S12">S12</a></li>
       <li>包租時業者付租金給你：單次給付達 2 萬元要扣 2.11% 補充保費 <a class="src" href="#S16">S16</a>；應稅租金扣繳 10%（每次稅額超過 2,000 元才扣，可抵稅）<a class="src" href="#S15">S15</a><a class="src" href="#S4c">S4c</a></li>
     </ul></div>
   </div>
@@ -200,15 +200,15 @@
     <div class="field"><label for="houseCount">全國持有同類非自住住家戶數<span class="unit">戶（含本人、配偶、未成年子女）</span></label><input id="houseCount" type="number" inputmode="numeric" value="1" min="1">
       <details><summary>說明</summary>台中依全國總戶數「全數累進」決定一般房東的房屋稅率；公益出租人、包租代管房屋不計入戶數 <a href="#S11">S11</a>。</details></div>
     <div class="field"><label for="rentStdMode">一般房東是否達租金標準</label><select id="rentStdMode"><option value="auto" selected>自動判斷</option><option value="yes">是（1.5%–2.4%）</option><option value="no">否（3.2%–4.8%）</option></select>
-      <details><summary>說明</summary>自動判斷：申報的租賃所得 ≥ 租金標準（按出租月數比例）即視為達標。實際以地方稅務局核定為準<span class="tbd">待確認</span>。</details></div>
+      <details><summary>說明</summary>自動判斷：申報的租賃所得 ≥ 租金標準（按出租月數比例）即視為達標。實際是否達標以地方稅務局核定為準。</details></div>
     <div class="field"><label for="houseTaxOverride">（選填）一般房東實際房屋稅<span class="unit">元／年，全部戶數合計</span></label><input id="houseTaxOverride" type="number" inputmode="numeric" placeholder="留空＝自動計算"></div>
     <div class="field"><label for="landTaxOverride">（選填）一般房東實際地價稅<span class="unit">元／年，全部戶數合計</span></label><input id="landTaxOverride" type="number" inputmode="numeric" placeholder="留空＝10‰ 估算">
-      <details><summary>說明</summary>若你的地價總額超過累進起點地價，地價稅會更高，請直接填稅單金額；社宅會以此金額減徵 80%。</details></div>
+      <details><summary>說明</summary>若地價總額超過累進起點地價，一般用地稅率會更高，請直接填稅單金額。社宅、公益出租人地價稅得按自用住宅用地稅率（千分之二）試算；若已填稅單金額，本頁直接採用該金額。實際減免以地方稅務局核定為準。</details></div>
   </div></fieldset>
 
   <fieldset><legend>必要費用與所得稅</legend><div class="fields">
     <div class="field"><label for="expenseMode">必要費用計算方式</label><select id="expenseMode"><option value="std" selected>標準費用率（不用單據）</option><option value="item">逐項列舉（核實減除）</option><option value="best">自動擇優（每種身分取費用較高者）</option></select>
-      <details><summary>說明</summary>標準：一般 43%、公益出租人 43%、社宅 60%、一般包租代管 53%/43%。列舉：本頁自動加入各身分的房屋稅、地價稅，再加上你填的其他費用；有免稅額的身分按「應稅租金/全年租金」比例認列 <span class="tbd">比例算法待確認</span>。</details></div>
+      <details><summary>說明</summary>標準：一般 43%、公益出租人 43%、社宅 60%、一般包租代管 53%/43%。列舉：本頁自動加入各身分的房屋稅、地價稅，再加上你填的其他費用。部分出租或未滿一年者，費用可能須合理分攤；有免稅額的身分本頁按「應稅租金/全年租金」比例認列，實際認列以國稅局核定為準。</details></div>
     <div class="field"><label for="itemizedOther">列舉：每戶其他必要費用<span class="unit">元／年（折舊、修理、保險、貸款利息）</span></label><input id="itemizedOther" type="number" inputmode="numeric" value="0" min="0">
       <details><summary>說明</summary>須有單據：折舊依耐用年限、修理費非資本支出、利息限向金融機構借款購屋出租的利息 <a href="#S20">S20</a>。</details></div>
     <div class="field"><label for="otherNet">其他綜合所得淨額<span class="unit">元（扣完免稅額、扣除額後）</span></label><input id="otherNet" type="number" inputmode="numeric" value="800000">
@@ -227,7 +227,7 @@
     </div>
     <div class="mono" id="helperOut"></div>
     <button type="button" id="useHelper" style="padding:8px 14px;border-radius:999px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700">把估算結果填入「其他綜合所得淨額」</button>
-    <p class="note">提醒：基本生活費差額（114 年度每人 213,000 元 <a href="#S9">S9</a>；115 年度<span class="tbd">待確認</span>）、身心障礙、教育學費等未納入；租金所得增加會不會影響基本生活費差額也未模擬。</p>
+    <p class="note">提醒：基本生活費差額（114 年度每人 213,000 元 <a href="#S9">S9</a>；115 年度以財政部公告為準，本頁未代入 115 年度金額）、身心障礙、教育學費等未納入；租金所得增加會不會影響基本生活費差額也未模擬。</p>
   </details>
   </fieldset>
 
@@ -266,9 +266,9 @@
   <details class="fx" open><summary>社會住宅包租代管</summary>
     <ul>
       <li><strong>方式：</strong>包租＝業者向你承租再轉租（包租契約原則 3 年）；代租代管＝業者媒合租客與你簽約並代為管理（第 5 期租期 1–3 年）<a href="#S18">S18</a>。</li>
-      <li><strong>條件（住都中心中央版執行要點）：</strong>租金不得超過市場租金上限（臺中市每月 35,000 元）；一個門牌為一租賃住宅出租，<strong>不得分租</strong>；不得作非居住用途或設立公司登記；建物用途須為住宅類或按住家用稅率課房屋稅；須裝住警器、滅火器，燃氣熱水器需符合安全規定 <a href="#S18">S18</a>。臺中市府版（第 5 期）細節以住宅發展工程處公告為準 <a href="#S19">S19</a><span class="tbd">待確認</span>。</li>
-      <li><strong>補助（中央版）：</strong>修繕獎勵費每處每年依實際修繕金額核計、最長 3 年；公證費臺中三年最高 9,000 元；居家安全相關保險費每屋每年最高 3,500 元 <a href="#S18">S18</a>。修繕獎勵每年上限金額見執行要點附表三 <span class="tbd">待確認</span>。</li>
-      <li><strong>稅：</strong>綜所稅每屋每月 15,000 元免稅、超過部分 60% 必要費用 <a href="#S2">S2</a>；台中房屋稅 1.2%、地價稅減徵 80%，須於起算日翌日起 30 日內向地方稅務局分局申請，逾期自申請當年期適用 <a href="#S12">S12</a>。</li>
+      <li><strong>條件（住都中心中央版執行要點）：</strong>租金不得超過市場租金上限（臺中市每月 35,000 元）；一個門牌為一租賃住宅出租，<strong>不得分租</strong>；不得作非居住用途或設立公司登記；建物用途須為住宅類或按住家用稅率課房屋稅；須裝住警器、滅火器，燃氣熱水器需符合安全規定 <a href="#S18">S18</a>。臺中市第 5 期開發媒合期至 116 年 12 月 31 日；包租由業者與房東簽 3 年約並支付房租，代租代管由業者協助出租、房東與房客簽約。個案請洽臺中市住宅發展工程處 <a href="#S19">S19</a>。</li>
+      <li><strong>補助（中央版）：</strong>第五期修繕獎勵按門牌、實際修繕金額逐年核計，最長三年：包租案一般戶每年最高 1 萬元、三年最高 3 萬元，弱勢戶每年最高 1 萬 5 千元、三年最高 4 萬 5 千元；代租案一般戶每年最高 8 千元、三年最高 2 萬 4 千元，弱勢戶每年最高 1 萬元、三年最高 3 萬元。居家安全相關保險費每屋每年最高 3,500 元；公證費在臺中，每一租賃住宅三年最高不得超過 9,000 元。補助須符合申請期間、文件與核定，不是保證入袋金額 <a href="#S18">S18</a>。</li>
+      <li><strong>稅：</strong>綜所稅每屋每月 15,000 元免稅、超過部分 60% 必要費用 <a href="#S2">S2</a>；台中房屋稅 1.2%、地價稅得按自用住宅用地稅率（千分之二）課徵，實際減免以地方稅務局核定為準。申請期限等程序請向地方稅務局確認 <a href="#S12">S12</a>。</li>
       <li><strong>風險：</strong>租期綁 3 年、租金有上限、不得分租；提前終止可能要按比例追繳修繕補助 <a href="#S18">S18</a>。包租時業者付租金屬「法人給付」，要扣繳與扣補充保費 <a href="#S15">S15</a><a href="#S16">S16</a>。</li>
     </ul></details>
   <details class="fx"><summary>一般房東（以及一般包租代管）</summary>
@@ -287,29 +287,28 @@
 </section>
 
 <section class="card" id="tbd">
-  <h2><span class="step">!</span>待確認事項</h2>
+  <h2><span class="step">!</span>尚須以官方公告或核定為準</h2>
   <ul id="tbdList" class="note">
-    <li>115 年度每人基本生活費：截至 2026-11-19 只看到媒體報導「22 萬元」，未見財政部公告，本頁未使用。</li>
-    <li>115 年度押金設算利率：未查到公告，暫用 114 年度 1.725%。</li>
-    <li>有免稅額的身分改用「列舉費用」時，費用如何在免稅、應稅部分分攤：本頁按應稅租金比例分攤，需向國稅局確認。</li>
-    <li>押金設算收入在公益出租人、社宅身分下可否先扣免稅額：本頁不扣免稅額，直接併入應稅收入並適用該身分的標準費用率（公益 43%、社宅 60%）。</li>
-    <li>社宅包租：二代健保補充保費的費基應該用全額租金，還是扣掉住宅法免稅額後的金額？本頁用全額（手冊寫「未扣除必要損耗及費用」）。</li>
-    <li>台中「包租代管之租賃住宅」房屋稅 2.0%（達租金標準 1.5%）是依地稅局表格的欄位順序解讀的，需向地稅局確認。</li>
-    <li>一般房東「達租金標準」的比較基礎（租賃所得還是租金收入、未滿 12 個月是否按比例）需向地稅局確認。</li>
-    <li>臺中市社宅包租代管第 5 期細節（臺中市府版）：住宅發展工程處頁面從本機無法開啟，需人工查看。</li>
-    <li>房屋稅在年度中途改變身分時的計算期間，本頁一律以全年計。</li>
+    <li>115 年度每人基本生活費：以財政部公告為準，本頁未代入 115 年度金額。</li>
+    <li>115 年度押金設算利率：以財政部後續公告為準；本頁試算暫按 114 年度年息 1.725% 示範，並標明年度。</li>
+    <li>有免稅額的身分改用列舉費用時，部分出租或未滿一年者費用可能須合理分攤。本頁按應稅租金占全年租金的比例認列，實際認列以國稅局核定為準。</li>
+    <li>押金設算收入在公益出租人、社宅身分下，本頁不先扣免稅額，直接併入應稅收入並適用該身分的標準費用率（公益 43%、社宅 60%），實際申報以國稅局核定為準。</li>
+    <li>社宅包租的二代健保補充保費，本頁以全額租金為費基（手冊寫「未扣除必要損耗及費用」），實際以健保署核定為準。</li>
+    <li>台中「包租代管之租賃住宅」房屋稅率，本頁依地稅局表格列示試算；實際稅率以地方稅務局核定為準。</li>
+    <li>一般房東是否「達租金標準」，本頁以申報租賃所得與租金標準比較；實際認定以地方稅務局核定為準。</li>
+    <li>房屋稅在年度中途改變身分時，本頁一律以全年計，實際期間以地方稅務局核定為準。</li>
   </ul>
 </section>
 
 <section class="card" id="sources">
-  <h2>官方來源（查證日期 2026-11-19）</h2>
+  <h2>官方來源（查證日期 2026-11-29）</h2>
   <ol class="srclist" id="srcList"></ol>
 </section>
 </main>
 </div>
 
 <footer class="wrap">
-  <p>本頁<strong>僅供試算與教育參考</strong>，不構成稅務或法律意見。實際稅額以稅捐稽徵機關核定、主管機關認定為準；法規與金額可能變動，資料查證日期 2026-11-19。投資出租有空租、修繕、法規變動等風險，請自行評估。</p>
+  <p>本頁<strong>僅供試算與教育參考</strong>，不構成稅務或法律意見。實際稅額以稅捐稽徵機關核定、主管機關認定為準；法規與金額可能變動，資料查證日期 2026-11-29。投資出租有空租、修繕、法規變動等風險，請自行評估。</p>
   <p>© 翔買鶴厝</p>
 </footer>
 
@@ -319,9 +318,9 @@ var TaxEngine = (function () {
   // ===== 法定參數（每項都對應 SOURCES.md 的來源編號）=====
   var YEARS = {
     "115": { label: "115年度（2026 年所得，2027 年 5 月申報）", exemption: 101000, exemption70: 151500,
-      standard: 136000, salary: 227000, basicLiving: null, /* 115年度基本生活費：待確認 */
+      standard: 136000, salary: 227000, basicLiving: null, /* 115年度基本生活費：以財政部公告為準，本頁未代入 */
       brackets: [[610000, 0.05, 0], [1380000, 0.12, 42700], [2770000, 0.20, 153100], [5190000, 0.30, 430100], [Infinity, 0.40, 949100]],
-      depositRate: 0.01725, depositRateNote: "115年度押金設算利率尚未查到財政部公告，暫用114年度 1.725%（待確認）", src: "S8" },
+      depositRate: 0.01725, depositRateNote: "115年度利率以財政部公告為準；本頁暫按114年度年息1.725%示範，並標明年度", src: "S8" },
     "114": { label: "114年度（2025 年所得，2026 年 5 月申報）", exemption: 97000, exemption70: 145500,
       standard: 131000, salary: 218000, basicLiving: 213000,
       brackets: [[590000, 0.05, 0], [1330000, 0.12, 41300], [2660000, 0.20, 147700], [4980000, 0.30, 413700], [Infinity, 0.40, 911700]],
@@ -335,10 +334,9 @@ var TaxEngine = (function () {
     leaseExempt: 6000, leaseMidCap: 20000, leaseMidRate: 0.53, leaseHighRate: 0.43, // S3 租賃條例§17
     houseRateSelf: 0.012,              // S10 房屋稅條例§5、S11 台中徵收率
     houseRateSocial: 0.012,            // S12 台中自治條例§4
-    houseRateLeaseSingle: 0.020,       // S11 台中：包租代管之租賃住宅單一稅率 2.0%（解讀待確認）
-    houseRateLeaseSingleStd: 0.015,    // S11 同上且出租達租金標準 1.5%（解讀待確認）
+    houseRateLeaseSingle: 0.020,       // S11 台中：包租代管之租賃住宅單一稅率 2.0%（實際以地方稅務局核定為準）
+    houseRateLeaseSingleStd: 0.015,    // S11 同上且出租達租金標準 1.5%（實際以地方稅務局核定為準）
     landBasic: 0.010, landSelf: 0.002, // S13 土地稅法§16、§17
-    socialLandCut: 0.80,               // S12 台中自治條例§4 減徵應納地價稅額 80%
     rentStdLandRate: 0.012, rentStdNew: 0.10, rentStdOld: 0.25, // S14 114年度當地一般租金標準（臺中市）
     withholdRate: 0.10, withholdFreeTax: 2000,   // S15 各類所得扣繳率標準§2、§13
     nhiRate: 0.0211, nhiMin: 20000, nhiMax: 10000000 // S16 健保署實務手冊 115.01 版
@@ -399,8 +397,11 @@ var TaxEngine = (function () {
     var landBase = num(inp.landPrice) * num(inp.landArea) * units;
     var landGeneral = inp.landTaxOverride != null && inp.landTaxOverride !== "" ? num(inp.landTaxOverride) : landBase * R.landBasic;
     o.landBase = landBase;
-    if (type === "charity") { o.landTax = landBase * R.landSelf; o.landRule = "自用住宅用地稅率 2‰"; }
-    else if (type === "social") { o.landTax = landGeneral * (1 - R.socialLandCut); o.landRule = "一般應納地價稅額減徵 80%"; }
+    if (type === "charity") { o.landTax = landBase * R.landSelf; o.landRule = "得按自用住宅用地稅率 2‰，實際減免以地方稅務局核定為準"; }
+    else if (type === "social") {
+      if (inp.landTaxOverride != null && inp.landTaxOverride !== "") { o.landTax = num(inp.landTaxOverride); o.landRule = "使用者輸入之實際地價稅（以地方稅務局核定為準）"; }
+      else { o.landTax = landBase * R.landSelf; o.landRule = "得按自用住宅用地稅率 2‰，實際減免以地方稅務局核定為準"; }
+    }
     else { o.landTax = landGeneral; o.landRule = (inp.landTaxOverride != null && inp.landTaxOverride !== "") ? "使用者輸入之實際地價稅" : "一般用地基本稅率 10‰（未計累進）"; }
 
     // 租金標準（判斷一般房東房屋稅能否用 1.5%~2.4%）
@@ -441,7 +442,7 @@ var TaxEngine = (function () {
       var rq = incomeWith(hv * R.houseRateLeaseSingleStd);
       var lq = rq.income >= o.rentStandard && o.rentStandard > 0;
       o.houseRate = lq ? R.houseRateLeaseSingleStd : R.houseRateLeaseSingle;
-      o.houseTax = hv * o.houseRate; o.houseRule = lq ? "包租代管租賃住宅＋達租金標準 1.5%（解讀待確認）" : "包租代管租賃住宅單一稅率 2.0%（解讀待確認）";
+      o.houseTax = hv * o.houseRate; o.houseRule = lq ? "包租代管租賃住宅＋達租金標準 1.5%（實際以地方稅務局核定為準）" : "包租代管租賃住宅單一稅率 2.0%（實際以地方稅務局核定為準）";
       res = incomeWith(o.houseTax);
     }
     o.expenses = res.exp; o.depositExpense = res.depExp; o.rentalIncome = res.income; o.usedItemized = res.useItem;
@@ -534,14 +535,14 @@ var TaxEngine = (function () {
     ["S9", "財政部公告 113/11/28 台財稅字第11304670610號（114 年度級距）；114 年度基本生活費 213,000（財政部）；押金設算利率 114 年度 1.725%（稅務入口網 1131）", "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030223/ch04/type3/gov30/num16/Eg.htm"],
     ["S10", "房屋稅條例 §5（自住、公益出租人 1.2%；出租達租金標準 1.5%–2.4%；其他非自住 2%–4.8%）", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=5&pcode=G0340102"],
     ["S11", "臺中市政府地方稅務局：房屋稅稅率與臺中市徵收率（113/7/1 起，頁面更新 2026-01-06）", "https://www.tax.taichung.gov.tw/4499/4592/4626/4634/4635/6094/normalPost"],
-    ["S12", "臺中市社會住宅興辦及公益出租人出租房屋優惠地價稅房屋稅自治條例（113/11/15 修正）：§4 包租代管地價稅減徵 80%、房屋稅 1.2%；§5 公益出租人地價稅自用住宅稅率；§7 申請期限", "https://law.taichung.gov.tw/LawContent.aspx?id=GL003339"],
+    ["S12", "臺中市社會住宅興辦及公益出租人出租房屋優惠地價稅房屋稅自治條例；住宅法第 16 條：地方得按自用住宅用地稅率（千分之二）課徵。房屋稅 1.2% 已有臺中市政府地方稅務局說明；地價稅實際減免以地方自治條例及稅務局核定為準（查證 2026-11-29）", "https://law.taichung.gov.tw/LawContent.aspx?id=GL003339"],
     ["S13", "土地稅法 §16（基本稅率 10‰ 與累進）、§17（自用住宅 2‰）", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340096"],
     ["S14", "財政部 115/1/23 台財稅字第11404658190號：114 年度房屋及土地當地一般租金標準（臺中市：新 10%／舊 25%＋公告土地現值 1.2%）", "https://law-out.mof.gov.tw/LawContent.aspx?id=GL011704"],
     ["S15", "各類所得扣繳率標準 §2（租金扣取 10%）、§13（每次應扣稅額不超過 2,000 元免扣繳）", "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=G0340028"],
     ["S16", "健保署《扣取及繳納補充保險費實務手冊》115.01 版：租金單次給付達 20,000 元、費率 2.11%、上限 1,000 萬、費基為未扣除必要費用的租金；同一扣費義務人對同一房東多間合併計算（Q&A）", "https://www.nhi.gov.tw/ch/dl-64814-5f26c2b955c24ebbbbf1479877ecfb7e-1.pdf"],
     ["S17", "內政部國土管理署：公益出租人資格認定作業要點（114/9/11 修正）", "https://www.nlma.gov.tw/ch/legislation/regsearch/6118"],
     ["S18", "國家住宅及都市更新中心：社會住宅包租代管（中央版）第三期至第五期計畫執行要點", "https://www.hurc.org.tw/hurc/docDetail?doc_id=1275&pid=81&uid=132"],
-    ["S19", "臺中市住宅發展工程處：臺中市社會住宅包租代管第5期計畫（本機連線逾時，待人工查看）", "https://thd.taichung.gov.tw/981499/981508/981529/3891515"],
+    ["S19", "臺中市住宅發展工程處：臺中市社會住宅包租代管第 5 期計畫（查證日期 2026-11-29）", "https://thd.taichung.gov.tw/981499/981508/981529/3891515"],
     ["S20", "財政部稅務入口網 1164–1166：列舉折舊、修理費、保險費的文件與條件", "https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/itemized/6qO6MlN"]
   ];
   var $ = function (id) { return document.getElementById(id); };
@@ -626,7 +627,7 @@ var TaxEngine = (function () {
     if (Number(v("rentSocial") || inp.rent) > 35000) w.push("社宅包租代管：臺中市市場租金上限每月 35,000 元，超過不能加入 <a href='#S18'>S18</a>。");
     if (out.charity.rentOverrideIgnored) w.push("「公益出租人月租金」填了 0 或無效數字，已改用一般房東月租 " + fm(inp.rent) + " 元計算；若要另填，請輸入大於 0 的金額。");
     if (out.social.rentOverrideIgnored) w.push("「社宅方案月租金」填了 0 或無效數字，已改用一般房東月租 " + fm(inp.rent) + " 元計算。");
-    if (inp.months < 12) w.push("出租未滿 12 個月：房屋稅、地價稅本頁仍按全年計 <span class='tbd'>待確認</span>。");
+    if (inp.months < 12) w.push("出租未滿 12 個月：房屋稅、地價稅本頁仍按全年計，實際期間以地方稅務局核定為準。");
     if (!inp.houseTaxOverride && out.general.rentStdQualified === false && inp.rentStdMode === "auto") w.push("一般房東租賃所得 " + fm(out.general.rentalIncome) + " 元，低於租金標準 " + fm(out.general.rentStandard) + " 元，所以房屋稅用其他非自住稅率。");
     if (out.social.corpPayer && out.social.withholdPerMonth > 0) w.push("社宅包租：業者每月要先扣繳 " + fm(out.social.withholdPerMonth) + " 元（預繳，申報時抵稅）。");
     $("warnings").innerHTML = w.map(function (x) { return "<p class='warn'>" + x + "</p>"; }).join("");
@@ -650,7 +651,7 @@ var TaxEngine = (function () {
         + "⑥ 增加綜所稅 = 稅額(" + fm(inp.otherNet) + " + " + fm(o.rentalIncome) + ") − 稅額(" + fm(inp.otherNet) + ") = " + fm(o.taxAfter) + " − " + fm(o.taxBefore) + " = " + fm(o.incomeTaxInc) + "\n"
         + "⑦ 房屋稅 = " + (o.houseRate != null ? "評定現值 " + fm(inp.houseValue) + " × " + o.units + " 戶 × " + pct(o.houseRate) : "使用者輸入") + " = " + fm(o.houseTax) + "（" + o.houseRule + "）\n"
         + (t === "general" ? "   租金標準 = (評定現值 × " + (inp.oldHouse ? "25%" : "10%") + " + 公告土地現值 × 面積 × 1.2%) × 戶數 × 月數/12 = " + fm(o.rentStandard) + "\n" : "")
-        + "⑧ 地價稅 = " + (t === "social" ? "一般地價稅 × (1 − 80%)" : (t === "charity" ? "申報地價 " + fm(inp.landPrice) + " × " + inp.landArea + "㎡ × " + o.units + " 戶 × 2‰" : "申報地價 × 面積 × 戶數 × 10‰ 或實際稅單")) + " = " + fm(o.landTax) + "\n"
+        + "⑧ 地價稅 = " + ((t === "social" || t === "charity") ? (inp.landTaxOverride != null && inp.landTaxOverride !== "" ? "使用者輸入之實際地價稅" : "申報地價 " + fm(inp.landPrice) + " × " + inp.landArea + "㎡ × " + o.units + " 戶 × 2‰") : "申報地價 × 面積 × 戶數 × 10‰ 或實際稅單") + " = " + fm(o.landTax) + "\n"
         + "⑨ 補充保費 = " + (o.corpPayer ? "每月給付 " + fm(o.rent * o.units) + (o.rent * o.units >= 20000 ? " ≥ 20,000 → × 2.11% × " + o.months + " 月" : " < 20,000 → 免扣") : "給付人為個人 → 不扣") + " = " + fm(o.nhi) + "\n"
         + "⑩ 全年稅費合計 = ⑥ + ⑦ + ⑧ + ⑨ = " + fm(o.totalTax) + "\n"
         + "   稅後淨租金 = ① − ⑩ = " + fm(o.netRent) + "\n"
