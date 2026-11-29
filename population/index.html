@@ -13,14 +13,14 @@
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <!-- 內嵌備援資料（長表 CSV 格式，產自戶政司官方資料） -->
+  <!-- Official household registration data (bundled) -->
   <script src="data/summary.js"></script>
 
   <style>
     :root {
       --color-bg: #F5F5F7;
       --color-surface: #FFFFFF;
-      --color-ink: #1D1D1F;
+      --color-ink: #0F2042;
       --color-secondary: #6E6E73;
       --color-tertiary: #8E8E93;
       --color-separator: rgba(60, 60, 67, 0.18);
@@ -436,44 +436,7 @@
       text-underline-offset: 2px;
     }
 
-    .cta-card {
-      background: var(--color-surface);
-      border-radius: var(--radius-group);
-      border: none;
-      box-shadow: none;
-      padding: 22px 18px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
 
-    .cta-text {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--color-ink);
-      line-height: 1.4;
-    }
-
-    .linktree-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--color-accent);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 12px 28px;
-      min-height: 48px;
-      border-radius: 12px;
-      transition: background 0.15s ease;
-      width: 100%;
-      max-width: 280px;
-    }
-
-    .linktree-btn:hover { background: var(--color-accent-hover); }
 
     footer.site-footer {
       text-align: center;
@@ -494,7 +457,7 @@
     .empty-banner.is-visible { display: block; }
 
     @media (prefers-reduced-motion: reduce) {
-      .segmented-btn, .chip-btn, .period-btn, .linktree-btn { transition: none; }
+      .segmented-btn, .chip-btn, .period-btn { transition: none; }
     }
   </style>
 </head>
@@ -508,10 +471,6 @@
       <a class="brand-link" href="../" title="回到台中行情頁">
         <span>翔買鶴厝｜台中買房收租顧問</span>
       </a>
-      <span class="data-status-tag" id="data-status-tag">
-        <span class="status-dot"></span>
-        <span id="source-indicator">官方備援資料</span>
-      </span>
     </div>
     <h1 class="page-title">台灣人口統計</h1>
     <p class="page-subtitle">看懂哪一區的人口在增加、年輕人多不多</p>
@@ -641,16 +600,8 @@
     </p>
   </section>
 
-  <!-- 頁尾 CTA -->
-  <section class="cta-card" aria-label="諮詢互動">
-    <p class="cta-text">到 Linktree 尋寶，或私訊告訴我你想要的功能</p>
-    <a class="linktree-btn" href="https://linktr.ee/alex15ander" target="_blank" rel="noopener noreferrer">
-      到 Linktree 尋寶 →
-    </a>
-  </section>
-
   <footer class="site-footer">
-    <p>翔買鶴厝 曾義翔 整理製作</p>
+    <p>翔買鶴厝</p>
   </footer>
 
 </div>
@@ -660,7 +611,7 @@
  * 台灣人口統計網頁小程式核心邏輯
  */
 
-// Google 試算表設定 (若已建立公開試算表，在此填入 ID 與 GID)
+// Optional public spreadsheet; fallback data is used when unset.
 const SHEET_ID = "TODO";
 const GID = "TODO";
 const GOOGLE_SHEET_CSV_URL = (SHEET_ID !== "TODO" && GID !== "TODO")
@@ -1365,7 +1316,6 @@ async function initData() {
       const rows = parseCsv(rawText);
       processLongTableRows(rows);
       document.body.dataset.source = "fallback";
-      document.getElementById("source-indicator").textContent = "內嵌備援資料";
       if (emptyBanner) emptyBanner.classList.remove("is-visible");
       readHash();
       renderRegionChips();
@@ -1392,7 +1342,6 @@ async function initData() {
         if (rows && rows.length > 500) {
           processLongTableRows(rows);
           document.body.dataset.source = "sheet";
-          document.getElementById("source-indicator").textContent = "Google 試算表同步";
           renderRegionChips();
           renderPeriodChips();
           renderApp();
