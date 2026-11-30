@@ -6,6 +6,24 @@
   <title>開價合不合理｜翔買鶴厝</title>
   <meta name="description" content="用台中近一年實價登錄可比成交，看開價落在中位數與中間區間的什麼位置。僅供參考，不是估價。">
   <meta name="theme-color" content="#F5F5F7">
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -26,12 +44,12 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
     }
 
     body {
-      background-color: #F5F5F7;
-      color: #0F2042;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       line-height: 1.5;
       font-size: 16px;
@@ -43,7 +61,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid #0F2042;
+      outline: 2px solid var(--color-focus);
       outline-offset: 2px;
     }
 
@@ -76,7 +94,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       font-size: 17px;
       min-height: 44px;
@@ -87,7 +105,7 @@
       height: 32px;
       border-radius: 8px;
       object-fit: contain;
-      background: #FFFFFF;
+      background: var(--color-surface);
       display: block;
     }
 
@@ -97,8 +115,8 @@
       gap: 4px;
       font-size: 15px;
       font-weight: 500;
-      color: #0F2042;
-      background-color: #E8E8ED;
+      color: var(--color-ink);
+      background-color: var(--color-chip);
       padding: 8px 14px;
       border-radius: 980px;
       text-decoration: none;
@@ -107,7 +125,7 @@
     }
 
     .nav-back-pill:hover {
-      background-color: #DEDEE3;
+      background-color: var(--color-chip-hover);
     }
 
     .header-hero {
@@ -119,23 +137,23 @@
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.2;
       margin-bottom: 8px;
     }
 
     .page-subtitle {
       font-size: 16px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.45;
     }
 
     /* Cards */
     .card {
-      background-color: #FFFFFF;
+      background-color: var(--color-on-accent);
       border-radius: 18px;
       padding: 22px 20px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -144,13 +162,13 @@
     .card-title {
       font-size: 20px;
       font-weight: 700;
-      color: #0F2042;
+      color: var(--color-ink);
       letter-spacing: -0.01em;
     }
 
     /* Instructions Box */
     .instructions-card {
-      background-color: #FFFFFF;
+      background-color: var(--color-on-accent);
       padding: 20px 22px;
     }
 
@@ -160,13 +178,13 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      color: #48484A;
+      color: var(--color-secondary);
       font-size: 15px;
       line-height: 1.6;
     }
 
     .instructions-list li::marker {
-      color: #8E8E93;
+      color: var(--color-tertiary);
     }
 
     /* Form Fields */
@@ -195,11 +213,11 @@
     .form-label {
       font-size: 15px;
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .required-mark {
-      color: #C8102E;
+      color: var(--color-danger);
       margin-left: 2px;
     }
 
@@ -207,10 +225,10 @@
       width: 100%;
       height: 46px;
       padding: 10px 14px;
-      border: 1px solid #D2D2D7;
+      border: 1px solid var(--color-track);
       border-radius: 12px;
-      background-color: #FFFFFF;
-      color: #0F2042;
+      background-color: var(--color-on-accent);
+      color: var(--color-ink);
       font-size: 16px;
       font-family: inherit;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -238,14 +256,14 @@
     }
 
     .form-select:focus, .form-input:focus {
-      border-color: #0F2042;
+      border-color: var(--color-accent);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(15, 32, 66, 0.12);
+      box-shadow: 0 0 0 3px var(--color-separator);
     }
 
     .field-hint {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.5;
       margin-top: 2px;
     }
@@ -264,7 +282,7 @@
       position: absolute;
       right: 14px;
       font-size: 14px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       pointer-events: none;
       font-weight: 500;
     }
@@ -274,8 +292,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: #0F2042;
-      color: #FFFFFF;
+      background-color: var(--color-accent);
+      color: var(--color-on-accent);
       font-size: 16px;
       font-weight: 600;
       padding: 13px 24px;
@@ -288,11 +306,11 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      background-color: #1A346B;
+      background-color: var(--color-accent-hover);
     }
 
     .btn-primary:active:not(:disabled) {
-      background-color: #0A1630;
+      background-color: var(--color-accent);
     }
 
     .btn-primary:disabled {
@@ -315,13 +333,13 @@
     }
 
     .status-loading {
-      color: #6E6E73;
+      color: var(--color-secondary);
     }
 
     .status-error {
-      color: #C8102E;
-      background-color: #FDF1F2;
-      border: 1px solid #F5C6CB;
+      color: var(--color-danger);
+      background-color: var(--color-danger-bg);
+      border: 1px solid var(--color-danger-bg);
       border-radius: 10px;
       padding: 10px 14px;
       width: 100%;
@@ -330,7 +348,7 @@
     /* Segmented Control */
     .segmented-control {
       display: flex;
-      background-color: #E8E8ED;
+      background-color: var(--color-chip);
       padding: 4px;
       border-radius: 12px;
       gap: 4px;
@@ -358,7 +376,7 @@
       padding: 6px 12px;
       font-size: 15px;
       font-weight: 500;
-      color: #6E6E73;
+      color: var(--color-secondary);
       border-radius: 9px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -366,20 +384,20 @@
     }
 
     .segmented-item input[type="radio"]:checked + label {
-      background-color: #FFFFFF;
-      color: #0F2042;
+      background-color: var(--color-on-accent);
+      color: var(--color-ink);
       font-weight: 600;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
     .segmented-item input[type="radio"]:focus-visible + label {
-      outline: 2px solid #0F2042;
+      outline: 2px solid var(--color-focus);
     }
 
     /* Summary Stats Grid */
     .data-period-line {
       font-size: 14px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       margin-bottom: -4px;
     }
 
@@ -397,7 +415,7 @@
     }
 
     .stat-card {
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
       border-radius: 14px;
       padding: 14px 16px;
       display: flex;
@@ -408,14 +426,14 @@
 
     .stat-label {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       font-weight: 500;
     }
 
     .stat-value-wrap {
       font-size: 20px;
       font-weight: 700;
-      color: #0F2042;
+      color: var(--color-ink);
       display: flex;
       align-items: baseline;
       gap: 4px;
@@ -425,44 +443,44 @@
     .stat-unit {
       font-size: 13px;
       font-weight: 500;
-      color: #6E6E73;
+      color: var(--color-secondary);
     }
 
     .notice-box {
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
       border-radius: 12px;
       padding: 14px 16px;
       font-size: 15px;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.5;
     }
 
     .warning-note {
       font-size: 13px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       margin-top: -6px;
     }
 
     /* Converted Unit Preview */
     .converted-preview {
       font-size: 14px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       padding: 8px 12px;
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
       border-radius: 10px;
       align-self: flex-start;
       width: 100%;
     }
 
     .converted-preview strong {
-      color: #0F2042;
+      color: var(--color-ink);
       font-size: 16px;
     }
 
     /* Verdict Card */
     .verdict-card {
-      background-color: #FFFFFF;
-      border: 1.5px solid #E5E5EA;
+      background-color: var(--color-on-accent);
+      border: 1.5px solid var(--color-track);
       border-radius: 16px;
       padding: 20px 18px;
       display: flex;
@@ -484,20 +502,20 @@
     }
 
     .verdict-low .verdict-title {
-      color: #1E6091;
+      color: var(--color-verdict-low);
     }
 
     .verdict-fair .verdict-title {
-      color: #1A7A48;
+      color: var(--color-ok);
     }
 
     .verdict-high .verdict-title {
-      color: #A33A00;
+      color: var(--color-verdict-high);
     }
 
     .verdict-desc {
       font-size: 15px;
-      color: #48484A;
+      color: var(--color-secondary);
       line-height: 1.5;
     }
 
@@ -506,9 +524,9 @@
       flex-direction: column;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid #E5E5EA;
+      border-top: 1px solid var(--color-track);
       font-size: 14px;
-      color: #6E6E73;
+      color: var(--color-secondary);
     }
 
     .verdict-comparison-row {
@@ -519,7 +537,7 @@
 
     .verdict-comparison-val {
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     /* Comps Table */
@@ -527,9 +545,9 @@
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid #E5E5EA;
+      border: 1px solid var(--color-track);
       border-radius: 12px;
-      background: #FFFFFF;
+      background: var(--color-surface);
     }
 
     .comps-table {
@@ -543,7 +561,7 @@
     .comps-table th,
     .comps-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid #E5E5EA;
+      border-bottom: 1px solid var(--color-track);
       text-align: right;
     }
 
@@ -552,20 +570,20 @@
       position: sticky;
       left: 0;
       text-align: left;
-      background-color: #FFFFFF;
-      border-right: 1px solid #E5E5EA;
+      background-color: var(--color-on-accent);
+      border-right: 1px solid var(--color-track);
       z-index: 1;
     }
 
     .comps-table thead th {
-      background-color: #F5F5F7;
-      color: #6E6E73;
+      background-color: var(--color-bg);
+      color: var(--color-secondary);
       font-weight: 600;
       font-size: 13px;
     }
 
     .comps-table thead th:first-child {
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
       z-index: 2;
     }
 
@@ -574,50 +592,50 @@
     }
 
     .comps-table tbody tr:hover td {
-      background-color: #F9F9FB;
+      background-color: var(--color-row-hover);
     }
 
     .comps-table tbody tr:hover td:first-child {
-      background-color: #F9F9FB;
+      background-color: var(--color-row-hover);
     }
 
     .table-note {
       font-size: 13px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       line-height: 1.5;
     }
 
     .table-note a {
-      color: #0F2042;
+      color: var(--color-ink);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
     .table-note a:hover {
-      color: #1A346B;
+      color: var(--color-accent-hover);
     }
 
     /* Footer */
     .site-footer {
       padding: 24px 4px 16px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       font-size: 13px;
       line-height: 1.7;
       text-align: left;
     }
 
     .site-footer a {
-      color: #6E6E73;
+      color: var(--color-secondary);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
     .site-footer a:hover {
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .footer-brand {
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       margin-left: 4px;
     }
@@ -639,7 +657,13 @@
           <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
           <span>翔買鶴厝</span>
         </a>
-        <a href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill" id="nav-back-pill">‹ 回買房</a>
+        <div class="brand-nav-actions">
+          <a href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill" id="nav-back-pill">‹ 回買房</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          </button>
+        </div>
       </nav>
       <div class="header-hero">
         <h1 class="page-title">開價合不合理</h1>
@@ -1395,6 +1419,7 @@
   </script>
 
   <!-- GoatCounter（原文） -->
+  <script src="../assets/theme.js"></script>
   <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

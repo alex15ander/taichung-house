@@ -1,0 +1,248 @@
+/* Shared light/dark palette for 翔買鶴厝 knowledge pages. Homepage keeps its own copy. */
+:root,
+html[data-theme="light"] {
+  --color-bg: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F2042;
+  --color-secondary: #6E6E73;
+  --color-tertiary: #8E8E93;
+  --color-separator: rgba(60, 60, 67, 0.12);
+  --color-accent: #0F2042;
+  --color-accent-hover: #1E3A6E;
+  --color-accent-soft: #E8ECF4;
+  --color-on-accent: #FFFFFF;
+  --color-chip: #E8E8ED;
+  --color-chip-hover: #DEDEE3;
+  --color-track: #E5E5EA;
+  --color-chevron: #C7C7CC;
+  --color-focus: #0F2042;
+  --color-local: #1F6B57;
+  --color-local-soft: #E3F1EC;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-sticky: 4px 0 8px rgba(15, 32, 66, 0.08);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #000000;
+  --color-surface: #2C2C2E;
+  --color-ink: #F5F5F7;
+  --color-secondary: #A8A8AE;
+  --color-tertiary: #AEAEB2;
+  --color-separator: rgba(235, 235, 245, 0.18);
+  --color-accent: #7EB6FF;
+  --color-accent-hover: #A8CFFF;
+  --color-accent-soft: #1A2F4A;
+  --color-on-accent: #000000;
+  --color-chip: #3A3A3C;
+  --color-chip-hover: #48484A;
+  --color-track: #3A3A3C;
+  --color-chevron: #8E8E93;
+  --color-focus: #7EB6FF;
+  --color-local: #6ED4B0;
+  --color-local-soft: #14332A;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-sticky: 4px 0 8px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --color-bg: #000000;
+    --color-surface: #2C2C2E;
+    --color-ink: #F5F5F7;
+    --color-secondary: #A8A8AE;
+    --color-tertiary: #AEAEB2;
+    --color-separator: rgba(235, 235, 245, 0.18);
+    --color-accent: #7EB6FF;
+    --color-accent-hover: #A8CFFF;
+    --color-accent-soft: #1A2F4A;
+    --color-on-accent: #000000;
+    --color-chip: #3A3A3C;
+    --color-chip-hover: #48484A;
+    --color-track: #3A3A3C;
+    --color-chevron: #8E8E93;
+    --color-focus: #7EB6FF;
+    --color-local: #6ED4B0;
+    --color-local-soft: #14332A;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.55);
+    --shadow-sticky: 4px 0 8px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+
+.brand-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-chip);
+}
+
+.theme-icon {
+  display: none;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .theme-icon-moon,
+html:not([data-theme]) .theme-icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-icon-moon { display: none; }
+  html:not([data-theme]) .theme-icon-sun { display: block; }
+}
+
+/* Semantic / chart / form tokens used by 小應用 pages */
+:root,
+html[data-theme="light"] {
+  --color-ok: #1A7A48;
+  --color-ok-bg: #E6F3EC;
+  --color-warn: #8A6A1A;
+  --color-warn-bg: #F6EDD6;
+  --color-danger: #C8102E;
+  --color-danger-bg: #F8E8EA;
+  --color-warning-text: #92400E;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-male: #3B6AE0;
+  --color-female: #E11D48;
+  --color-female-hot: #C9344C;
+  --color-verdict-low: #1E6091;
+  --color-verdict-fair: #1A7A48;
+  --color-verdict-high: #A33A00;
+  --color-row-hover: #F9F9FB;
+  --color-input-border: #E5E5EA;
+  --color-chart-grid: #F1F5F9;
+  --color-chart-tick: #64748B;
+  --color-chart-line: #2563EB;
+  --color-chart-line-fill: rgba(37, 99, 235, 0.08);
+  --color-chart-bar: rgba(203, 213, 225, 0.75);
+  --color-chart-bar-hover: rgba(148, 163, 184, 0.9);
+  --color-tooltip-bg: rgba(15, 23, 42, 0.92);
+  --color-flag-blue-bg: #E3F2FD;
+  --color-flag-blue: #0D47A1;
+  --color-flag-orange-bg: #FFF3E0;
+  --color-flag-orange: #E65100;
+  --color-flag-green-bg: #E8F5E9;
+  --color-flag-green: #1B5E20;
+  --color-flag-purple-bg: #F3E5F5;
+  --color-flag-purple: #4A148C;
+  --color-line-green: #06C755;
+  --color-dock-bg: rgba(255, 255, 255, 0.92);
+  --color-table-head-bg: #1a1a1a;
+  --color-table-head-text: #F7F1E3;
+  --color-table-head-c: #5b4a1f;
+  --color-table-head-l: #3d3d3d;
+}
+
+html[data-theme="dark"] {
+  --color-ok: #6ED4B0;
+  --color-ok-bg: #14332A;
+  --color-warn: #E6C36A;
+  --color-warn-bg: #2C2410;
+  --color-danger: #FF8A96;
+  --color-danger-bg: #3A1518;
+  --color-warning-text: #F5D78A;
+  --color-warning-bg: #2C2410;
+  --color-warning-border: #8A6A1A;
+  --color-male: #7EA0FF;
+  --color-female: #FF6B8A;
+  --color-female-hot: #FF6B8A;
+  --color-verdict-low: #7EB6FF;
+  --color-verdict-fair: #6ED4B0;
+  --color-verdict-high: #FFB086;
+  --color-row-hover: #3A3A3C;
+  --color-input-border: #3A3A3C;
+  --color-chart-grid: rgba(235, 235, 245, 0.12);
+  --color-chart-tick: #A1A1A6;
+  --color-chart-line: #7EB6FF;
+  --color-chart-line-fill: rgba(126, 182, 255, 0.16);
+  --color-chart-bar: rgba(126, 182, 255, 0.28);
+  --color-chart-bar-hover: rgba(168, 207, 255, 0.45);
+  --color-tooltip-bg: rgba(44, 44, 46, 0.96);
+  --color-flag-blue-bg: #1A2F4A;
+  --color-flag-blue: #7EB6FF;
+  --color-flag-orange-bg: #3A2A12;
+  --color-flag-orange: #FFB086;
+  --color-flag-green-bg: #14332A;
+  --color-flag-green: #6ED4B0;
+  --color-flag-purple-bg: #2A1A3A;
+  --color-flag-purple: #C9A0FF;
+  --color-line-green: #06C755;
+  --color-dock-bg: rgba(28, 28, 30, 0.92);
+  --color-table-head-bg: #1C1C1E;
+  --color-table-head-text: #F5F5F7;
+  --color-table-head-c: #5C4A1F;
+  --color-table-head-l: #3A3A3C;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --color-ok: #6ED4B0;
+    --color-ok-bg: #14332A;
+    --color-warn: #E6C36A;
+    --color-warn-bg: #2C2410;
+    --color-danger: #FF8A96;
+    --color-danger-bg: #3A1518;
+    --color-warning-text: #F5D78A;
+    --color-warning-bg: #2C2410;
+    --color-warning-border: #8A6A1A;
+    --color-male: #7EA0FF;
+    --color-female: #FF6B8A;
+    --color-female-hot: #FF6B8A;
+    --color-verdict-low: #7EB6FF;
+    --color-verdict-fair: #6ED4B0;
+    --color-verdict-high: #FFB086;
+    --color-row-hover: #3A3A3C;
+    --color-input-border: #3A3A3C;
+    --color-chart-grid: rgba(235, 235, 245, 0.12);
+    --color-chart-tick: #A1A1A6;
+    --color-chart-line: #7EB6FF;
+    --color-chart-line-fill: rgba(126, 182, 255, 0.16);
+    --color-chart-bar: rgba(126, 182, 255, 0.28);
+    --color-chart-bar-hover: rgba(168, 207, 255, 0.45);
+    --color-tooltip-bg: rgba(44, 44, 46, 0.96);
+    --color-flag-blue-bg: #1A2F4A;
+    --color-flag-blue: #7EB6FF;
+    --color-flag-orange-bg: #3A2A12;
+    --color-flag-orange: #FFB086;
+    --color-flag-green-bg: #14332A;
+    --color-flag-green: #6ED4B0;
+    --color-flag-purple-bg: #2A1A3A;
+    --color-flag-purple: #C9A0FF;
+    --color-line-green: #06C755;
+    --color-dock-bg: rgba(28, 28, 30, 0.92);
+  --color-table-head-bg: #1C1C1E;
+    --color-table-head-text: #F5F5F7;
+    --color-table-head-c: #5C4A1F;
+    --color-table-head-l: #3A3A3C;
+  }
+}

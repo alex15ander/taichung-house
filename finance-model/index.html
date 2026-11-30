@@ -4,6 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5F5F7">
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <meta name="description" content="翔買鶴厝買房收租財務模型計算機。依毛投報率、貸款成數、利率與管銷，即時比較毛投報率與現金投報率（現金回報率），並檢視貸款槓桿效應。試算僅供參考，不構成投資建議。">
   <title>買房收租財務模型計算機｜毛投報 vs 現金投報｜翔買鶴厝</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -19,37 +37,37 @@
   <meta name="twitter:image" content="https://alex15ander.github.io/taichung-house/finance-model/logo.png">
   <style>
     :root {
-      --bg: #F5F5F7;
-      --bg-deep: #E8E8ED;
-      --paper: #FFFFFF;
-      --ink: #0F2042;
-      --ink-soft: #3A4458;
-      --muted: #6E6E73;
-      --hair: rgba(60, 60, 67, 0.12);
-      --brand: #0F2042;
-      --brand-deep: #1E3A6E;
-      --gold: #0F2042;
-      --gold-soft: #6E6E73;
-      --gold-wash: #EEEEF0;
-      --header-bg: #F5F5F7;
-      --header-text: #0F2042;
-      --ok: #1A7A48;
-      --ok-bg: #E6F3EC;
-      --warn: #8A6A1A;
-      --warn-bg: #F6EDD6;
-      --danger: #C8102E;
-      --danger-bg: #F8E8EA;
-      --line: #06C755;
+      --bg: var(--color-bg);
+      --bg-deep: var(--color-chip);
+      --paper: var(--color-surface);
+      --ink: var(--color-ink);
+      --ink-soft: var(--color-secondary);
+      --muted: var(--color-secondary);
+      --hair: var(--color-separator);
+      --brand: var(--color-accent);
+      --brand-deep: var(--color-accent-hover);
+      --gold: var(--color-accent);
+      --gold-soft: var(--color-secondary);
+      --gold-wash: var(--color-chip);
+      --header-bg: var(--color-bg);
+      --header-text: var(--color-ink);
+      --ok: var(--color-ok);
+      --ok-bg: var(--color-ok-bg);
+      --warn: var(--color-warn);
+      --warn-bg: var(--color-warn-bg);
+      --danger: var(--color-danger);
+      --danger-bg: var(--color-danger-bg);
+      --line: var(--color-line-green);
       --line-dark: #05A84B;
-      --blue: #2563eb;
-      --blue-soft: #e8f0fe;
-      --purple: #7c3aed;
-      --purple-soft: #f3e8ff;
-      --amber: #d97706;
-      --amber-bg: #fff6e5;
-      --rose: #e11d48;
-      --rose-bg: #F8E8EA;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      --blue: var(--color-chart-line);
+      --blue-soft: var(--color-accent-soft);
+      --purple: #C9A0FF;
+      --purple-soft: var(--color-flag-purple-bg);
+      --amber: #f59e0b;
+      --amber-bg: var(--color-warn-bg);
+      --rose: var(--color-danger);
+      --rose-bg: var(--color-danger-bg);
+      --shadow: var(--shadow-card);
       --radius: 18px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       --serif: "Noto Serif CJK TC", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -99,7 +117,7 @@
       border-radius: 50%;
       border: 1px solid var(--gold);
       box-shadow: 0 0 0 2px rgba(15, 32, 66, 0.12);
-      background: #0F2042;
+      background: var(--color-ink);
       object-fit: cover;
     }
     .brand-name {
@@ -173,7 +191,7 @@
     }
     .mode-btn.is-active {
       background: var(--blue);
-      color: #fff;
+      color: var(--color-on-accent);
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
 
@@ -189,7 +207,7 @@
     .impact-banner.is-positive { border-color: rgba(26, 122, 72, 0.35); background: var(--ok-bg); }
     .impact-banner.is-rose { border-color: rgba(200, 16, 46, 0.3); background: var(--rose-bg); }
     .impact-banner.is-amber { border-color: rgba(217, 119, 6, 0.4); background: var(--amber-bg); }
-    .impact-banner.is-gray { border-color: var(--hair); background: #f4f1ea; }
+    .impact-banner.is-gray { border-color: var(--hair); background: var(--color-chip); }
     .impact-flow {
       display: flex;
       flex-wrap: wrap;
@@ -198,7 +216,7 @@
     }
     .metric {
       flex: 1 1 140px;
-      background: #fff;
+      background: var(--paper, var(--color-surface));
       border: 1px solid var(--hair);
       border-radius: 12px;
       padding: 10px 12px;
@@ -228,8 +246,8 @@
     .metric-ltv .metric-value { color: var(--blue); }
     .metric-coc {
       flex: 1 1 180px;
-      background: #fff;
-      border-color: #ddd0f5;
+      background: var(--paper, var(--color-surface));
+      border-color: var(--color-flag-purple);
     }
     .metric-coc .metric-value {
       font-size: clamp(28px, 8vw, 40px);
@@ -250,14 +268,14 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      background: #eee;
+      background: var(--color-chip);
       color: var(--ink-soft);
       line-height: 1.4;
     }
-    .verdict.is-positive { background: #d8f3e4; color: #145c36; }
-    .verdict.is-rose { background: var(--danger-bg); color: #8a0d1f; }
-    .verdict.is-amber { background: #fde68a; color: #92400e; border: 1px solid #f5b942; }
-    .verdict.is-gray { background: #e8e4dc; color: #444; }
+    .verdict.is-positive { background: var(--color-ok-bg); color: var(--color-ok); }
+    .verdict.is-rose { background: var(--danger-bg); color: var(--color-danger); }
+    .verdict.is-amber { background: var(--color-warning-border); color: var(--color-warning-text); border: 1px solid var(--color-warning-border); }
+    .verdict.is-gray { background: var(--color-chip); color: var(--color-secondary); }
     .banner-detail {
       margin: 6px 0 0;
       font-size: 13px;
@@ -351,9 +369,9 @@
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
-      border: 1px solid #d7c8ae;
+      border: 1px solid var(--color-input-border);
       border-radius: 10px;
-      background: #fff;
+      background: var(--paper, var(--color-surface));
       font-size: 16px;
       font-variant-numeric: tabular-nums;
     }
@@ -392,15 +410,15 @@
       margin-right: 4px;
       vertical-align: middle;
     }
-    .legend i.dot-blue { background: #2563eb; }
-    .legend i.dot-gray { background: #94a3b8; border-radius: 0; height: 3px; width: 14px; vertical-align: middle; }
+    .legend i.dot-blue { background: var(--color-chart-line); }
+    .legend i.dot-gray { background: var(--color-chart-tick); border-radius: 0; height: 3px; width: 14px; vertical-align: middle; }
     .legend i.dot-amber { background: #f59e0b; }
     .chart-box {
       position: relative;
       width: 100%;
       height: 280px;
       border-radius: 12px;
-      background: #fff;
+      background: var(--paper, var(--color-surface));
       border: 1px solid var(--hair);
       overflow: hidden;
     }
@@ -411,7 +429,7 @@
       padding: 8px 10px;
       border-radius: 10px;
       background: rgba(15, 23, 42, 0.95);
-      color: #fff;
+      color: var(--color-on-accent);
       font-size: 12px;
       line-height: 1.45;
       box-shadow: 0 8px 24px rgba(0,0,0,.25);
@@ -421,13 +439,13 @@
       font-variant-numeric: tabular-nums;
     }
     #fan-tooltip.hidden { display: none; }
-    .tip-title { font-weight: 800; color: #34d399; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-bottom: 4px; }
+    .tip-title { font-weight: 800; color: #34d399; border-bottom: 1px solid var(--color-secondary); padding-bottom: 4px; margin-bottom: 4px; }
     .tip-body { display: flex; flex-direction: column; gap: 2px; }
-    .tip-row { display: flex; justify-content: space-between; gap: 12px; color: #d1d5db; }
+    .tip-row { display: flex; justify-content: space-between; gap: 12px; color: var(--color-tertiary); }
     .tip-row span:last-child { font-weight: 700; }
     .tip-cur { color: #60a5fa; font-weight: 700; }
     .tip-high { color: #c084fc; }
-    .tip-note { font-size: 11px; color: #9ca3af; border-top: 1px solid #334155; margin-top: 4px; padding-top: 4px; }
+    .tip-note { font-size: 11px; color: var(--color-tertiary); border-top: 1px solid var(--color-secondary); margin-top: 4px; padding-top: 4px; }
     .chart-guide {
       display: flex;
       flex-direction: column;
@@ -464,7 +482,7 @@
     .ltv-track {
       grid-area: track;
       height: 14px;
-      background: #f0ebe1;
+      background: var(--color-track);
       border-radius: 999px;
       overflow: hidden;
       padding: 3px 4px;
@@ -483,7 +501,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
     }
-    .bar-muted { background: #9ca3af; }
+    .bar-muted { background: var(--color-tertiary); }
     .bar-ok { background: #10b981; }
     .bar-rose { background: #f43f5e; }
     .bar-amber { background: #f59e0b; }
@@ -503,7 +521,7 @@
       padding: 10px 8px;
       border-radius: 12px;
       border: 1px solid var(--hair);
-      background: #fff;
+      background: var(--paper, var(--color-surface));
       text-align: center;
       cursor: pointer;
       min-height: 72px;
@@ -513,7 +531,7 @@
     .mult-card .eq { font-size: 12px; color: var(--muted); }
     .mult-card .amp { margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; color: var(--blue); }
     .mult-card.is-70 { border-color: rgba(37,99,235,.35); background: var(--blue-soft); }
-    .mult-card.is-70 .lv { color: #1d4ed8; }
+    .mult-card.is-70 .lv { color: var(--color-chart-line); }
     .mult-card.is-80 { border-color: rgba(124,58,237,.35); background: var(--purple-soft); }
     .mult-card.is-80 .lv, .mult-card.is-80 .amp { color: var(--purple); }
     .mult-card.is-100 { border-color: rgba(217,119,6,.5); background: var(--amber-bg); }
@@ -527,7 +545,7 @@
       background: var(--amber-bg);
       font-size: 14px;
     }
-    .note-100 h3 { font-size: 15px; color: #92400e; margin-bottom: 6px; }
+    .note-100 h3 { font-size: 15px; color: var(--color-warning-text); margin-bottom: 6px; }
     .note-100 p { margin: 0 0 8px; color: var(--ink-soft); font-size: 13px; }
     .note-100 p:last-child { margin-bottom: 0; }
     .formula { font-variant-numeric: tabular-nums; }
@@ -541,7 +559,7 @@
       padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--hair);
-      background: #fff;
+      background: var(--paper, var(--color-surface));
     }
     .principle h3 { font-size: 15px; margin-bottom: 4px; }
     .principle p { margin: 0; font-size: 13px; color: var(--ink-soft); }
@@ -560,7 +578,7 @@
       padding: 14px 16px;
       border-radius: 12px;
       border: 1px solid var(--hair);
-      background: #fff;
+      background: var(--paper, var(--color-surface));
       text-decoration: none;
       color: inherit;
       min-height: 44px;
@@ -600,7 +618,7 @@
       align-items: center;
       justify-content: center;
       background: var(--line);
-      color: #fff;
+      color: var(--color-on-accent);
       text-decoration: none;
       font-weight: 800;
       border-radius: 999px;
@@ -608,7 +626,7 @@
       min-height: 44px;
       white-space: nowrap;
     }
-    .btn-line:hover { background: var(--line-dark); color: #fff; }
+    .btn-line:hover { background: var(--line-dark); color: var(--color-on-accent); }
 
     /* Tablet 768+ */
     @media (min-width: 768px) {
@@ -670,7 +688,7 @@
       padding-top: 8px;
       background: transparent;
       border: 0;
-      color: #0F2042;
+      color: var(--color-ink);
       text-align: left;
     }
     .brand-nav-bar {
@@ -684,7 +702,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       font-size: 17px;
       min-height: 44px;
@@ -694,7 +712,7 @@
       height: 32px;
       border-radius: 8px;
       object-fit: contain;
-      background: #FFFFFF;
+      background: var(--paper, var(--color-surface));
       display: block;
     }
     .nav-back-pill {
@@ -703,15 +721,15 @@
       gap: 4px;
       font-size: 15px;
       font-weight: 500;
-      color: #0F2042;
-      background-color: #E8E8ED;
+      color: var(--color-ink);
+      background-color: var(--color-chip);
       padding: 8px 14px;
       border-radius: 980px;
       text-decoration: none;
       min-height: 36px;
     }
     .nav-back-pill:hover {
-      background-color: #DEDEE3;
+      background-color: var(--color-chip-hover);
     }
     .header-hero {
       text-align: left;
@@ -721,13 +739,13 @@
       font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.15;
       margin-bottom: 8px;
     }
     .page-subtitle {
       font-size: 17px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.4;
     }
     @media (max-width: 399px) {
@@ -744,7 +762,13 @@
         <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
         <span>翔買鶴厝</span>
       </a>
-      <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+      <div class="brand-nav-actions">
+        <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+        </button>
+      </div>
     </nav>
     <div class="header-hero">
       <h1 class="page-title">毛投報 &amp; 現金投報</h1>
@@ -1278,8 +1302,7 @@
       const w = rect.width;
       const h = rect.height;
 
-      // 本頁為翔買鶴厝淺色品牌底，不跟隨系統暗色，避免圖表與頁面配色衝突
-      const isDark = document.documentElement.classList.contains('dark');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
       ctx.clearRect(0, 0, w, h);
 
@@ -1639,7 +1662,12 @@
 
     // 初始化啟動
     recalculate();
-  </script>
+  
+    document.documentElement.addEventListener("ecard-theme-change", function () {
+      if (typeof recalculate === "function") recalculate();
+    });
+</script>
+  <script src="../assets/theme.js"></script>
 <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

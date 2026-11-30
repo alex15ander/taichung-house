@@ -4,6 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F5F5F7">
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <meta name="description" content="翔買鶴厝套房租金投報率試算。依總價、租金與貸款條件，即時計算現金回報率、毛投報、淨投報與現金流。試算僅供參考，不構成投資建議。">
   <title>套房租金投報率試算｜翔買鶴厝</title>
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -22,29 +40,29 @@
   <meta name="twitter:image" content="og-image.png">
   <style>
     :root {
-      --bg: #F5F5F7;
-      --bg-deep: #E8E8ED;
-      --paper: #FFFFFF;
-      --ink: #0F2042;
-      --ink-soft: #3A4458;
-      --muted: #6E6E73;
-      --hair: rgba(60, 60, 67, 0.12);
-      --brand: #0F2042;
-      --brand-deep: #1E3A6E;
-      --gold: #0F2042;
-      --gold-soft: #6E6E73;
-      --gold-wash: #EEEEF0;
-      --header-bg: #F5F5F7;
-      --header-text: #0F2042;
-      --danger: #C8102E;
-      --danger-bg: #F8E8EA;
-      --ok: #1A7A48;
-      --ok-bg: #E6F3EC;
-      --warn: #8A6A1A;
-      --warn-bg: #F6EDD6;
-      --line: #06C755;
+      --bg: var(--color-bg);
+      --bg-deep: var(--color-chip);
+      --paper: var(--color-surface);
+      --ink: var(--color-ink);
+      --ink-soft: var(--color-secondary);
+      --muted: var(--color-secondary);
+      --hair: var(--color-separator);
+      --brand: var(--color-accent);
+      --brand-deep: var(--color-accent-hover);
+      --gold: var(--color-accent);
+      --gold-soft: var(--color-secondary);
+      --gold-wash: var(--color-chip);
+      --header-bg: var(--color-bg);
+      --header-text: var(--color-ink);
+      --danger: var(--color-danger);
+      --danger-bg: var(--color-danger-bg);
+      --ok: var(--color-ok);
+      --ok-bg: var(--color-ok-bg);
+      --warn: var(--color-warn);
+      --warn-bg: var(--color-warn-bg);
+      --line: var(--color-line-green);
       --line-dark: #05A84B;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      --shadow: var(--shadow-card);
       --radius: 18px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       --serif: "Noto Serif CJK TC", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -93,7 +111,7 @@
       border-radius: 50%;
       border: 1px solid var(--gold);
       box-shadow: 0 0 0 2px rgba(15, 32, 66, 0.12);
-      background: #0F2042;
+      background: var(--color-ink);
       object-fit: cover;
     }
     .brand-name {
@@ -138,20 +156,20 @@
       align-items: flex-start;
       background: var(--gold-wash);
       border: 1px solid var(--gold-soft);
-      color: #5C4312;
+      color: var(--color-warn);
       border-radius: 14px;
       padding: 12px 14px;
       margin: 16px 0 0;
       font-size: 14px;
       word-break: keep-all;
     }
-    .example-banner strong { color: #4A350C; }
+    .example-banner strong { color: var(--color-warn); }
     .banner-mark {
       flex: none;
       width: 22px; height: 22px;
       border-radius: 50%;
       background: var(--brand);
-      color: #fff;
+      color: var(--color-on-accent);
       font-size: 13px;
       font-weight: 700;
       display: grid;
@@ -236,8 +254,8 @@
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      background: #fff;
-      border: 1px solid #d8d0c3;
+      background: var(--paper, var(--color-surface));
+      border: 1px solid var(--color-input-border);
       border-radius: 12px;
       padding: 11px 64px 11px 12px;
       color: var(--ink);
@@ -293,8 +311,8 @@
       justify-content: center;
       text-align: center;
       gap: 6px;
-      border: 1px solid #d8d0c3;
-      background: #fff;
+      border: 1px solid var(--color-input-border);
+      background: var(--paper, var(--color-surface));
       border-radius: 12px;
       padding: 10px 8px;
       font-size: 13px;
@@ -346,7 +364,7 @@
     .hero-metric.is-neutral .value { color: var(--header-text); }
     .hero-metric .sub {
       font-size: 12px;
-      color: rgba(247, 241, 227, 0.75);
+      color: var(--muted);
       margin-top: 4px;
     }
     .kpi-grid {
@@ -356,7 +374,7 @@
       padding: 10px 18px 8px;
     }
     .kpi {
-      background: #F7F3EA;
+      background: var(--color-chip);
       border-radius: 12px;
       padding: 10px 12px;
       min-height: 76px;
@@ -414,14 +432,14 @@
       gap: 8px;
       width: 100%;
       background: var(--line);
-      color: #fff;
+      color: var(--color-on-accent);
       font-weight: 800;
       text-decoration: none;
       border-radius: 12px;
       padding: 12px 14px;
       min-height: 48px;
     }
-    .btn-line:hover { background: var(--line-dark); color: #fff; }
+    .btn-line:hover { background: var(--line-dark); color: var(--color-on-accent); }
     .btn-line svg { width: 22px; height: 22px; }
 
     /* Sensitivity */
@@ -485,9 +503,9 @@
       left: 0; right: 0; bottom: 0;
       z-index: 20;
       padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--color-dock-bg, rgba(255, 255, 255, 0.92));
       backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(60, 60, 67, 0.12);
+      border-top: 1px solid var(--color-separator);
     }
     .dock-hero {
       display: flex;
@@ -560,7 +578,7 @@
       border-radius: 12px;
       padding: 10px 12px;
       margin: 0 0 8px;
-      background: #fff;
+      background: var(--paper, var(--color-surface));
     }
     .sens-item.is-current { background: var(--gold-wash); border-color: var(--gold-soft); }
     .sens-item header { font-weight: 700; margin-bottom: 6px; }
@@ -631,7 +649,7 @@
       padding-top: 8px;
       background: transparent;
       border: 0;
-      color: #0F2042;
+      color: var(--color-ink);
       text-align: left;
     }
     .brand-nav-bar {
@@ -645,7 +663,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       font-size: 17px;
       min-height: 44px;
@@ -655,7 +673,7 @@
       height: 32px;
       border-radius: 8px;
       object-fit: contain;
-      background: #FFFFFF;
+      background: var(--paper, var(--color-surface));
       display: block;
     }
     .nav-back-pill {
@@ -664,15 +682,15 @@
       gap: 4px;
       font-size: 15px;
       font-weight: 500;
-      color: #0F2042;
-      background-color: #E8E8ED;
+      color: var(--color-ink);
+      background-color: var(--color-chip);
       padding: 8px 14px;
       border-radius: 980px;
       text-decoration: none;
       min-height: 36px;
     }
     .nav-back-pill:hover {
-      background-color: #DEDEE3;
+      background-color: var(--color-chip-hover);
     }
     .header-hero {
       text-align: left;
@@ -682,13 +700,13 @@
       font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.15;
       margin-bottom: 8px;
     }
     .page-subtitle {
       font-size: 17px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.4;
     }
     @media (max-width: 399px) {
@@ -705,7 +723,13 @@
         <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
         <span>翔買鶴厝</span>
       </a>
-      <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+      <div class="brand-nav-actions">
+        <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+        </button>
+      </div>
     </nav>
     <div class="header-hero">
       <h1 class="page-title">套房租金投報率</h1>
@@ -1755,6 +1779,7 @@
     render();
   })();
   </script>
+  <script src="../assets/theme.js"></script>
 <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

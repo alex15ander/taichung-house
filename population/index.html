@@ -4,6 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F5F7">
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <title>台灣人口統計｜台中 29 區＋全台縣市總覽 - 翔買鶴厝</title>
   <meta name="description" content="內政部戶政司官方人口統計：一眼看懂哪一區年輕人多、人口還在增加還是減少。支援台中 29 區與全台 22 縣市人口金字塔、歷年趨勢與年齡結構分析。">
 
@@ -18,21 +36,11 @@
 
   <style>
     :root {
-      --color-bg: #F5F5F7;
-      --color-surface: #FFFFFF;
-      --color-ink: #0F2042;
-      --color-secondary: #6E6E73;
-      --color-tertiary: #8E8E93;
-      --color-separator: rgba(60, 60, 67, 0.18);
-      --color-accent: #0F2042;
-      --color-accent-hover: #1E3A6E;
-      --color-track: #E5E5EA;
-      --color-hairline: rgba(60, 60, 67, 0.12);
-      --male-color: #3B6AE0;
-      --female-color: #E11D48;
+      --male-color: var(--color-male);
+      --female-color: var(--color-female);
+      --color-hairline: var(--color-separator);
       --font-body: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       --radius-group: 12px;
-      --shadow-seg: 0 0.5px 1px rgba(0, 0, 0, 0.12);
     }
 
     *, *::before, *::after {
@@ -170,7 +178,7 @@
     }
 
     .segmented-btn.active {
-      background: #FFFFFF;
+      background: var(--paper, var(--color-surface));
       color: var(--color-ink);
       box-shadow: var(--shadow-seg);
     }
@@ -236,7 +244,7 @@
     .chip-btn.active,
     .period-btn.active {
       background: var(--color-accent);
-      color: #FFFFFF;
+      color: var(--color-on-accent);
     }
 
     .latest-badge {
@@ -323,8 +331,8 @@
       white-space: normal;
     }
 
-    .yoy-positive { color: #C9344C !important; }
-    .yoy-negative { color: #1F7A4D !important; }
+    .yoy-positive { color: var(--color-female-hot) !important; }
+    .yoy-negative { color: var(--color-ok) !important; }
 
     .charts-container {
       display: flex;
@@ -476,7 +484,7 @@
       padding-top: 8px;
       background: transparent;
       border: 0;
-      color: #0F2042;
+      color: var(--color-ink);
       text-align: left;
     }
     .brand-nav-bar {
@@ -490,7 +498,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       font-size: 17px;
       min-height: 44px;
@@ -500,7 +508,7 @@
       height: 32px;
       border-radius: 8px;
       object-fit: contain;
-      background: #FFFFFF;
+      background: var(--paper, var(--color-surface));
       display: block;
     }
     .nav-back-pill {
@@ -509,15 +517,15 @@
       gap: 4px;
       font-size: 15px;
       font-weight: 500;
-      color: #0F2042;
-      background-color: #E8E8ED;
+      color: var(--color-ink);
+      background-color: var(--color-chip);
       padding: 8px 14px;
       border-radius: 980px;
       text-decoration: none;
       min-height: 36px;
     }
     .nav-back-pill:hover {
-      background-color: #DEDEE3;
+      background-color: var(--color-chip-hover);
     }
     .header-hero {
       text-align: left;
@@ -527,13 +535,13 @@
       font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.15;
       margin-bottom: 8px;
     }
     .page-subtitle {
       font-size: 17px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.4;
     }
     @media (max-width: 399px) {
@@ -553,7 +561,13 @@
           <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
           <span>翔買鶴厝</span>
         </a>
-        <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+        <div class="brand-nav-actions">
+          <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          </button>
+        </div>
       </nav>
       <div class="header-hero">
         <h1 class="page-title">全台／台中人口</h1>
@@ -1147,6 +1161,7 @@ function updateMetricCards() {
  * 繪製人口金字塔圖表
  */
 function renderPyramidChart() {
+  const tc = (typeof window.ecardThemeColors === "function") ? window.ecardThemeColors() : {};
   const ctx = document.getElementById("pyramidChart").getContext("2d");
   const curRec = getAreaRecord(state.period, state.county, state.district);
   const areaLabel = (state.scope === "taichung")
@@ -1186,7 +1201,7 @@ function renderPyramidChart() {
         {
           label: "男性",
           data: maleData,
-          backgroundColor: "#3B6AE0",
+          backgroundColor: tc.male || "#3B6AE0",
           borderRadius: 2,
           barPercentage: 0.9,
           categoryPercentage: 0.9
@@ -1194,7 +1209,7 @@ function renderPyramidChart() {
         {
           label: "女性",
           data: femaleData,
-          backgroundColor: "#E11D48",
+          backgroundColor: tc.female || "#E11D48",
           borderRadius: 2,
           barPercentage: 0.9,
           categoryPercentage: 0.9
@@ -1209,7 +1224,7 @@ function renderPyramidChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "rgba(15, 23, 42, 0.92)",
+          backgroundColor: tc.tooltip || "rgba(15, 23, 42, 0.92)",
           titleFont: { size: 13, family: "-apple-system, BlinkMacSystemFont, PingFang TC, Noto Sans TC, sans-serif" },
           bodyFont: { size: 12, family: "-apple-system, BlinkMacSystemFont, PingFang TC, Noto Sans TC, sans-serif" },
           padding: 10,
@@ -1231,7 +1246,7 @@ function renderPyramidChart() {
           max: axisBound,
           grid: {
             color: function(c) {
-              return c.tick.value === 0 ? "rgba(60, 60, 67, 0.35)" : "rgba(60, 60, 67, 0.08)";
+              return c.tick.value === 0 ? (tc.separator || "rgba(60, 60, 67, 0.35)") : (tc.chartGrid || "rgba(60, 60, 67, 0.08)");
             },
             lineWidth: function(c) {
               return c.tick.value === 0 ? 1 : 0.5;
@@ -1239,7 +1254,7 @@ function renderPyramidChart() {
           },
           ticks: {
             font: { size: 10 },
-            color: "#8E8E93",
+            color: tc.tertiary || "#8E8E93",
             callback: function(v) {
               return Math.abs(v).toLocaleString();
             }
@@ -1251,7 +1266,7 @@ function renderPyramidChart() {
           grid: { display: false },
           ticks: {
             font: { size: 10.5, weight: "600" },
-            color: "#6E6E73"
+            color: tc.secondary || "#6E6E73"
           }
         }
       }
@@ -1263,6 +1278,7 @@ function renderPyramidChart() {
  * 繪製歷年總人口趨勢折線圖
  */
 function renderTrendChart() {
+  const tc = (typeof window.ecardThemeColors === "function") ? window.ecardThemeColors() : {};
   const ctx = document.getElementById("trendChart").getContext("2d");
   const areaLabel = (state.scope === "taichung")
     ? `臺中市${state.district === '全區' ? '全區' : state.district}`
@@ -1282,7 +1298,7 @@ function renderTrendChart() {
   // 特別標記最新月份點
   const pointRadii = AVAILABLE_PERIODS.map(p => (p === LATEST_PERIOD ? 6 : 4));
   const pointStyles = AVAILABLE_PERIODS.map(p => (p === LATEST_PERIOD ? "rectRot" : "circle"));
-  const pointBgColors = AVAILABLE_PERIODS.map(p => (p === LATEST_PERIOD ? "#C9344C" : "#0F2042"));
+  const pointBgColors = AVAILABLE_PERIODS.map(p => (p === LATEST_PERIOD ? (tc.femaleHot || "#C9344C") : (tc.accent || "#0F2042")));
 
   // 計算 y 軸合理刻度範圍
   const validNums = dataPoints.filter(v => v !== null && v > 0);
@@ -1315,15 +1331,15 @@ function renderTrendChart() {
         {
           label: "總人口",
           data: dataPoints,
-          borderColor: "#0F2042",
-          backgroundColor: "rgba(15, 32, 66, 0.06)",
+          borderColor: tc.accent || "#0F2042",
+          backgroundColor: tc.chartLineFill || "rgba(15, 32, 66, 0.06)",
           fill: true,
           tension: 0.2,
           pointRadius: pointRadii,
           pointHoverRadius: 7,
           pointStyle: pointStyles,
           pointBackgroundColor: pointBgColors,
-          pointBorderColor: "#FFFFFF",
+          pointBorderColor: tc.bg || "#FFFFFF",
           pointBorderWidth: 2
         }
       ]
@@ -1335,7 +1351,7 @@ function renderTrendChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: "rgba(15, 23, 42, 0.92)",
+          backgroundColor: tc.tooltip || "rgba(15, 23, 42, 0.92)",
           titleFont: { size: 13, family: "-apple-system, BlinkMacSystemFont, PingFang TC, Noto Sans TC, sans-serif" },
           bodyFont: { size: 12, family: "-apple-system, BlinkMacSystemFont, PingFang TC, Noto Sans TC, sans-serif" },
           padding: 10,
@@ -1356,7 +1372,7 @@ function renderTrendChart() {
           grid: { display: false },
           ticks: {
             font: { size: 10 },
-            color: "#8E8E93",
+            color: tc.tertiary || "#8E8E93",
             maxRotation: 45
           }
         },
@@ -1368,7 +1384,7 @@ function renderTrendChart() {
           },
           ticks: {
             font: { size: 10 },
-            color: "#8E8E93",
+            color: tc.tertiary || "#8E8E93",
             callback: function(v) {
               return v.toLocaleString() + " 人";
             }
@@ -1454,8 +1470,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initData();
 });
+
+document.documentElement.addEventListener("ecard-theme-change", function () {
+  if (typeof renderApp === "function") renderApp();
+});
 </script>
 
+  <script src="../assets/theme.js"></script>
 <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
