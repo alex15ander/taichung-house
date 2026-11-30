@@ -1,0 +1,1396 @@
+{
+  "meta": {
+    "title": "台中行政區速查策展資料",
+    "checked_on": "2026-11-30",
+    "timezone": "Asia/Taipei",
+    "comps_url": "https://alex15ander.github.io/taichung-house/data/comps-12m.json",
+    "comps_fallback": "../data/comps-12m.json",
+    "population_url": "https://alex15ander.github.io/taichung-house/population/data/summary.js",
+    "population_fallback": "../population/data/summary.js",
+    "note": "行情與人口不得寫死在本檔或 HTML，須由 comps-12m.json 與 population/data/summary.js 即時計算。定位句 8 區已於 2026-11-30 由翔哥確認（confirmed）。"
+  },
+  "districts": [
+    {
+      "id": "北屯區",
+      "slug": "beitun",
+      "name": "北屯區",
+      "tagline": "北屯是臺中市戶籍人口最多的行政區（115年10月 31萬9,237 人，約占全市一成一），區內有捷運綠線北段五站與台鐵松竹、太原站，東側為大坑風景區，近一年住宅可比成交件數也是全市各區最高。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線北屯總站",
+          "detail": "臺中市北屯區敦富東街100號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線舊社站",
+          "detail": "臺中市北屯區松竹路一段1250號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=9396045b-31bb-4135-96ad-0b5040bd4aeb",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線松竹站",
+          "detail": "臺中市北屯區北屯路458號（可轉乘台鐵松竹站）",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=8cbc2661-c30e-417e-bfe5-69c7fd559f77",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線四維國小站",
+          "detail": "臺中市北屯區文心路四段898號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=95ea9819-79c6-4069-bee9-80e09f9ceb75",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線文心崇德站",
+          "detail": "臺中市北屯區文心路四段538號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=080ccba5-84e9-4b23-9800-84a68fa614f7",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵松竹站",
+          "detail": "406-015 臺中市北屯區舊社里松竹路一段1473巷100號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3270",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵太原站",
+          "detail": "406-008 臺中市北屯區北興里東光路 665 號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3280",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "台74線（台中環線）",
+          "detail": "行經北屯。官方路況網交流道名稱含北屯一、北屯二、崇德、松竹、太原。可經台74銜接國道1號大雅系統交流道（交流道本身在大雅，不是北屯境內）。",
+          "source_name": "交通部公路總局1968路況網；交通部高速公路局；臺中市政府",
+          "source_url": "https://www.1968services.tw/highway/74",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "大坑風景區",
+          "detail": "位於北屯區。",
+          "source_name": "臺中觀光旅遊網",
+          "source_url": "https://travel.taichung.gov.tw/zh-tw/Attractions/intro/419",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中市立洲際棒球場",
+          "detail": "臺中市北屯區崇德路三段835號，2006年完工。",
+          "source_name": "教育部體育署全國運動場館資訊網（iPlay）",
+          "source_url": "https://iplay.sports.gov.tw/GymInfo/Index/16702",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "好市多北台中店",
+          "detail": "臺中市北屯區敦富路366號。",
+          "source_name": "2026臺中購物節官方店家頁（好市多股份有限公司北台中分公司）",
+          "source_url": "https://fun.taichung.gov.tw/shop/view/50205",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "博愛外科醫院",
+          "detail": "文心路三段431號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "茂盛醫院",
+          "detail": "昌平路一段30-6號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "聯安醫院",
+          "detail": "東山路一段37號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "定國骨科醫院",
+          "detail": "經貿三路二段125號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "君銓骨科醫院",
+          "detail": "太順五街35號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "臺中市立老人復健綜合醫院（委託中國醫藥大學興建經營）",
+          "detail": "太原路三段1141號。名冊上北屯境內沒有醫學中心或區域醫院。",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；北屯機廠及北段五站在北屯。",
+          "source_name": "臺中市政府捷運工程局",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中鐵路高架化第一階段（含太原站）",
+          "status": "已完工",
+          "detail": "105/10/16 通車；中央社條目列豐原、潭子、太原、台中、大慶。太原站地址在北屯區。",
+          "source_name": "中央社（時間軸 events_data.py）；臺鐵太原站頁",
+          "source_url": "https://www.cna.com.tw/news/firstnews/201610160013.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台74線全線通車",
+          "status": "已完工",
+          "detail": "102/12/31；路線行經北屯。",
+          "source_name": "臺中市政府",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/948477",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中市立洲際棒球場",
+          "status": "已完工",
+          "detail": "2006年完工。屬營運中場館。",
+          "source_name": "教育部體育署 iPlay 場館頁",
+          "source_url": "https://iplay.sports.gov.tw/GymInfo/Index/16702",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "捷運綠線延伸大坑及彰化",
+          "status": "已核定",
+          "detail": "113/01/31 行政院核定可研。北段「延伸大坑段」設 2 站。綜規修正報告已於 115/11/13 送交通部續審，尚未核定綜規；待核定後整體建設期程預計約 9 年。",
+          "source_name": "交通部；臺中市政府捷運工程局 2026-11-17",
+          "source_url": "https://www.motc.gov.tw/ch/app/news_list/view?id=14&module=news&serno=f3ffa84d-b66c-429c-a59b-6011f548ec12",
+          "checked_on": "2026-11-30",
+          "flag": "可行性研究已核定；綜合規劃尚未核定"
+        },
+        {
+          "name": "屯區捷運環狀線（紫線）",
+          "status": "規劃中",
+          "detail": "可行性研究修正於 115/11/13 函送交通部審查，尚未核定。官方：全長約 16.2 公里、16 座高架站，北起綠線延伸段 G1 站，行經北屯、太平、大里。",
+          "source_name": "臺中市政府捷運工程局 2026-11-17",
+          "source_url": "https://tcrt.taichung.gov.tw/latestevent/Details?Parser=9%2C4%2C160%2C%2C%2C%2C1714",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中市巨蛋體育館興建工程",
+          "status": "施工中",
+          "detail": "選址北屯區第14期市地重劃區（環中路一段與榮德路口西南側）。113/06/01 正式開工。工程進度系統（查證日）：預計完工 119/10/30；115年11月預定進度 17.02%、實際進度 21.65%。",
+          "source_name": "臺中市政府工程進度查詢系統；市府新聞 2026-10-18",
+          "source_url": "https://assess-public.taichung.gov.tw/ImportantWork/Detail/111DF00251",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "綠線場站土地開發（四維國小站、文心崇德站）",
+          "status": "施工中",
+          "detail": "捷工局土開頁：四維國小站裝修及機電工程中；文心崇德站已於 114Q2 開工。屬車站聯開。",
+          "source_name": "臺中市政府捷運工程局",
+          "source_url": "https://tcrt.taichung.gov.tw/content/index?Parser=1%2C7%2C49",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 21,
+          "public": 19,
+          "private": 2
+        },
+        "junior_high": {
+          "total": 7,
+          "public": 7,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 4,
+          "public": 1,
+          "private": 3
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市北屯區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "鄰近、且不在北屯境內：中國醫藥大學附設醫院（北區育德路2號，醫學中心）、佛教慈濟醫療財團法人台中慈濟醫院（潭子區豐興路一段66號，區域醫院）。",
+        "no_mrt": "",
+        "no_rail": "",
+        "road": "",
+        "projects_extra": ""
+      },
+      "unlisted": [
+        "「崇德松竹商圈」等非正式商圈名稱。",
+        "文心中清站是否算北屯境內車站（官方地址為北區文心路三段700號）。",
+        "台中漢神洲際購物中心、台中超巨蛋簽約與否。",
+        "第14期重劃工程本身的最新工區完工比例（建設局專頁查證日無法讀取）；巨蛋選址已由市府新聞與工程系統載明在14期。",
+        "第十一期重劃、單元十二、機捷特區等行銷地名的正式工程狀態。"
+      ]
+    },
+    {
+      "id": "南區",
+      "slug": "nan",
+      "name": "南區",
+      "tagline": "南區有中山醫學大學附設醫院（醫學中心），以及捷運綠線與台鐵共站的大慶站和台鐵五權站；115年10月戶籍人口 12萬8,399 人（全市第 8），近一年住宅可比成交 620 件。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線大慶站",
+          "detail": "臺中市南區建國北路一段11號（可轉乘台鐵大慶站）",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=a4c466b9-9cca-4b27-8be1-5734134aa4c8",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵五權站",
+          "detail": "402-019 臺中市南區建國南路二段201號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3310",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵大慶站",
+          "detail": "402-026 臺中市南區樹德里7鄰大慶街2段130號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3320",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "國立公共資訊圖書館",
+          "detail": "臺中市南區五權南路100號。",
+          "source_name": "國立公共資訊圖書館",
+          "source_url": "https://www.nlpi.edu.tw/Folder/overview",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "中山醫學大學附設醫院",
+          "detail": "建國北路一段110號（醫學中心）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "中山醫學大學附設醫院中興分院",
+          "detail": "復興路二段11號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "宏恩醫院",
+          "detail": "復興路二段38-13號，以及南平路31-2號1、2、3樓（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "宏恩醫院龍安分院",
+          "detail": "德富路145巷2號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/26198/27035/27059/416109",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；大慶站地址在南區，可轉乘台鐵。",
+          "source_name": "臺中市政府捷運工程局；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中鐵路高架化第一階段（含大慶站）",
+          "status": "已完工",
+          "detail": "105/10/16 通車。中央社條目所列高架車站為豐原、潭子、太原、台中、大慶；大慶站地址在南區。五權站為現有台鐵車站、地址在南區，但該則通車名單未列五權，故不把五權寫進本項。",
+          "source_name": "中央社（時間軸 events_data.py）；臺鐵大慶站頁",
+          "source_url": "https://www.cna.com.tw/news/firstnews/201610160013.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "國立公共資訊圖書館",
+          "status": "已完工",
+          "detail": "館址在南區五權南路100號，屬營運中館舍。",
+          "source_name": "國立公共資訊圖書館",
+          "source_url": "https://www.nlpi.edu.tw/Folder/overview",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 5,
+          "public": 5,
+          "private": 0
+        },
+        "junior_high": {
+          "total": 2,
+          "public": 2,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 2,
+          "public": 1,
+          "private": 1
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市南區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，南區境內有 1 家醫學中心（中山醫學大學附設醫院）。",
+        "no_mrt": "",
+        "no_rail": "",
+        "road": "本次未將國道交流道寫成南區境內設施（高速公路局交流道表未以「南區」作為連外地名）。台74線主要交流道名稱亦不含「南區」。綠線路廊在本區與大慶站銜接（捷運公司、捷工局）。",
+        "projects_extra": ""
+      },
+      "unlisted": [
+        "「忠孝夜市」等非正式商圈名稱（無官方劃定文件）。",
+        "第十三期市地重劃的正式完工比例或工程狀態（本次未對到可引用的建設局／地政進度頁）。",
+        "國立中興大學等大專校院：本次只計教育部國中小與高中名錄，未另下載大專名錄，定位句亦不寫興大。",
+        "私辦賣場或未核對公務地址頁的商業設施。",
+        "捷運藍線第一期官方說明為沿臺灣大道、東至新建國市場，查證日未將南區寫入確定設站範圍，不列入。",
+        "公園、里鄰公園未逐一對官方公園名冊。"
+      ]
+    },
+    {
+      "id": "西區",
+      "slug": "xi",
+      "name": "西區",
+      "tagline": "西區有國立臺灣美術館與衛生福利部臺中醫院，並有草悟道綠軸；115年10月戶籍人口 11萬2,456 人，65 歲以上占 21.8%。捷運綠線官方地址未有車站設在本區。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "landmark",
+          "name": "國立臺灣美術館",
+          "detail": "臺中市西區五權西路一段2號。",
+          "source_name": "國立臺灣美術館",
+          "source_url": "https://www.ntmofa.gov.tw/cp.aspx?n=1422",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "草悟道",
+          "detail": "臺中觀光旅遊網與西區區公所均列「草悟道」。觀光旅遊網描述範圍自國立自然科學博物館前的經國綠園道（含市民廣場）至國立臺灣美術館及美術園道，全長約 3.6 公里。科博館館址本身在北區，不把科博館寫成本區地標。",
+          "source_name": "臺中觀光旅遊網；臺中市西區區公所",
+          "source_url": "https://travel.taichung.gov.tw/zh-tw/attractions/intro/786",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "衛生福利部臺中醫院",
+          "detail": "三民路一段199號（區域醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "林森醫院",
+          "detail": "三民路一段152-1號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "靜和醫院（台中仁愛之家附設靜和醫院）",
+          "detail": "南屯路一段158號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "project_related",
+          "name": "捷運藍線沿線（臺灣大道）",
+          "detail": "藍線沿臺灣大道規劃。西區有臺灣大道二段（例如市立忠明國小地址為西區臺灣大道二段556號，見教育部 115 學年名錄）。市府另有「藍捷公展簡報－臺中市西區」。查證日捷工局頁未公布本區確定站名，故機能段不寫站名。",
+          "source_name": "臺中市政府捷運工程局；臺中市政府",
+          "source_url": "https://tcrt.taichung.gov.tw/content/index?Parser=1%2C6%2C46",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "國立臺灣美術館",
+          "status": "已完工",
+          "detail": "館址在西區五權西路一段2號，屬營運中館舍。",
+          "source_name": "國立臺灣美術館",
+          "source_url": "https://www.ntmofa.gov.tw/cp.aspx?n=1422",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中捷運藍線",
+          "status": "施工中",
+          "detail": "沿臺灣大道，西起臺中港，經沙鹿、市政府、臺中火車站，東至新建國市場。全長 24.78 公里，20 站（8 高架、12 地下）及 1 處機廠。可行性研究 107/10/03 核定，綜合規劃 113/01/29 行政院核定，第一期土木工程（BM01）114/06/26 開工典禮；時間軸預估 2034 年完工。西區位於臺灣大道沿線，市府有西區公展簡報；查證日官方頁未公布本區確定站名，故不寫站名。",
+          "source_name": "捷工局藍線頁；交通部 2024-01-29；中央社 2025-06-26；市府西區公展簡報",
+          "source_url": "https://tcrt.taichung.gov.tw/content/index?Parser=1%2C6%2C46",
+          "checked_on": "2026-11-30",
+          "flag": "沿線施工中；本區站名尚未見官方公布"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 6,
+          "public": 6,
+          "private": 0
+        },
+        "junior_high": {
+          "total": 3,
+          "public": 3,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 2,
+          "public": 2,
+          "private": 0
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市西區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，西區境內有 1 家區域醫院（衛生福利部臺中醫院），沒有醫學中心。",
+        "no_mrt": "本區無綠線車站（官方地址）。",
+        "no_rail": "查證日未查到官方地址在西區的台鐵車站（臺中站在中區，不列入本區）。",
+        "road": "臺灣大道行經西區。本次不把國道交流道寫成西區境內設施。",
+        "projects_extra": "草悟道為既有綠軸／景點，列入交通與機能，不另列為興建中工程。"
+      },
+      "unlisted": [
+        "「勤美、審計新村」等私辦或常用商圈／文創名稱：審計新村本次未另對到主責機關的正式場域頁，不列為本區標題地標。",
+        "百貨、私辦商場未逐一核對公務地址頁。",
+        "捷運藍線在西區的確定站名與站址（公展簡報可證本區在沿線討論範圍，但捷工局路網頁查證日沒有分區站名表）。",
+        "綠線水安宮、文心森林公園站（官方地址在南屯，不列入西區）。",
+        "大專校院未另下載名錄。",
+        "公園未逐一對官方公園名冊。"
+      ]
+    },
+    {
+      "id": "北區",
+      "slug": "bei",
+      "name": "北區",
+      "tagline": "北區有中國醫藥大學附設醫院（醫學中心）與捷運綠線文心中清站，並有國立自然科學博物館與台中公園；115年10月戶籍人口 14萬2,994 人（全市第 7），近一年住宅可比成交 897 件。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線文心中清站",
+          "detail": "臺中市北區文心路三段700號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=f911489b-497e-45ef-bafa-2876083b8458",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "國立自然科學博物館",
+          "detail": "臺中市北區館前路1號。",
+          "source_name": "國立自然科學博物館",
+          "source_url": "https://www.nmns.edu.tw/ch/visit/faq/index.html",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "台中公園",
+          "detail": "臺中市北區雙十路一段65號。",
+          "source_name": "臺中市文化資產處",
+          "source_url": "https://www.tchac.taichung.gov.tw/attractioninfo?pid=22&uid=69",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "中國醫藥大學附設醫院",
+          "detail": "育德路2號（醫學中心）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "中國醫藥大學兒童醫院",
+          "detail": "與附設醫院同址（育德路2號）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "新亞東婦產科醫院",
+          "detail": "中清路一段403、407號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "勝美醫院",
+          "detail": "五權路480、482號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "維新醫院",
+          "detail": "育德路185、187號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "國軍臺中總醫院中清分院民眾診療服務處",
+          "detail": "忠明路500號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "臺安醫院雙十分院",
+          "detail": "雙十路二段29號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；文心中清站地址在北區。",
+          "source_name": "捷工局；臺中捷運公司；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "國立自然科學博物館",
+          "status": "已完工",
+          "detail": "館址在北區館前路1號，屬營運中館舍。",
+          "source_name": "國立自然科學博物館",
+          "source_url": "https://www.nmns.edu.tw/ch/visit/faq/index.html",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台中公園",
+          "status": "已完工",
+          "detail": "北區雙十路一段65號，屬既有都市公園／文化資產。",
+          "source_name": "臺中市文化資產處",
+          "source_url": "https://www.tchac.taichung.gov.tw/attractioninfo?pid=22&uid=69",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 9,
+          "public": 8,
+          "private": 1
+        },
+        "junior_high": {
+          "total": 3,
+          "public": 3,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 4,
+          "public": 2,
+          "private": 2
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市北區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，北區境內有 1 家醫學中心（中國醫藥大學附設醫院）。",
+        "no_mrt": "",
+        "no_rail": "查證日未查到官方地址在北區的台鐵車站（臺中站在中區、精武站在東區）。",
+        "road": "綠線文心中清站位於文心路三段。本次不把國道交流道寫成北區境內設施。草悟道綠軸官方描述含科博館前經國綠園道，但草悟道條目主要見西區區公所與觀光旅遊網，本區以科博館、台中公園為地標，不把整條草悟道寫成北區獨有設施。",
+        "projects_extra": "捷運藍線第一期官方說明沿臺灣大道、經市政府與臺中火車站。查證日未公布北區確定站名，不把藍線列為本區條目。"
+      },
+      "unlisted": [
+        "「一中商圈、中友商圈」等非正式商圈名稱。市立臺中一中、臺中二中已計入教育部高中名錄，但不把周邊商店街寫成官方商圈。",
+        "百貨、私辦商場未逐一核對公務地址頁。",
+        "捷運藍線是否在北區設站（官方沿線說明未給本區站名表）。",
+        "大專校院（中國醫藥大學、臺中教大等）未另下載大專名錄；中國醫以醫院名冊列入。",
+        "公園除台中公園外，未逐一對官方公園名冊。",
+        "將文心中清站寫成北屯境內車站（官方地址為北區）。"
+      ]
+    },
+    {
+      "id": "南屯區",
+      "slug": "nantun",
+      "name": "南屯區",
+      "tagline": "南屯區有捷運綠線四站與林新醫院（區域醫院）；115年10月戶籍人口 18萬6,127 人（全市第 5），近一年住宅可比成交 851 件、單價中位數 40.4 萬／坪。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線水安宮站",
+          "detail": "臺中市南屯區文心路一段519號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=6f55e961-4add-4b24-82ba-d477d47c771a",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線文心森林公園站",
+          "detail": "臺中市南屯區文心路一段259號。站名與同名公園相鄰；本次未另對公園名冊面積。",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=52c7f0f6-47b2-4341-bcb8-6485aeab0279",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線南屯站",
+          "detail": "臺中市南屯區五權西路二段328號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=04daa9f4-d7d2-4099-8b90-a9f77ca7c201",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線豐樂公園站",
+          "detail": "臺中市南屯區文心南路168號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=c089d378-8398-4d04-9efa-3aeaa73ed5f2",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "台74線（台中環線）",
+          "detail": "行經南屯。官方路況網交流道名稱含南屯一、南屯二。可經台74銜接國道1號大雅系統交流道（交流道本身在大雅）。",
+          "source_name": "交通部公路總局1968路況網；臺中市政府",
+          "source_url": "https://www.1968services.tw/highway/74",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "國道1號南屯交流道",
+          "detail": "高速公路局交流道表「南屯交流道」（里程約 181）連外地名為台中市（五權西路）、龍井。五權西路為南屯主要道路之一，但表列亦含龍井，不寫成「交流道位於南屯區境內」。",
+          "source_name": "交通部高速公路局",
+          "source_url": "https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4617",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "精密機械科技創新園區服務中心",
+          "detail": "臺中市南屯區精科東路17號3樓。",
+          "source_name": "臺中市政府經濟發展局／產業園區資訊",
+          "source_url": "https://www.economic.taichung.gov.tw/",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "林新醫院",
+          "detail": "惠中路三段36號（區域醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "正德醫院",
+          "detail": "文心南五路三段100號",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "培德醫院（法務部矯正署臺中監獄附設培德醫院）",
+          "detail": "培德路9號。為名冊所列醫療機構，屬矯正機關附設，不作為一般社區醫院介紹。",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；南屯境內四站。",
+          "source_name": "捷工局；臺中捷運公司；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台74線全線通車",
+          "status": "已完工",
+          "detail": "102/12/31；路線行經南屯，交流道名稱含南屯一、南屯二。",
+          "source_name": "臺中市政府；1968路況網",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/948477",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "精密機械科技創新園區",
+          "status": "已完工",
+          "detail": "服務中心地址在南屯區精科東路17號3樓，屬營運中產業園區。",
+          "source_name": "臺中市政府經濟發展局",
+          "source_url": "https://www.economic.taichung.gov.tw/",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 10,
+          "public": 10,
+          "private": 0
+        },
+        "junior_high": {
+          "total": 5,
+          "public": 5,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 2,
+          "public": 1,
+          "private": 1
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市南屯區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，南屯境內有 1 家區域醫院（林新醫院），沒有醫學中心。",
+        "no_mrt": "",
+        "no_rail": "查證日未查到官方地址在南屯區的台鐵車站。",
+        "road": "",
+        "projects_extra": "屯區捷運紫線官方說明行經北屯、太平、大里，南接烏日大慶地區；查證日該則新聞未把南屯列為行經行政區，故不把紫線列入本區。藍線第一期沿臺灣大道，亦不列入南屯。"
+      },
+      "unlisted": [
+        "「單元二、單元三、八期、七期南側」等重劃或行銷地名的正式工程狀態（本次未對到可引用的建設局進度頁）。",
+        "萬和宮、彩虹眷村等：本次未核對文化部或觀光主責頁，暫不列入。",
+        "好市多、IKEA 等賣場：本次未核對公務地址頁（北屯好市多是另以購物節頁核對，不類推）。",
+        "中部科學園區：官方臺中基地服務中心地址在西屯區中科路2號，不寫成南屯獨有園區。",
+        "紫線、藍線在南屯設站（官方說明未將本區列為行經或第一期沿線行政區）。",
+        "大專（例如嶺東科大）未另下載名錄；私立嶺東高中已計入高中名錄。",
+        "公園除捷運站名所示鄰近關係外，未逐一對官方公園名冊。"
+      ]
+    },
+    {
+      "id": "西屯區",
+      "slug": "xitun",
+      "name": "西屯區",
+      "tagline": "西屯是臺中市戶籍人口第二多的行政區（115年10月 23萬8,590 人），區內有臺中榮民總醫院、捷運綠線三站，以及水湳的綠美圖、國際會展中心與中央公園；近一年住宅可比成交 1,374 件，件數僅次於北屯。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線文華高中站",
+          "detail": "臺中市西屯區文心路三段199號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=4f85d84b-06d9-40de-a2d3-c9c54f58119a",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線文心櫻花站",
+          "detail": "臺中市西屯區文心路三段107之28號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=17e62fc0-7e3f-42a8-80ce-c597136e6f99",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線市政府站",
+          "detail": "臺中市西屯區文心路二段688、699號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=82361949-b015-4435-aab6-75166d4b5681",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "台74線（台中環線）",
+          "detail": "行經西屯。官方路況網交流道名稱含西屯一、西屯二、西屯三。",
+          "source_name": "交通部公路總局1968路況網",
+          "source_url": "https://www.1968services.tw/highway/74",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中綠美圖（臺中市立美術館、臺中市立圖書館）",
+          "detail": "臺中市西屯區中科路2201號。114年12月13日開館。",
+          "source_name": "臺中市立美術館；中央社（時間軸）",
+          "source_url": "https://www.tcam.museum/zh/field-intro",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中國際會展中心",
+          "detail": "臺中市西屯區黎明路三段1000號。115年3月23日開幕（114年10月21日起試營運）。",
+          "source_name": "臺中國際會展中心；中央社（時間軸）",
+          "source_url": "https://www.ticec.com.tw/wSite/ct?ctNode=432&mp=1&xItem=1793",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中國家歌劇院",
+          "detail": "臺中市西屯區惠來路二段101號。105年9月30日開幕。",
+          "source_name": "交通部觀光署；臺中市政府新聞（時間軸）",
+          "source_url": "https://www.tad.gov.tw/m1.aspx?id=A12-00235&sNo=0001112",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中中央公園",
+          "detail": "臺中市西屯區中科路2966號。109年12月6日全區啟用，位於水湳經貿園區、原水湳機場用地。",
+          "source_name": "中央社（時間軸）；開館相關市立美術館頁亦載水湳中央公園",
+          "source_url": "https://www.cna.com.tw/news/firstnews/202012060202.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中市政府（七期新市政大樓）",
+          "detail": "臺中市西屯區臺灣大道三段99號。99年10月10日落成。",
+          "source_name": "臺中市政府",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/925133",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "中部科學園區臺中基地",
+          "detail": "園區服務中心地址：臺中市西屯區中科路2號。園區範圍可能與鄰近行政區交界，本次以官方服務中心地址在西屯為準，不寫成「全部廠區僅在西屯」。",
+          "source_name": "中部科學園區管理局；經濟部產業園區管理局用地資訊",
+          "source_url": "https://www.ctsp.gov.tw/chinese/00-Home/home.aspx?v=1",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "臺中榮民總醫院",
+          "detail": "臺灣大道四段1650號（醫學中心）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "澄清綜合醫院中港分院",
+          "detail": "臺灣大道四段966號、敬德街8-1號（區域醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "澄清復健醫院",
+          "detail": "敬德街8-1號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；西屯境內三站，含市政府站。",
+          "source_name": "捷工局；臺中捷運公司；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中捷運藍線",
+          "status": "施工中",
+          "detail": "沿臺灣大道，官方說明經市政府、臺中火車站。綜合規劃 113/01/29 行政院核定，BM01 於 114/06/26 開工典禮；時間軸預估 2034 年完工。市政府站所在的文心路／臺灣大道節點在西屯。",
+          "source_name": "捷工局藍線頁；交通部；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/content/index?Parser=1%2C6%2C46",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中綠美圖",
+          "status": "已完工",
+          "detail": "114/12/13 開館；西屯區中科路2201號。",
+          "source_name": "中央社；臺中市立美術館",
+          "source_url": "https://www.cna.com.tw/news/aloc/202512130143.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中國際會展中心",
+          "status": "已完工",
+          "detail": "115/03/23 開幕（114/10/21 起試營運）；西屯區黎明路三段1000號。",
+          "source_name": "中央社；臺中國際會展中心",
+          "source_url": "https://www.cna.com.tw/news/afe/202603230170.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中中央公園",
+          "status": "已完工",
+          "detail": "109/12/06 全區啟用；西屯區中科路2966號，原水湳機場用地。",
+          "source_name": "中央社",
+          "source_url": "https://www.cna.com.tw/news/firstnews/202012060202.aspx",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中國家歌劇院",
+          "status": "已完工",
+          "detail": "105/09/30 開幕；西屯區惠來路二段101號。",
+          "source_name": "臺中市政府；交通部觀光署",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/984971",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "七期新市政大樓",
+          "status": "已完工",
+          "detail": "99/10/10 落成；西屯區臺灣大道三段99號。",
+          "source_name": "臺中市政府",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/925133",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台74線全線通車",
+          "status": "已完工",
+          "detail": "102/12/31；交流道名稱含西屯一、西屯二、西屯三。",
+          "source_name": "臺中市政府；1968路況網",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/948477",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "中部科學園區臺中基地",
+          "status": "已完工",
+          "detail": "屬營運中科學園區，服務中心在西屯區中科路2號。籌備處成立等歷史節點見時間軸。不把僅見媒體、無官方新聞稿的個別設廠動工作為本表條目。",
+          "source_name": "中部科學園區管理局；時間軸（總統府／相關官方頁）",
+          "source_url": "https://www.ctsp.gov.tw/chinese/00-Home/home.aspx?v=1",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 15,
+          "public": 14,
+          "private": 1
+        },
+        "junior_high": {
+          "total": 6,
+          "public": 5,
+          "private": 1
+        },
+        "senior_high": {
+          "total": 4,
+          "public": 2,
+          "private": 2
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市西屯區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，西屯境內有 1 家醫學中心（臺中榮民總醫院）與 1 家區域醫院（澄清綜合醫院中港分院）。",
+        "no_mrt": "",
+        "no_rail": "查證日未查到官方地址在西屯區的台鐵車站。",
+        "road": "高速公路局交流道表未將「台中／中港交流道」的連外地名寫成西屯（表列可見沙鹿等），因此不把國道1號交流道寫成西屯境內設施。臺灣大道行經西屯（榮總、澄清中港分院、市政大樓地址可證）。",
+        "projects_extra": "水湳機場移交市府（2007）與民航遷至清泉崗（2004）是中央公園、綠美圖所在用地的歷史背景，見時間軸，不另列為進行中工程。"
+      },
+      "unlisted": [
+        "「逢甲商圈、河南商圈」等非正式商圈名稱。",
+        "新光三越、大遠百等百貨：本次未逐一核對公務地址頁。",
+        "台中超巨蛋或水湳其他民間開發案現況（北屯巨蛋是另案，且超巨蛋簽約狀態查證日未核實）。",
+        "台積電中科 A14 廠動工：時間軸註記「台積電未發新聞稿、採媒體」，不作為本表官方工程條目。",
+        "第十二期等重劃工程的最新完工比例（本次未對到可引用的建設局進度頁）。",
+        "將國道1號台中／中港交流道寫成西屯境內交流道（高速公路局表列連外地名未寫西屯）。",
+        "大專（逢甲、東海等）未另下載名錄。",
+        "公園除中央公園外，未逐一對官方公園名冊。"
+      ]
+    },
+    {
+      "id": "烏日區",
+      "slug": "wuri",
+      "name": "烏日區",
+      "tagline": "烏日區有高鐵臺中站，並可轉乘捷運綠線與台鐵；115年10月戶籍人口 8萬2,431 人，近一年住宅可比成交單價中位數 41.5 萬／坪（286 件），為這份檔有成交的行政區中最高。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "mrt",
+          "name": "捷運綠線九張犁站",
+          "detail": "臺中市烏日區建國路915號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=0f61a447-86c5-4bdd-9282-aab066e1acfc",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線九德站",
+          "detail": "臺中市烏日區建國路639號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=34b7d9a2-228f-4c84-a969-72a7cfda0a82",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線烏日站",
+          "detail": "臺中市烏日區建國路295號",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=d2da6396-1db1-484e-8c4e-9eae063dcf88",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "mrt",
+          "name": "捷運綠線高鐵臺中站",
+          "detail": "臺中市烏日區高鐵東一路28號（連通道可轉乘高鐵臺中站與台鐵新烏日站）",
+          "source_name": "臺中捷運公司車站頁",
+          "source_url": "https://www.tmrt.com.tw/metro-life/station-information?id=6b0c61b9-4b22-4332-8483-db4a0828cedc",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵烏日站",
+          "detail": "414-42 烏日區烏日里三民街258號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3330",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵新烏日站",
+          "detail": "414-56 烏日區三和里高鐵東一路26號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3340",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "rail",
+          "name": "台鐵成功站",
+          "detail": "414-012 烏日區榮泉里中山路三段550號",
+          "source_name": "國營臺灣鐵路公司車站頁",
+          "source_url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewTransfer/3350",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hsr",
+          "name": "台灣高鐵臺中站",
+          "detail": "臺中市烏日區站區二路8號。96年1月5日隨高鐵板橋至左營段開始營運，為首批營運車站之一。",
+          "source_name": "台灣高鐵公司",
+          "source_url": "https://www.thsrc.com.tw/ArticleContent/3301e395-46b8-47aa-aa37-139e15708779",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "台74線（台中環線）",
+          "detail": "官方路況網交流道名稱含高鐵台中；另有成功交流道名稱（台鐵成功站在烏日）。成功交流道匝道地籍是否全部在烏日，本次不以地籍主張，只記路網名稱。",
+          "source_name": "交通部公路總局1968路況網",
+          "source_url": "https://www.1968services.tw/highway/74",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "國道1號王田交流道",
+          "detail": "高速公路局交流道表「王田交流道」（里程約 189）連外地名為烏日、大肚。不寫成「交流道只在烏日區境內」。",
+          "source_name": "交通部高速公路局",
+          "source_url": "https://www.freeway.gov.tw/Publish.aspx?cnid=1906&p=4617",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "烏日澄清醫院",
+          "detail": "光明路419號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "林新醫療社團法人烏日林新醫院",
+          "detail": "榮和路168號（地區醫院，不是區域醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "臺中捷運綠線（烏日文心北屯線）",
+          "status": "已完工",
+          "detail": "110/04/25 正式通車；烏日境內四站，終點為高鐵臺中站。",
+          "source_name": "捷工局；臺中捷運公司；中央社",
+          "source_url": "https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台灣高鐵臺中站",
+          "status": "已完工",
+          "detail": "96/01/05 開始營運；烏日區站區二路8號。",
+          "source_name": "台灣高鐵公司；交通部運研所／行政院國情簡介（時間軸）",
+          "source_url": "https://www.thsrc.com.tw/ArticleContent/3301e395-46b8-47aa-aa37-139e15708779",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "捷運綠線延伸大坑及彰化（南段與烏日相關）",
+          "status": "已核定",
+          "detail": "113/01/31 行政院核定可研。南段由高鐵臺中站延伸至彰化。綜規修正報告已於 115/11/13 送交通部續審，尚未核定綜規。",
+          "source_name": "交通部；捷工局 2026-11-17",
+          "source_url": "https://www.motc.gov.tw/ch/app/news_list/view?id=14&module=news&serno=f3ffa84d-b66c-429c-a59b-6011f548ec12",
+          "checked_on": "2026-11-30",
+          "flag": "可行性研究已核定；綜合規劃尚未核定"
+        },
+        {
+          "name": "台74線全線通車",
+          "status": "已完工",
+          "detail": "102/12/31；交流道名稱含高鐵台中。",
+          "source_name": "臺中市政府；1968路況網",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/948477",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 8,
+          "public": 8,
+          "private": 0
+        },
+        "junior_high": {
+          "total": 3,
+          "public": 3,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 2,
+          "public": 0,
+          "private": 2
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市烏日區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，烏日境內未列醫學中心或區域醫院；烏日澄清醫院、烏日林新醫院均為地區醫院。",
+        "no_mrt": "",
+        "no_rail": "",
+        "road": "",
+        "projects_extra": "屯區捷運紫線官方說明「南接烏日大慶地區」；大慶站地址在南區，紫線可研尚未核定。為免把尚未核定路線寫成烏日境內設站，本區不把紫線列為正式條目，只在未列入說明。"
+      },
+      "unlisted": [
+        "私辦商場或購物城名稱（本次未核對公務地址頁）。",
+        "啤酒廠等工業觀光點：本次未核對主責機關正式頁。",
+        "綠線延伸南段的確定站名、站址與工期（可研已核定、綜規尚未核定，細節以交通部／捷工局後續為準）。",
+        "紫線是否在烏日設站（官方僅寫南接烏日大慶地區，可研尚未核定）。",
+        "大專未另下載名錄。",
+        "公園未逐一對官方公園名冊。"
+      ]
+    },
+    {
+      "id": "大里區",
+      "slug": "dali",
+      "name": "大里區",
+      "tagline": "大里是臺中市戶籍人口第三多的行政區（115年10月 21萬0,041 人），區內有仁愛醫院（區域醫院）、台74線交流道與臺中軟體園區；捷運綠線未在本區設站，屯區捷運紫線規劃行經大里。",
+      "tagline_status": "confirmed",
+      "tagline_confirmed_on": "2026-11-30",
+      "amenities": [
+        {
+          "category": "road",
+          "name": "台74線（台中環線）",
+          "detail": "行經大里。官方路況網交流道名稱含大里一、大里二。",
+          "source_name": "交通部公路總局1968路況網",
+          "source_url": "https://www.1968services.tw/highway/74",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "road",
+          "name": "台74線草湖交流道",
+          "detail": "112年10月31日通車。行政院與市府新聞均載明服務大里、霧峰，並提到帶動軟體園區發展。",
+          "source_name": "行政院；臺中市政府",
+          "source_url": "https://www.ey.gov.tw/Page/9277F759E41CCD91/1cdff180-bc30-47ac-8f79-235031d42ae8",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "landmark",
+          "name": "臺中軟體園區",
+          "detail": "臺中市大里區科技路1號。",
+          "source_name": "臺中市政府經濟發展局",
+          "source_url": "https://www.economic.taichung.gov.tw/16103/16153/16271/2157070/2626299/2626305",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "仁愛醫療財團法人大里仁愛醫院",
+          "detail": "東榮路483號（區域醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "達明眼科醫院",
+          "detail": "中興路二段490號（地區醫院）",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "category": "hospital",
+          "name": "霧峰澄清醫院",
+          "detail": "名冊地址為大里區成功路55號。名稱含「霧峰」，但衛生局名冊地址在大里，故列入本區，並在卡片上寫明名稱與地址不一致。",
+          "source_name": "臺中市衛生局《臺中市醫院名冊》（115年1月7日更新）",
+          "source_url": "https://www.health.taichung.gov.tw/media/1359569/1150107%E6%9B%B4%E6%96%B0%E8%87%BA%E4%B8%AD%E5%B8%82%E9%86%AB%E9%99%A2%E5%90%8D%E5%86%8A64.pdf",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "projects": [
+        {
+          "name": "台74線全線通車",
+          "status": "已完工",
+          "detail": "102/12/31；交流道名稱含大里一、大里二。",
+          "source_name": "臺中市政府；1968路況網",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/948477",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "台74線草湖交流道",
+          "status": "已完工",
+          "detail": "112/10/31 通車，服務大里、霧峰。",
+          "source_name": "行政院；臺中市政府新聞",
+          "source_url": "https://www.taichung.gov.tw/8868/8872/9962/2486514",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "臺中軟體園區",
+          "status": "已完工",
+          "detail": "大里區科技路1號，屬營運中產業園區。",
+          "source_name": "臺中市政府經濟發展局",
+          "source_url": "https://www.economic.taichung.gov.tw/16103/16153/16271/2157070/2626299/2626305",
+          "checked_on": "2026-11-30"
+        },
+        {
+          "name": "屯區捷運環狀線（紫線）",
+          "status": "規劃中",
+          "detail": "可行性研究修正於 115/11/13 函送交通部審查，尚未核定。官方：全長約 16.2 公里、16 座高架站，北起綠線延伸段 G1 站，行經北屯、太平、大里。",
+          "source_name": "臺中市政府捷運工程局 2026-11-17",
+          "source_url": "https://tcrt.taichung.gov.tw/latestevent/Details?Parser=9%2C4%2C160%2C%2C%2C%2C1714",
+          "checked_on": "2026-11-30"
+        }
+      ],
+      "schools": {
+        "elementary": {
+          "total": 12,
+          "public": 12,
+          "private": 0
+        },
+        "junior_high": {
+          "total": 5,
+          "public": 5,
+          "private": 0
+        },
+        "senior_high": {
+          "total": 5,
+          "public": 2,
+          "private": 3
+        },
+        "source_name": "教育部115學年名錄（地址含「臺中市大里區」）",
+        "source_urls": [
+          "https://stats.moe.gov.tw/files/school/115/e1_new.csv",
+          "https://stats.moe.gov.tw/files/opendata/j1_new.csv",
+          "https://stats.moe.gov.tw/files/school/115/high.csv",
+          "https://data.gov.tw/dataset/6087",
+          "https://data.gov.tw/dataset/6088"
+        ],
+        "checked_on": "2026-11-30",
+        "note": "國中名錄檔含多年，需篩學年度=115。卡片以數量加連結為主，不必列完全校。本次未另計大專。"
+      },
+      "notes": {
+        "hospital_nearby": "名冊上，大里境內有 1 家區域醫院（大里仁愛醫院），沒有醫學中心。霧峰澄清醫院名稱含霧峰，名冊地址在大里。",
+        "no_mrt": "本區無綠線車站（官方地址）。",
+        "no_rail": "查證日未查到官方地址在大里區的台鐵車站。",
+        "road": "",
+        "projects_extra": "時間軸另有「台63銜接國3」相關條目，但註記未找到官方新聞稿、採媒體，本區不列為已核定或施工中工程。"
+      },
+      "unlisted": [
+        "「中興路商圈」等非正式商圈名稱。",
+        "第十五期等市地重劃的正式工程狀態（本次未對到可引用的建設局進度頁）。",
+        "台63銜接國3的核定或施工狀態（時間軸註記僅見媒體、無官方稿）。",
+        "捷運綠線在大里設站（官方無本區車站）。",
+        "大專未另下載名錄；國立興大附中已計入高中名錄（校址在大里，不是興大本部）。",
+        "公園未逐一對官方公園名冊。",
+        "將「霧峰澄清醫院」因名稱而改列霧峰：名冊地址在大里，應如實寫出。"
+      ]
+    }
+  ]
+}

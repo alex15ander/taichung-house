@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>台中行政區速查｜翔買鶴厝</title>
+  <meta name="description" content="查台中八個行政區的定位、近一年行情、戶籍人口、交通機能與重大建設。行情與人口來自官方資料檔，僅供參考。">
+  <meta name="theme-color" content="#F5F5F7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台中行政區速查｜翔買鶴厝">
+  <meta property="og:description" content="查台中八個行政區的定位、近一年行情、戶籍人口、交通機能與重大建設。行情與人口來自官方資料檔，僅供參考。">
+  <meta property="og:url" content="https://alex15ander.github.io/taichung-house/districts/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F5F5F7;
+    }
+
+    body {
+      background-color: #F5F5F7;
+      color: #0F2042;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0F2042;
+      outline-offset: 2px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 20px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Site Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2042;
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #E8E8ED;
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-back-pill:hover {
+      background-color: #DEDEE3;
+    }
+
+    .header-hero {
+      text-align: left;
+      padding: 4px 0 0;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F2042;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #6E6E73;
+      line-height: 1.45;
+    }
+
+    /* Chips Bar */
+    .chips-bar-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 0;
+      margin: -4px 0;
+    }
+
+    .chips-bar-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chips-bar {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+
+    .district-chip {
+      background-color: #FFFFFF;
+      color: #0F2042;
+      border: 1px solid #D2D2D7;
+      border-radius: 980px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+    }
+
+    .district-chip:hover {
+      background-color: #E8E8ED;
+      border-color: #C7C7CC;
+    }
+
+    .district-chip.is-active {
+      background-color: #0F2042;
+      color: #FFFFFF;
+      border-color: #0F2042;
+      font-weight: 600;
+    }
+
+    /* Main Card */
+    .main-card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @media (min-width: 600px) {
+      .main-card {
+        padding: 28px 28px;
+      }
+    }
+
+    /* Section Styles */
+    .card-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-section + .card-section {
+      border-top: 1px solid #E5E5EA;
+      padding-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F2042;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-meta-line {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.4;
+    }
+
+    /* Tagline / Positioning */
+    .tagline-content {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1C1C1E;
+    }
+
+    .draft-badge {
+      display: inline-block;
+      vertical-align: middle;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6E6E73;
+      background-color: #E8E8ED;
+      border: 1px solid #D2D2D7;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E5E5EA;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #E5E5EA;
+      text-align: right;
+    }
+
+    .data-table th:first-child,
+    .data-table td:first-child {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E5E5EA;
+      z-index: 1;
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .data-table thead th {
+      background-color: #F5F5F7;
+      color: #6E6E73;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .data-table thead th:first-child {
+      background-color: #F5F5F7;
+      z-index: 2;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover td {
+      background-color: #F9F9FB;
+    }
+
+    .data-table tbody tr:hover td:first-child {
+      background-color: #F9F9FB;
+    }
+
+    /* Projects Table specific wrap */
+    .projects-table td:last-child {
+      text-align: left;
+      white-space: normal;
+      min-width: 240px;
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .projects-table th:last-child {
+      text-align: left;
+    }
+
+    .projects-table td:nth-child(2),
+    .projects-table th:nth-child(2) {
+      text-align: center;
+      min-width: 80px;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .status-done {
+      background-color: #E3F2FD;
+      color: #0D47A1;
+    }
+
+    .status-building {
+      background-color: #FFF3E0;
+      color: #E65100;
+    }
+
+    .status-approved {
+      background-color: #E8F5E9;
+      color: #1B5E20;
+    }
+
+    .status-planning {
+      background-color: #F3E5F5;
+      color: #4A148C;
+    }
+
+    .project-flag {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #8E8E93;
+      line-height: 1.35;
+      font-weight: normal;
+    }
+
+    .project-source-link {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #0F2042;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .project-source-link:hover {
+      color: #1A346B;
+    }
+
+    /* Population List */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #1C1C1E;
+    }
+
+    .stat-item-primary {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .stat-highlight {
+      font-weight: 600;
+    }
+
+    .stat-note-inline {
+      font-size: 13px;
+      color: #6E6E73;
+    }
+
+    .age-bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+      background-color: #F9F9FB;
+      border: 1px solid #E5E5EA;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .age-bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .age-bar-label {
+      color: #6E6E73;
+      font-weight: 500;
+    }
+
+    .age-bar-val {
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    /* Amenities Subsections */
+    .amenities-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .amenity-subgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .amenity-subheading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F2042;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .amenity-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .amenity-item {
+      background-color: #F9F9FB;
+      border: 1px solid #E5E5EA;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .amenity-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .amenity-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .amenity-source-link {
+      font-size: 12px;
+      color: #6E6E73;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .amenity-source-link:hover {
+      color: #0F2042;
+    }
+
+    .amenity-detail {
+      font-size: 14px;
+      color: #48484A;
+      line-height: 1.45;
+    }
+
+    .amenity-note-block {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.5;
+      background-color: #F2F2F7;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 4px;
+    }
+
+    .schools-summary-card {
+      background-color: #F9F9FB;
+      border: 1px solid #E5E5EA;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Section Links & Callouts */
+    .tool-link-row {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tool-link-row a {
+      color: #0F2042;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tool-link-row a:hover {
+      color: #1A346B;
+    }
+
+    .table-note {
+      font-size: 13px;
+      color: #8E8E93;
+      line-height: 1.5;
+    }
+
+    .error-notice {
+      color: #8E8E93;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 8px 0;
+    }
+
+    /* Sources Section */
+    .sources-content {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 24px 4px 16px;
+      color: #8E8E93;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: #8E8E93;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header -->
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a id="brand-nav-link" href="https://alex15ander.github.io/ecard/#buy" class="brand-nav-link" title="回電子名片買房分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <a id="nav-back-pill" href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill">‹ 回買房</a>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">台中行政區速查</h1>
+        <p class="page-subtitle">先認識這個區的人口、行情與建設。</p>
+      </div>
+    </header>
+
+    <!-- District Chips -->
+    <nav class="chips-bar-wrap" aria-label="選擇行政區">
+      <div class="chips-bar" id="chips-bar" role="tablist">
+        <!-- 8 chips will be populated here -->
+      </div>
+    </nav>
+
+    <!-- Main Single Card -->
+    <main class="main-card" id="main-card">
+      <!-- 4.1 定位 -->
+      <section class="card-section" aria-labelledby="section-title-position">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-position">定位</h2>
+        </div>
+        <div id="position-content" class="tagline-content">
+          載入中…
+        </div>
+      </section>
+
+      <!-- 4.2 行情 -->
+      <section class="card-section" aria-labelledby="section-title-comps">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-comps">行情</h2>
+          <div id="comps-meta-line" class="section-meta-line">
+            近 12 個月可比成交・單價已扣車位・萬／坪
+          </div>
+        </div>
+        <div id="comps-content">
+          載入中…
+        </div>
+        <div class="tool-link-row">
+          <a id="price-check-link" href="../price-check/">用同一批資料到「開價合不合理」看自己的開價。</a>
+        </div>
+      </section>
+
+      <!-- 4.3 人口 -->
+      <section class="card-section" aria-labelledby="section-title-pop">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-pop">人口</h2>
+          <div id="pop-meta-line" class="section-meta-line">
+            最新戶籍人口統計
+          </div>
+        </div>
+        <div id="pop-content">
+          載入中…
+        </div>
+        <div class="tool-link-row">
+          <a id="population-link" href="../population/">到「全台／台中人口」看更完整的統計。</a>
+        </div>
+      </section>
+
+      <!-- 4.4 交通與機能 -->
+      <section class="card-section" aria-labelledby="section-title-amenities">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-amenities">交通與機能</h2>
+        </div>
+        <div id="amenities-content" class="amenities-wrap">
+          載入中…
+        </div>
+      </section>
+
+      <!-- 4.5 重大建設 -->
+      <section class="card-section" aria-labelledby="section-title-projects">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-projects">重大建設</h2>
+        </div>
+        <div id="projects-content">
+          載入中…
+        </div>
+      </section>
+
+      <!-- 4.6 來源與查證日期 -->
+      <section class="card-section" aria-labelledby="section-title-sources">
+        <div class="section-header">
+          <h2 class="section-title" id="section-title-sources">來源與查證日期</h2>
+        </div>
+        <div id="sources-content" class="sources-content">
+          行情來源為內政部不動產成交案件實際資訊；人口來源為內政部戶政司開放資料；交通、醫院、學校、建設見各條來源。
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>本頁僅供參考，不是估價、不是投資建議，也不能代表某一棟或某一戶的市價。最新一、兩個月的成交件數會偏少，因為實價登錄有登記時間差。戶籍人口的最新月若與去年 12 月相比，不是同月比較。</p>
+      <p id="footer-meta-line" class="footer-meta"></p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // 8 Districts Definition in strict required order
+      const DISTRICTS = [
+        { name: '北屯區', slug: 'beitun' },
+        { name: '南區', slug: 'nan' },
+        { name: '西區', slug: 'xi' },
+        { name: '北區', slug: 'bei' },
+        { name: '南屯區', slug: 'nantun' },
+        { name: '西屯區', slug: 'xitun' },
+        { name: '烏日區', slug: 'wuri' },
+        { name: '大里區', slug: 'dali' }
+      ];
+
+      // Data state
+      let rawDistrictsData = null;
+      let rawCompsData = null;
+      let rawPopulationData = null; // parsed structure
+
+      let currentDistrict = '北屯區';
+      let currentFrom = '';
+
+      // Elements
+      const brandNavLink = document.getElementById('brand-nav-link');
+      const navBackPill = document.getElementById('nav-back-pill');
+      const chipsBar = document.getElementById('chips-bar');
+
+      const positionContent = document.getElementById('position-content');
+      const compsMetaLine = document.getElementById('comps-meta-line');
+      const compsContent = document.getElementById('comps-content');
+      const priceCheckLink = document.getElementById('price-check-link');
+
+      const popMetaLine = document.getElementById('pop-meta-line');
+      const popContent = document.getElementById('pop-content');
+      const populationLink = document.getElementById('population-link');
+
+      const amenitiesContent = document.getElementById('amenities-content');
+      const projectsContent = document.getElementById('projects-content');
+      const sourcesContent = document.getElementById('sources-content');
+      const footerMetaLine = document.getElementById('footer-meta-line');
+
+      // Quantile calculation strictly following specifications
+      function calculateStats(unitPrices) {
+        if (!unitPrices || unitPrices.length === 0) return null;
+        const sorted = unitPrices.slice().sort((a, b) => a - b);
+        const n = sorted.length;
+        function getQuantile(q) {
+          if (n === 1) return sorted[0];
+          const p = q * (n - 1);
+          const i = Math.floor(p);
+          const f = p - i;
+          if (i + 1 < n) {
+            return sorted[i] * (1 - f) + sorted[i + 1] * f;
+          }
+          return sorted[i];
+        }
+        return {
+          count: n,
+          p25: getQuantile(0.25),
+          median: getQuantile(0.50),
+          p75: getQuantile(0.75)
+        };
+      }
+
+      // Format date in Asia/Taipei
+      function formatTaipeiDate(isoString) {
+        if (!isoString) return '';
+        try {
+          const d = new Date(isoString);
+          if (isNaN(d.getTime())) return isoString;
+          const formatter = new Intl.DateTimeFormat('zh-TW', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          });
+          const parts = formatter.formatToParts(d);
+          const y = parts.find(p => p.type === 'year').value;
+          const m = parts.find(p => p.type === 'month').value;
+          const day = parts.find(p => p.type === 'day').value;
+          return `${y}/${m}/${day}`;
+        } catch (e) {
+          return isoString.split('T')[0].replace(/-/g, '/');
+        }
+      }
+
+      // Initialize URL parameters
+      function readUrlParams() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromVal = urlParams.get('from');
+        currentFrom = (fromVal === 'invest') ? 'invest' : '';
+
+        const dParam = (urlParams.get('d') || '').trim();
+        let matched = null;
+        if (dParam) {
+          const lower = dParam.toLowerCase();
+          matched = DISTRICTS.find(d => d.name === dParam || d.slug === lower);
+        }
+        currentDistrict = matched ? matched.name : '北屯區';
+      }
+
+      // Update Header Navigation based on `from`
+      function updateNavHeader() {
+        if (currentFrom === 'invest') {
+          brandNavLink.href = 'https://alex15ander.github.io/ecard/#investor';
+          brandNavLink.title = '回電子名片投資客分頁';
+          navBackPill.href = 'https://alex15ander.github.io/ecard/#investor';
+          navBackPill.textContent = '‹ 回投資客';
+        } else {
+          brandNavLink.href = 'https://alex15ander.github.io/ecard/#buy';
+          brandNavLink.title = '回電子名片買房分頁';
+          navBackPill.href = 'https://alex15ander.github.io/ecard/#buy';
+          navBackPill.textContent = '‹ 回買房';
+        }
+      }
+
+      // Render Chips
+      function renderChips() {
+        chipsBar.innerHTML = '';
+        DISTRICTS.forEach(dist => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'district-chip' + (dist.name === currentDistrict ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', dist.name === currentDistrict ? 'true' : 'false');
+          btn.textContent = dist.name;
+          btn.addEventListener('click', () => {
+            if (currentDistrict !== dist.name) {
+              selectDistrict(dist.name);
+            }
+          });
+          chipsBar.appendChild(btn);
+        });
+      }
+
+      // Select District & update History
+      function selectDistrict(distName) {
+        currentDistrict = distName;
+        // Update URL via pushState
+        const url = new URL(window.location.href);
+        url.searchParams.set('d', distName);
+        if (currentFrom === 'invest') {
+          url.searchParams.set('from', 'invest');
+        } else {
+          url.searchParams.delete('from');
+        }
+        window.history.pushState({ district: distName }, '', url.toString());
+
+        // Update active chip UI
+        const buttons = chipsBar.querySelectorAll('.district-chip');
+        buttons.forEach(btn => {
+          const isActive = btn.textContent === distName;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+
+        // Render card content
+        renderDistrictCard();
+      }
+
+      // Data Loaders
+      async function loadDistrictsJson() {
+        const urls = [
+          'https://alex15ander.github.io/taichung-house/data/districts.json',
+          '../data/districts.json'
+        ];
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              rawDistrictsData = await res.json();
+              return;
+            }
+          } catch (e) {}
+        }
+        rawDistrictsData = null;
+      }
+
+      async function loadCompsJson() {
+        const urls = [
+          'https://alex15ander.github.io/taichung-house/data/comps-12m.json',
+          '../data/comps-12m.json'
+        ];
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              rawCompsData = await res.json();
+              return;
+            }
+          } catch (e) {}
+        }
+        rawCompsData = null;
+      }
+
+      async function loadPopulationData() {
+        const urls = [
+          'https://alex15ander.github.io/taichung-house/population/data/summary.js',
+          '../population/data/summary.js'
+        ];
+        let csvText = '';
+        for (const url of urls) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              const text = await res.text();
+              const firstQuote = text.indexOf('"');
+              const lastQuote = text.lastIndexOf('"');
+              if (firstQuote !== -1 && lastQuote > firstQuote) {
+                const inner = text.substring(firstQuote + 1, lastQuote);
+                csvText = inner.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\\r/g, '\r');
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+
+        // Script tag fallback if fetch blocked
+        if (!csvText && window.POPULATION_SUMMARY_DATA) {
+          csvText = window.POPULATION_SUMMARY_DATA.replace(/\r\n/g, '\n');
+        }
+
+        if (!csvText) {
+          // Attempt script injection as last resort
+          await new Promise(resolve => {
+            const s = document.createElement('script');
+            s.src = '../population/data/summary.js';
+            s.onload = () => {
+              if (window.POPULATION_SUMMARY_DATA) {
+                csvText = window.POPULATION_SUMMARY_DATA.replace(/\r\n/g, '\n');
+              }
+              resolve();
+            };
+            s.onerror = () => resolve();
+            document.head.appendChild(s);
+          });
+        }
+
+        if (!csvText) {
+          rawPopulationData = null;
+          return;
+        }
+
+        // Parse CSV
+        // format: 年月,縣市,區,性別,年齡組,人數
+        const lines = csvText.split('\n');
+        const data = {}; // data[period][dist][gender][ageGroup] = count
+        const periodsSet = new Set();
+        const districtsSet = new Set();
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const parts = line.split(',');
+          if (parts.length < 6) continue;
+          const period = parts[0];
+          const city = parts[1];
+          const dist = parts[2];
+          const gender = parts[3];
+          const ageGroup = parts[4];
+          const count = parseInt(parts[5], 10);
+
+          if (city !== '臺中市' && city !== '台中市') continue;
+          if (dist === '全區') continue;
+
+          if (!data[period]) data[period] = {};
+          if (!data[period][dist]) data[period][dist] = {};
+          if (!data[period][dist][gender]) data[period][dist][gender] = {};
+          data[period][dist][gender][ageGroup] = (data[period][dist][gender][ageGroup] || 0) + (isNaN(count) ? 0 : count);
+
+          periodsSet.add(period);
+          districtsSet.add(dist);
+        }
+
+        const sortedPeriods = Array.from(periodsSet).sort((a, b) => {
+          const [y1, m1] = a.split('/').map(Number);
+          const [y2, m2] = b.split('/').map(Number);
+          return y1 === y2 ? m1 - m2 : y1 - y2;
+        });
+
+        rawPopulationData = {
+          data,
+          periods: sortedPeriods,
+          districts: Array.from(districtsSet)
+        };
+      }
+
+      // Escape HTML helper
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 4.1 Render Positioning
+      function renderPositioning(districtCurated) {
+        if (!districtCurated) {
+          positionContent.innerHTML = '<p class="error-notice">這個區的說明暫時讀不到，請稍後再試。</p>';
+          return;
+        }
+
+        const isDraft = districtCurated.tagline_status === 'draft';
+        const badgeHtml = isDraft ? '<span class="draft-badge">待翔哥確認</span>' : '';
+        positionContent.innerHTML = `<p>${badgeHtml}${escapeHtml(districtCurated.tagline || '')}</p>`;
+      }
+
+      // 4.2 Render Comps
+      function renderComps() {
+        priceCheckLink.href = `../price-check/?district=${encodeURIComponent(currentDistrict)}`;
+
+        if (!rawCompsData || !rawCompsData.rows) {
+          compsMetaLine.textContent = '近 12 個月可比成交・單價已扣車位・萬／坪';
+          compsContent.innerHTML = '<p class="error-notice">這個區的行情資料暫時讀不到，請稍後再試。本頁不會用假設的成交數字代替。</p>';
+          return;
+        }
+
+        const wStart = rawCompsData.window_start || '—';
+        const wEnd = rawCompsData.window_end || '—';
+        compsMetaLine.textContent = `近 12 個月可比成交・${wStart}–${wEnd}・單價已扣車位・萬／坪`;
+
+        const distRows = rawCompsData.rows.filter(r => r[0] === currentDistrict);
+        const types = ['全體', '電梯大樓', '華廈', '透天', '公寓'];
+
+        let rowsHtml = '';
+        types.forEach(t => {
+          let prices = [];
+          if (t === '全體') {
+            prices = distRows
+              .filter(r => ['電梯大樓', '華廈', '透天', '公寓'].includes(r[1]))
+              .map(r => r[4]);
+          } else {
+            prices = distRows.filter(r => r[1] === t).map(r => r[4]);
+          }
+
+          const stats = calculateStats(prices);
+          if (!stats || stats.count === 0) {
+            rowsHtml += `
+              <tr>
+                <td>${escapeHtml(t)}</td>
+                <td>0</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            `;
+          } else {
+            const countStr = stats.count.toLocaleString();
+            const medStr = stats.median.toFixed(1);
+            const rangeStr = `${stats.p25.toFixed(1)}～${stats.p75.toFixed(1)}`;
+            rowsHtml += `
+              <tr>
+                <td>${escapeHtml(t)}</td>
+                <td>${countStr}</td>
+                <td>${medStr}</td>
+                <td>${rangeStr}</td>
+              </tr>
+            `;
+          }
+        });
+
+        compsContent.innerHTML = `
+          <div class="table-scroll-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>類型</th>
+                  <th>件數</th>
+                  <th>中位數</th>
+                  <th>中間區間</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // 4.3 Render Population
+      function renderPopulation() {
+        populationLink.href = `../population/?city=臺中市&dist=${encodeURIComponent(currentDistrict)}`;
+
+        if (!rawPopulationData || !rawPopulationData.periods || rawPopulationData.periods.length === 0) {
+          popMetaLine.textContent = '最新戶籍人口統計';
+          popContent.innerHTML = '<p class="error-notice">這個區的人口資料暫時讀不到，請稍後再試。本頁不會用假設的人口數字代替。</p>';
+          return;
+        }
+
+        const periods = rawPopulationData.periods;
+        const latestPeriod = periods[periods.length - 1]; // e.g. "115/10"
+        const [latestY, latestM] = latestPeriod.split('/').map(Number);
+        popMetaLine.textContent = `資料月份：${latestPeriod}`;
+
+        const data = rawPopulationData.data;
+
+        // Helper to get total population of a district in a period
+        function getDistPop(p, dist) {
+          if (!data[p] || !data[p][dist]) return null;
+          const male = Object.values(data[p][dist]['男'] || {}).reduce((a, b) => a + b, 0);
+          const female = Object.values(data[p][dist]['女'] || {}).reduce((a, b) => a + b, 0);
+          return { total: male + female, male, female };
+        }
+
+        const latestDist = getDistPop(latestPeriod, currentDistrict);
+        if (!latestDist) {
+          popContent.innerHTML = '<p class="error-notice">這個區的人口資料暫時讀不到，請稍後再試。本頁不會用假設的人口數字代替。</p>';
+          return;
+        }
+
+        // City total and Rank in 29 districts
+        const distTotals = [];
+        rawPopulationData.districts.forEach(d => {
+          const pop = getDistPop(latestPeriod, d);
+          if (pop) {
+            distTotals.push({ dist: d, total: pop.total });
+          }
+        });
+        distTotals.sort((a, b) => b.total - a.total);
+        const cityTotal = distTotals.reduce((sum, item) => sum + item.total, 0);
+        const rankIndex = distTotals.findIndex(item => item.dist === currentDistrict);
+        const rank = rankIndex !== -1 ? rankIndex + 1 : '—';
+        const pctCity = cityTotal > 0 ? ((latestDist.total / cityTotal) * 100).toFixed(1) : '—';
+
+        // Formatting helpers
+        function formatDiff(cur, prev) {
+          const diff = cur - prev;
+          const pct = prev > 0 ? ((diff / prev) * 100).toFixed(2) : '0.00';
+          const diffStr = diff > 0 ? `+${diff.toLocaleString()}` : diff.toLocaleString();
+          const pctStr = diff > 0 ? `+${pct}%` : `${pct}%`;
+          return `<span class="stat-highlight">${diffStr}</span>（${pctStr}）`;
+        }
+
+        // Compare to previous year Dec
+        // If latestM is 12, compare to (latestY - 1)/12 (同月)
+        // If latestM is not 12 (e.g. 10), compare to (latestY - 1)/12 (非同月)
+        let prevYearDec = `${latestY - 1}/12`;
+        let prevYearDecPop = getDistPop(prevYearDec, currentDistrict);
+
+        let compareToPrevDecHtml = '';
+        if (prevYearDecPop) {
+          const diffFormatted = formatDiff(latestDist.total, prevYearDecPop.total);
+          const isNotSameMonth = latestM !== 12;
+          const noteStr = isNotSameMonth ? `<span class="stat-note-inline">（比較對象為 ${prevYearDec}，非同月）</span>` : '（較上年同月）';
+          compareToPrevDecHtml = `
+            <div class="stat-item">
+              <div>較 ${prevYearDec} 的 ${prevYearDecPop.total.toLocaleString()}：${diffFormatted} ${noteStr}</div>
+            </div>
+          `;
+        }
+
+        // Full year comparison: latest December vs previous December (e.g. 114/12 vs 113/12)
+        let fullYearHtml = '';
+        let targetDec = latestM === 12 ? `${latestY}/12` : `${latestY - 1}/12`;
+        let priorDec = latestM === 12 ? `${latestY - 1}/12` : `${latestY - 2}/12`;
+        let targetDecPop = getDistPop(targetDec, currentDistrict);
+        let priorDecPop = getDistPop(priorDec, currentDistrict);
+        if (targetDecPop && priorDecPop) {
+          const diffFormatted = formatDiff(targetDecPop.total, priorDecPop.total);
+          fullYearHtml = `
+            <div class="stat-item">
+              <div>完整年：${targetDec} 較 ${priorDec}：${diffFormatted}</div>
+            </div>
+          `;
+        }
+
+        // 5 years comparisons:
+        // 1. latestPeriod vs 5 years ago Dec (e.g. 115/10 vs 110/12)
+        // 2. full 5 years: targetDec vs 5 years prior (e.g. 114/12 vs 109/12)
+        let fiveYearsHtml = '';
+        let fiveYearsAgoDec = `${latestY - 5}/12`;
+        let fiveYearsAgoPop = getDistPop(fiveYearsAgoDec, currentDistrict);
+
+        let fiveFullDecStart = latestM === 12 ? `${latestY - 5}/12` : `${latestY - 6}/12`;
+        let fiveFullDecEnd = latestM === 12 ? `${latestY}/12` : `${latestY - 1}/12`;
+        let fiveFullEndPop = getDistPop(fiveFullDecEnd, currentDistrict);
+        let fiveFullStartPop = getDistPop(fiveFullDecStart, currentDistrict);
+
+        let fiveYearsParts = [];
+        if (fiveYearsAgoPop) {
+          const diff1 = formatDiff(latestDist.total, fiveYearsAgoPop.total);
+          const yearsDiff = latestY - (latestY - 5) - 1; // e.g. 4
+          const monthNote = latestM !== 12 ? `（約 ${yearsDiff} 年 ${latestM} 個月、非同月）` : '（滿五年同月）';
+          fiveYearsParts.push(`<div>${latestPeriod} 較 ${fiveYearsAgoDec} 的 ${fiveYearsAgoPop.total.toLocaleString()}：${diff1} <span class="stat-note-inline">${monthNote}</span></div>`);
+        }
+        if (fiveFullEndPop && fiveFullStartPop) {
+          const diff2 = formatDiff(fiveFullEndPop.total, fiveFullStartPop.total);
+          fiveYearsParts.push(`<div>滿五年年底：${fiveFullDecEnd} 較 ${fiveFullDecStart} 的 ${fiveFullStartPop.total.toLocaleString()}：${diff2}</div>`);
+        }
+        if (fiveYearsParts.length > 0) {
+          fiveYearsHtml = `
+            <div class="stat-item">
+              <div class="stat-highlight">近五年變動：</div>
+              ${fiveYearsParts.join('')}
+            </div>
+          `;
+        }
+
+        // Age structure for latest period
+        const distAgeData = data[latestPeriod][currentDistrict] || {};
+        const maleAge = distAgeData['男'] || {};
+        const femaleAge = distAgeData['女'] || {};
+
+        function sumAge(groups) {
+          let s = 0;
+          groups.forEach(g => {
+            s += (maleAge[g] || 0) + (femaleAge[g] || 0);
+          });
+          return s;
+        }
+
+        const age0to14 = sumAge(['0-4', '5-9', '10-14']);
+        const age15to64 = sumAge(['15-19', '20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59', '60-64']);
+        const age65plus = sumAge(['65-69', '70-74', '75-79', '80-84', '85-89', '90-94', '95-99', '100+']);
+
+        const pct0to14 = latestDist.total > 0 ? ((age0to14 / latestDist.total) * 100).toFixed(1) : '0.0';
+        const pct15to64 = latestDist.total > 0 ? ((age15to64 / latestDist.total) * 100).toFixed(1) : '0.0';
+        const pct65plus = latestDist.total > 0 ? ((age65plus / latestDist.total) * 100).toFixed(1) : '0.0';
+
+        popContent.innerHTML = `
+          <div class="stat-list">
+            <div class="stat-item">
+              <div class="stat-item-primary">戶籍人口 ${latestDist.total.toLocaleString()}（男 ${latestDist.male.toLocaleString()}、女 ${latestDist.female.toLocaleString()}）</div>
+              <div>全市第 ${rank}，約占 ${pctCity}%（全市 ${cityTotal.toLocaleString()}）</div>
+            </div>
+
+            ${compareToPrevDecHtml}
+            ${fullYearHtml}
+            ${fiveYearsHtml}
+
+            <div class="stat-item">
+              <div class="stat-highlight">年齡結構三階段：</div>
+              <div class="age-bars-wrap">
+                <div class="age-bar-row">
+                  <span class="age-bar-label">0–14 歲（幼年）</span>
+                  <span class="age-bar-val">${age0to14.toLocaleString()}（${pct0to14}%）</span>
+                </div>
+                <div class="age-bar-row">
+                  <span class="age-bar-label">15–64 歲（青壯年）</span>
+                  <span class="age-bar-val">${age15to64.toLocaleString()}（${pct15to64}%）</span>
+                </div>
+                <div class="age-bar-row">
+                  <span class="age-bar-label">65 歲以上（老年）</span>
+                  <span class="age-bar-val">${age65plus.toLocaleString()}（${pct65plus}%）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4.4 Render Amenities & Transit
+      function renderAmenities(districtCurated) {
+        if (!districtCurated) {
+          amenitiesContent.innerHTML = '<p class="error-notice">這個區的機能資料暫時讀不到，請稍後再試。</p>';
+          return;
+        }
+
+        const amenities = districtCurated.amenities || [];
+        const notes = districtCurated.notes || {};
+        const schools = districtCurated.schools || null;
+
+        // Group definitions strictly following required categories
+        const categories = [
+          {
+            key: 'mrt',
+            title: '捷運',
+            filter: a => a.category === 'mrt' || a.category === 'project_related',
+            note: notes.no_mrt
+          },
+          {
+            key: 'rail',
+            title: '台鐵',
+            filter: a => a.category === 'rail',
+            note: notes.no_rail
+          },
+          {
+            key: 'hsr',
+            title: '高鐵',
+            filter: a => a.category === 'hsr',
+            note: null
+          },
+          {
+            key: 'road',
+            title: '快速道路與國道',
+            filter: a => a.category === 'road',
+            note: notes.road
+          },
+          {
+            key: 'landmark',
+            title: '地標',
+            filter: a => a.category === 'landmark',
+            note: null
+          },
+          {
+            key: 'hospital',
+            title: '醫院',
+            filter: a => a.category === 'hospital',
+            note: notes.hospital_nearby
+          }
+        ];
+
+        let html = '';
+
+        categories.forEach(cat => {
+          const items = amenities.filter(cat.filter);
+          const hasNote = Boolean(cat.note && cat.note.trim());
+
+          // If neither items nor note exist, do not display this category section
+          if (items.length === 0 && !hasNote) return;
+
+          let itemsHtml = '';
+          if (items.length > 0) {
+            itemsHtml = `
+              <ul class="amenity-items-list">
+                ${items.map(item => {
+                  const sourceLink = item.source_url
+                    ? `<a href="${escapeHtml(item.source_url)}" class="amenity-source-link" target="_blank" rel="noopener noreferrer">${escapeHtml(item.source_name || '來源')}</a>`
+                    : '';
+                  return `
+                    <li class="amenity-item">
+                      <div class="amenity-title-row">
+                        <span class="amenity-name">${escapeHtml(item.name)}</span>
+                        ${sourceLink}
+                      </div>
+                      ${item.detail ? `<div class="amenity-detail">${escapeHtml(item.detail)}</div>` : ''}
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            `;
+          }
+
+          let noteHtml = '';
+          if (hasNote) {
+            noteHtml = `<div class="amenity-note-block">${escapeHtml(cat.note)}</div>`;
+          }
+
+          html += `
+            <div class="amenity-subgroup">
+              <h3 class="amenity-subheading">${escapeHtml(cat.title)}</h3>
+              ${itemsHtml}
+              ${noteHtml}
+            </div>
+          `;
+        });
+
+        // Schools section
+        if (schools) {
+          const elem = schools.elementary || {};
+          const jhs = schools.junior_high || {};
+          const shs = schools.senior_high || {};
+
+          let sourceUrlsHtml = '';
+          if (schools.source_urls && schools.source_urls.length > 0) {
+            sourceUrlsHtml = `<a href="${escapeHtml(schools.source_urls[0])}" class="amenity-source-link" target="_blank" rel="noopener noreferrer">${escapeHtml(schools.source_name || '教育部統計資料')}</a>`;
+          } else if (schools.source_name) {
+            sourceUrlsHtml = `<span class="stat-note-inline">${escapeHtml(schools.source_name)}</span>`;
+          }
+
+          html += `
+            <div class="amenity-subgroup">
+              <h3 class="amenity-subheading">學校</h3>
+              <div class="schools-summary-card">
+                <div><strong>國民小學：</strong>共 ${elem.total || 0} 所（公立 ${elem.public || 0} 所、私立 ${elem.private || 0} 所）</div>
+                <div><strong>國民中學：</strong>共 ${jhs.total || 0} 所（公立 ${jhs.public || 0} 所、私立 ${jhs.private || 0} 所）</div>
+                <div><strong>高級中等學校：</strong>共 ${shs.total || 0} 所（公立 ${shs.public || 0} 所、私立 ${shs.private || 0} 所）</div>
+                <div style="margin-top: 4px;">來源：${sourceUrlsHtml}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        amenitiesContent.innerHTML = html || '<p class="error-notice">暫無交通與機能資料。</p>';
+      }
+
+      // 4.5 Render Projects
+      function renderProjects(districtCurated) {
+        if (!districtCurated || !districtCurated.projects) {
+          projectsContent.innerHTML = '<p class="error-notice">這個區的建設資料暫時讀不到，請稍後再試。</p>';
+          return;
+        }
+
+        const projects = districtCurated.projects;
+        const notes = districtCurated.notes || {};
+
+        if (projects.length === 0) {
+          projectsContent.innerHTML = '<p class="error-notice">目前暫無重大建設項目。</p>';
+          return;
+        }
+
+        let rowsHtml = '';
+        projects.forEach(p => {
+          let statusClass = 'status-done';
+          if (p.status === '施工中') statusClass = 'status-building';
+          else if (p.status === '已核定') statusClass = 'status-approved';
+          else if (p.status === '規劃中') statusClass = 'status-planning';
+
+          const flagHtml = p.flag ? `<span class="project-flag">（${escapeHtml(p.flag)}）</span>` : '';
+          const sourceLink = p.source_url
+            ? `<a href="${escapeHtml(p.source_url)}" class="project-source-link" target="_blank" rel="noopener noreferrer">${escapeHtml(p.source_name || '資料來源')}</a>`
+            : '';
+
+          rowsHtml += `
+            <tr>
+              <td>${escapeHtml(p.name)}</td>
+              <td>
+                <span class="status-badge ${statusClass}">${escapeHtml(p.status)}</span>
+                ${flagHtml}
+              </td>
+              <td>
+                <div>${escapeHtml(p.detail || '—')}</div>
+                ${sourceLink}
+              </td>
+            </tr>
+          `;
+        });
+
+        const extraNoteHtml = notes.projects_extra
+          ? `<p class="table-note" style="margin-top: 10px;">${escapeHtml(notes.projects_extra)}</p>`
+          : '';
+
+        projectsContent.innerHTML = `
+          <div class="table-scroll-container">
+            <table class="data-table projects-table">
+              <thead>
+                <tr>
+                  <th>名稱</th>
+                  <th>狀態</th>
+                  <th>重點</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+          ${extraNoteHtml}
+        `;
+      }
+
+      // 4.6 Render Sources & Footer
+      function renderSourcesAndFooter() {
+        let checkedOn = '2026-11-30';
+        if (rawDistrictsData && rawDistrictsData.meta && rawDistrictsData.meta.checked_on) {
+          checkedOn = rawDistrictsData.meta.checked_on;
+        }
+        sourcesContent.textContent = `行情來源為內政部不動產成交案件實際資訊；人口來源為內政部戶政司開放資料；交通、醫院、學校、建設見各條來源。策展資料查證日期：${checkedOn}（Asia/Taipei）。`;
+
+        // Footer metadata
+        let footerText = '';
+        if (rawCompsData) {
+          const wStart = rawCompsData.window_start || '';
+          const wEnd = rawCompsData.window_end || '';
+          const updateDate = formatTaipeiDate(rawCompsData.generated_at);
+          footerText = `行情資料期間：${wStart}–${wEnd}・資料更新時間：${updateDate}`;
+        }
+        footerMetaLine.textContent = footerText;
+      }
+
+      // Master Render for Current District
+      function renderDistrictCard() {
+        let districtCurated = null;
+        if (rawDistrictsData && rawDistrictsData.districts) {
+          districtCurated = rawDistrictsData.districts.find(d => d.id === currentDistrict || d.name === currentDistrict);
+        }
+
+        renderPositioning(districtCurated);
+        renderComps();
+        renderPopulation();
+        renderAmenities(districtCurated);
+        renderProjects(districtCurated);
+        renderSourcesAndFooter();
+      }
+
+      // Popstate Handler for browser back/forward buttons
+      window.addEventListener('popstate', () => {
+        readUrlParams();
+        updateNavHeader();
+        renderChips();
+        renderDistrictCard();
+      });
+
+      // Init Flow
+      async function init() {
+        readUrlParams();
+        updateNavHeader();
+        renderChips();
+
+        // Load all datasets concurrently
+        await Promise.all([
+          loadDistrictsJson(),
+          loadCompsJson(),
+          loadPopulationData()
+        ]);
+
+        renderDistrictCard();
+      }
+
+      init();
+    })();
+  </script>
+
+  <!-- GoatCounter tracker -->
+  <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
