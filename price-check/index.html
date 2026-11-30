@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>開價合不合理｜翔買鶴厝</title>
+  <meta name="description" content="用台中近一年實價登錄可比成交，看開價落在中位數與中間區間的什麼位置。僅供參考，不是估價。">
+  <meta name="theme-color" content="#F5F5F7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="開價合不合理｜翔買鶴厝">
+  <meta property="og:description" content="用台中近一年實價登錄可比成交，看開價落在中位數與中間區間的什麼位置。僅供參考，不是估價。">
+  <meta property="og:url" content="https://alex15ander.github.io/taichung-house/price-check/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F5F5F7;
+    }
+
+    body {
+      background-color: #F5F5F7;
+      color: #0F2042;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0F2042;
+      outline-offset: 2px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 20px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Site Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2042;
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #E8E8ED;
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-back-pill:hover {
+      background-color: #DEDEE3;
+    }
+
+    .header-hero {
+      text-align: left;
+      padding: 4px 0 0;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F2042;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #6E6E73;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F2042;
+      letter-spacing: -0.01em;
+    }
+
+    /* Instructions Box */
+    .instructions-card {
+      background-color: #FFFFFF;
+      padding: 20px 22px;
+    }
+
+    .instructions-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #48484A;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .instructions-list li::marker {
+      color: #8E8E93;
+    }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .form-row {
+        flex-direction: row;
+        gap: 16px;
+      }
+      .form-row .flex-1 {
+        flex: 1;
+      }
+    }
+
+    .form-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .required-mark {
+      color: #C8102E;
+      margin-left: 2px;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #D2D2D7;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #0F2042;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 6px;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%236E6E73%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E');
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .form-select:focus, .form-input:focus {
+      border-color: #0F2042;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 32, 66, 0.12);
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .input-unit-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit-wrapper .form-input {
+      padding-right: 56px;
+    }
+
+    .input-unit-suffix {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      color: #6E6E73;
+      pointer-events: none;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0F2042;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1A346B;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background-color: #0A1630;
+    }
+
+    .btn-primary:disabled {
+      background-color: #A1A1A6;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .filter-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 6px;
+    }
+
+    .status-indicator {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .status-loading {
+      color: #6E6E73;
+    }
+
+    .status-error {
+      color: #C8102E;
+      background-color: #FDF1F2;
+      border: 1px solid #F5C6CB;
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: 100%;
+    }
+
+    /* Segmented Control */
+    .segmented-control {
+      display: flex;
+      background-color: #E8E8ED;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .segmented-item {
+      flex: 1;
+      position: relative;
+    }
+
+    .segmented-item input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      margin: 0;
+    }
+
+    .segmented-item label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6E6E73;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .segmented-item input[type="radio"]:checked + label {
+      background-color: #FFFFFF;
+      color: #0F2042;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .segmented-item input[type="radio"]:focus-visible + label {
+      outline: 2px solid #0F2042;
+    }
+
+    /* Summary Stats Grid */
+    .data-period-line {
+      font-size: 14px;
+      color: #6E6E73;
+      margin-bottom: -4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .stat-card {
+      background-color: #F5F5F7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      user-select: text;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6E6E73;
+      font-weight: 500;
+    }
+
+    .stat-value-wrap {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F2042;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .stat-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6E6E73;
+    }
+
+    .notice-box {
+      background-color: #F5F5F7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: #0F2042;
+      line-height: 1.5;
+    }
+
+    .warning-note {
+      font-size: 13px;
+      color: #8E8E93;
+      margin-top: -6px;
+    }
+
+    /* Converted Unit Preview */
+    .converted-preview {
+      font-size: 14px;
+      color: #6E6E73;
+      padding: 8px 12px;
+      background-color: #F5F5F7;
+      border-radius: 10px;
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    .converted-preview strong {
+      color: #0F2042;
+      font-size: 16px;
+    }
+
+    /* Verdict Card */
+    .verdict-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #E5E5EA;
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .verdict-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .verdict-low .verdict-title {
+      color: #1E6091;
+    }
+
+    .verdict-fair .verdict-title {
+      color: #1A7A48;
+    }
+
+    .verdict-high .verdict-title {
+      color: #A33A00;
+    }
+
+    .verdict-desc {
+      font-size: 15px;
+      color: #48484A;
+      line-height: 1.5;
+    }
+
+    .verdict-comparison-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #E5E5EA;
+      font-size: 14px;
+      color: #6E6E73;
+    }
+
+    .verdict-comparison-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .verdict-comparison-val {
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    /* Comps Table */
+    .table-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E5E5EA;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
+    .comps-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .comps-table th,
+    .comps-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #E5E5EA;
+      text-align: right;
+    }
+
+    .comps-table th:first-child,
+    .comps-table td:first-child {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      background-color: #FFFFFF;
+      border-right: 1px solid #E5E5EA;
+      z-index: 1;
+    }
+
+    .comps-table thead th {
+      background-color: #F5F5F7;
+      color: #6E6E73;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .comps-table thead th:first-child {
+      background-color: #F5F5F7;
+      z-index: 2;
+    }
+
+    .comps-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comps-table tbody tr:hover td {
+      background-color: #F9F9FB;
+    }
+
+    .comps-table tbody tr:hover td:first-child {
+      background-color: #F9F9FB;
+    }
+
+    .table-note {
+      font-size: 13px;
+      color: #8E8E93;
+      line-height: 1.5;
+    }
+
+    .table-note a {
+      color: #0F2042;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .table-note a:hover {
+      color: #1A346B;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 24px 4px 16px;
+      color: #8E8E93;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .site-footer a {
+      color: #6E6E73;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: #0F2042;
+    }
+
+    .footer-brand {
+      color: #0F2042;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* Hidden Utility */
+    .is-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- 頁首（導覽，不是 CTA） -->
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a href="https://alex15ander.github.io/ecard/#buy" class="brand-nav-link" id="brand-nav-link" title="回電子名片買房分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <a href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill" id="nav-back-pill">‹ 回買房</a>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">開價合不合理</h1>
+        <p class="page-subtitle">用近一年實價登錄，看你的開價大概落在什麼位置。</p>
+      </div>
+    </header>
+
+    <!-- 使用說明（原文，不可改字） -->
+    <section class="card instructions-card" aria-label="使用說明">
+      <ul class="instructions-list">
+        <li>可比成交取臺中市、近 12 個月、你選的行政區與條件；單價已扣除車位總價與車位面積。</li>
+        <li>中間區間是單價的第 25 到第 75 百分位。開價落在這段（含兩端）視為合理，低於第 25 百分位視為偏低，高於第 75 百分位視為偏高。</li>
+        <li>可比件數少於 5 筆時，只顯示件數、不給偏高或偏低的判斷。</li>
+        <li>本頁不是估價，也不能代表某一棟或某一戶的市價。最新一、兩個月的件數會偏少，因為實價登錄有登記時間差。</li>
+      </ul>
+    </section>
+
+    <!-- 篩選區（白卡） -->
+    <section class="card filter-card" aria-label="篩選條件">
+      <form id="filter-form" onsubmit="return false;">
+        <!-- 行政區 -->
+        <div class="form-group">
+          <label for="district-select" class="form-label">行政區 <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="select-wrap">
+            <select id="district-select" class="form-select" required>
+              <option value="" disabled selected>請選一個行政區</option>
+              <option value="中區">中區</option>
+              <option value="東區">東區</option>
+              <option value="南區">南區</option>
+              <option value="西區">西區</option>
+              <option value="北區">北區</option>
+              <option value="西屯區">西屯區</option>
+              <option value="南屯區">南屯區</option>
+              <option value="北屯區">北屯區</option>
+              <option value="豐原區">豐原區</option>
+              <option value="東勢區">東勢區</option>
+              <option value="大甲區">大甲區</option>
+              <option value="清水區">清水區</option>
+              <option value="沙鹿區">沙鹿區</option>
+              <option value="梧棲區">梧棲區</option>
+              <option value="后里區">后里區</option>
+              <option value="神岡區">神岡區</option>
+              <option value="潭子區">潭子區</option>
+              <option value="大雅區">大雅區</option>
+              <option value="新社區">新社區</option>
+              <option value="石岡區">石岡區</option>
+              <option value="外埔區">外埔區</option>
+              <option value="大安區">大安區</option>
+              <option value="烏日區">烏日區</option>
+              <option value="大肚區">大肚區</option>
+              <option value="龍井區">龍井區</option>
+              <option value="霧峰區">霧峰區</option>
+              <option value="太平區">太平區</option>
+              <option value="大里區">大里區</option>
+              <option value="和平區">和平區</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 類型 -->
+        <div class="form-group">
+          <label for="type-select" class="form-label">類型 <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="select-wrap">
+            <select id="type-select" class="form-select" required>
+              <option value="" disabled selected>請選擇類型</option>
+              <option value="電梯大樓">電梯大樓</option>
+              <option value="華廈">華廈</option>
+              <option value="公寓">公寓</option>
+              <option value="透天">透天</option>
+            </select>
+          </div>
+          <p class="field-hint">電梯大樓指 11 層（含）以上有電梯的住宅大樓；華廈指 10 層（含）以下有電梯；公寓指 5 樓（含）以下無電梯；透天指透天厝。不含套房、店面。</p>
+        </div>
+
+        <!-- 屋齡範圍 與 坪數範圍 -->
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="age-select" class="form-label">屋齡範圍 <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select id="age-select" class="form-select" required>
+                <option value="全部屋齡" selected>全部屋齡</option>
+                <option value="5 年內">5 年內</option>
+                <option value="6～20 年">6～20 年</option>
+                <option value="20 年以上">20 年以上</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group flex-1">
+            <label for="ping-select" class="form-label">坪數範圍 <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select id="ping-select" class="form-select" required>
+                <option value="全部坪數" selected>全部坪數</option>
+                <option value="15 坪以下">15 坪以下</option>
+                <option value="15～25 坪">15～25 坪</option>
+                <option value="25～40 坪">25～40 坪</option>
+                <option value="40～60 坪">40～60 坪</option>
+                <option value="60 坪以上">60 坪以上</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 主按鈕與狀態 -->
+        <div class="filter-actions">
+          <button type="button" id="btn-submit-filter" class="btn-primary" disabled>查看可比成交</button>
+          <div id="data-status-text" class="status-indicator status-loading">資料載入中…</div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 結果區：篩選後的彙總 -->
+    <section id="summary-section" class="card is-hidden" aria-label="篩選彙總結果">
+      <div id="summary-period-line" class="data-period-line"></div>
+
+      <!-- 三個數字彙總 -->
+      <div id="summary-stats-grid" class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">可比件數</span>
+          <div class="stat-value-wrap">
+            <span id="stat-count-val">0</span>
+            <span class="stat-unit">筆</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">單價中位數</span>
+          <div class="stat-value-wrap">
+            <span id="stat-median-val">—</span>
+            <span class="stat-unit">萬／坪</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">中間區間</span>
+          <div class="stat-value-wrap">
+            <span id="stat-range-val">—</span>
+            <span class="stat-unit">萬／坪</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 特殊提示訊息 -->
+      <div id="summary-notice-box" class="notice-box is-hidden"></div>
+      <div id="summary-warning-note" class="warning-note is-hidden">可比件數偏少，區間可能較不穩。</div>
+    </section>
+
+    <!-- 輸入開價與判斷（僅件數 ≥ 5 時顯示） -->
+    <section id="price-input-section" class="card is-hidden" aria-label="輸入開價">
+      <h2 class="card-title">輸入開價</h2>
+
+      <!-- 輸入方式切換 -->
+      <div class="form-group">
+        <div class="segmented-control" role="radiogroup" aria-label="開價輸入方式">
+          <div class="segmented-item">
+            <input type="radio" id="mode-total" name="price-mode" value="total" checked>
+            <label for="mode-total">開價總價</label>
+          </div>
+          <div class="segmented-item">
+            <input type="radio" id="mode-unit" name="price-mode" value="unit">
+            <label for="mode-unit">開價單價</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 開價總價模式輸入欄位 -->
+      <div id="mode-total-fields" class="form-row">
+        <div class="form-group flex-1">
+          <label for="input-total-price" class="form-label">總價 <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="input-total-price" class="form-input" min="0.01" step="any" placeholder="例如 1580" required>
+            <span class="input-unit-suffix">萬</span>
+          </div>
+        </div>
+
+        <div class="form-group flex-1">
+          <label for="input-total-ping" class="form-label">權狀坪數（不含車位） <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="input-total-ping" class="form-input" min="0.01" step="any" placeholder="例如 35.2" required>
+            <span class="input-unit-suffix">坪</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 換算單價預覽（僅總價模式） -->
+      <div id="converted-preview-wrap" class="converted-preview">
+        換算單價：<strong id="converted-preview-val">—</strong> 萬／坪
+      </div>
+
+      <!-- 開價單價模式輸入欄位 -->
+      <div id="mode-unit-fields" class="form-group is-hidden">
+        <label for="input-unit-price" class="form-label">單價 <span class="required-mark" aria-hidden="true">*</span></label>
+        <div class="input-unit-wrapper">
+          <input type="number" id="input-unit-price" class="form-input" min="0.01" step="any" placeholder="例如 45.8" required>
+          <span class="input-unit-suffix">萬／坪</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button type="button" id="btn-check-price" class="btn-primary">看看落在哪裡</button>
+      </div>
+
+      <!-- 判斷結果卡 -->
+      <div id="verdict-result-card" class="verdict-card is-hidden">
+        <div class="verdict-header">
+          <span id="verdict-title" class="verdict-title"></span>
+        </div>
+        <p id="verdict-desc" class="verdict-desc"></p>
+
+        <div class="verdict-comparison-list">
+          <div class="verdict-comparison-row">
+            <span>開價單價</span>
+            <span id="verdict-ask-val" class="verdict-comparison-val">— 萬／坪</span>
+          </div>
+          <div class="verdict-comparison-row">
+            <span>單價中位數</span>
+            <span id="verdict-median-val" class="verdict-comparison-val">— 萬／坪</span>
+          </div>
+          <div class="verdict-comparison-row">
+            <span>中間區間</span>
+            <span id="verdict-range-val" class="verdict-comparison-val">— 萬／坪</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最接近的約 5 筆 -->
+    <section id="closest-comps-section" class="card is-hidden" aria-label="最接近的成交">
+      <h2 class="card-title">最接近的成交</h2>
+
+      <div class="table-scroll-container">
+        <table class="comps-table">
+          <thead>
+            <tr>
+              <th scope="col">交易年月</th>
+              <th scope="col">行政區</th>
+              <th scope="col">類型</th>
+              <th scope="col">屋齡</th>
+              <th scope="col">坪數</th>
+              <th scope="col">單價</th>
+              <th scope="col">總價</th>
+            </tr>
+          </thead>
+          <tbody id="comps-table-body">
+            <!-- 動態填入 -->
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        詳細門牌請至<a href="https://lvr.land.moi.gov.tw/" target="_blank" rel="noopener noreferrer">內政部不動產交易實價查詢服務</a>查詢。
+      </p>
+    </section>
+
+    <!-- 頁尾（原文） -->
+    <footer class="site-footer">
+      <p>
+        資料來源：<a href="https://plvr.land.moi.gov.tw/" target="_blank" rel="noopener noreferrer">內政部不動產成交案件實際資訊</a>。
+        資料期間：民國 <span id="footer-window-start">—</span> 至 <span id="footer-window-end">—</span>。資料更新：<span id="footer-updated-date">—</span>。
+        本頁僅供參考，不是估價，也不構成投資或買賣建議；個案情形請洽專業人士。
+        <span class="footer-brand">翔買鶴厝</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // 網址常數
+      const PRIMARY_DATA_URL = 'https://alex15ander.github.io/taichung-house/data/comps-12m.json';
+      const BACKUP_DATA_URL = '../data/comps-12m.json';
+
+      // 全域狀態
+      let compsData = null;
+      let currentFilteredRows = [];
+      let currentStats = null; // { count, p25, median, p75 }
+
+      // DOM 元素快取
+      const brandNavLink = document.getElementById('brand-nav-link');
+      const navBackPill = document.getElementById('nav-back-pill');
+
+      const districtSelect = document.getElementById('district-select');
+      const typeSelect = document.getElementById('type-select');
+      const ageSelect = document.getElementById('age-select');
+      const pingSelect = document.getElementById('ping-select');
+
+      const btnSubmitFilter = document.getElementById('btn-submit-filter');
+      const dataStatusText = document.getElementById('data-status-text');
+
+      const summarySection = document.getElementById('summary-section');
+      const summaryPeriodLine = document.getElementById('summary-period-line');
+      const summaryStatsGrid = document.getElementById('summary-stats-grid');
+      const statCountVal = document.getElementById('stat-count-val');
+      const statMedianVal = document.getElementById('stat-median-val');
+      const statRangeVal = document.getElementById('stat-range-val');
+      const summaryNoticeBox = document.getElementById('summary-notice-box');
+      const summaryWarningNote = document.getElementById('summary-warning-note');
+
+      const priceInputSection = document.getElementById('price-input-section');
+      const modeTotalRadio = document.getElementById('mode-total');
+      const modeUnitRadio = document.getElementById('mode-unit');
+      const modeTotalFields = document.getElementById('mode-total-fields');
+      const modeUnitFields = document.getElementById('mode-unit-fields');
+      const inputTotalPrice = document.getElementById('input-total-price');
+      const inputTotalPing = document.getElementById('input-total-ping');
+      const inputUnitPrice = document.getElementById('input-unit-price');
+      const convertedPreviewWrap = document.getElementById('converted-preview-wrap');
+      const convertedPreviewVal = document.getElementById('converted-preview-val');
+      const btnCheckPrice = document.getElementById('btn-check-price');
+
+      const verdictResultCard = document.getElementById('verdict-result-card');
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictDesc = document.getElementById('verdict-desc');
+      const verdictAskVal = document.getElementById('verdict-ask-val');
+      const verdictMedianVal = document.getElementById('verdict-median-val');
+      const verdictRangeVal = document.getElementById('verdict-range-val');
+
+      const closestCompsSection = document.getElementById('closest-comps-section');
+      const compsTableBody = document.getElementById('comps-table-body');
+
+      const footerWindowStart = document.getElementById('footer-window-start');
+      const footerWindowEnd = document.getElementById('footer-window-end');
+      const footerUpdatedDate = document.getElementById('footer-updated-date');
+
+      // 1. 初始化導覽連結 (?from=sell 處理)
+      function initNavigation() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get('from') === 'sell') {
+            if (navBackPill) {
+              navBackPill.textContent = '‹ 回賣房';
+              navBackPill.href = 'https://alex15ander.github.io/ecard/#sell';
+            }
+            if (brandNavLink) {
+              brandNavLink.href = 'https://alex15ander.github.io/ecard/#sell';
+              brandNavLink.title = '回電子名片賣房分頁';
+            }
+          }
+        } catch (e) {
+          // ignore error in query param parsing
+        }
+      }
+
+      // 2. 格式化 Asia/Taipei 日期為 YYYY/MM/DD
+      function formatTaipeiDate(isoString) {
+        if (!isoString) return '—';
+        try {
+          const d = new Date(isoString);
+          if (isNaN(d.getTime())) return '—';
+          const formatter = new Intl.DateTimeFormat('zh-TW', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          });
+          const parts = formatter.formatToParts(d);
+          const y = parts.find(p => p.type === 'year')?.value;
+          const m = parts.find(p => p.type === 'month')?.value;
+          const day = parts.find(p => p.type === 'day')?.value;
+          if (y && m && day) {
+            return `${y}/${m}/${day}`;
+          }
+          return '—';
+        } catch (e) {
+          return '—';
+        }
+      }
+
+      // 3. 抓取資料（主要 URL 失敗換備援 URL）
+      async function loadCompsData() {
+        btnSubmitFilter.disabled = true;
+        dataStatusText.textContent = '資料載入中…';
+        dataStatusText.className = 'status-indicator status-loading';
+        dataStatusText.classList.remove('is-hidden');
+
+        let raw = null;
+
+        // 嘗試主要來源
+        try {
+          const res = await fetch(PRIMARY_DATA_URL, { cache: 'no-cache' });
+          if (res.ok) {
+            raw = await res.json();
+          }
+        } catch (err) {
+          // 主要失敗，續試備援
+        }
+
+        // 主要失敗時嘗試備援來源
+        if (!raw) {
+          try {
+            const res = await fetch(BACKUP_DATA_URL, { cache: 'no-cache' });
+            if (res.ok) {
+              raw = await res.json();
+            }
+          } catch (err) {
+            // 備援也失敗
+          }
+        }
+
+        // 兩者皆失敗
+        if (!raw) {
+          dataStatusText.textContent = '資料暫時讀不到，請稍後再試。本頁不會用假設的成交數字代替。';
+          dataStatusText.className = 'status-indicator status-error';
+          dataStatusText.classList.remove('is-hidden');
+          btnSubmitFilter.disabled = true;
+          return;
+        }
+
+        // 檢核 JSON 格式
+        if (!raw || !Array.isArray(raw.rows)) {
+          dataStatusText.textContent = '資料格式不正確，請稍後再試。';
+          dataStatusText.className = 'status-indicator status-error';
+          dataStatusText.classList.remove('is-hidden');
+          btnSubmitFilter.disabled = true;
+          return;
+        }
+
+        // 資料成功載入
+        compsData = raw;
+        dataStatusText.classList.add('is-hidden');
+        btnSubmitFilter.disabled = false;
+
+        // 更新頁尾資訊
+        if (compsData.window_start) footerWindowStart.textContent = compsData.window_start;
+        if (compsData.window_end) footerWindowEnd.textContent = compsData.window_end;
+        if (compsData.generated_at) {
+          footerUpdatedDate.textContent = formatTaipeiDate(compsData.generated_at);
+        }
+      }
+
+      // 4. 百分位數計算（線性插補）
+      function calculateStats(unitPrices) {
+        if (!unitPrices || unitPrices.length === 0) return null;
+        const sorted = unitPrices.slice().sort((a, b) => a - b);
+        const n = sorted.length;
+
+        function getQuantile(q) {
+          if (n === 1) return sorted[0];
+          const p = q * (n - 1);
+          const i = Math.floor(p);
+          const f = p - i;
+          if (i + 1 < n) {
+            return sorted[i] * (1 - f) + sorted[i + 1] * f;
+          }
+          return sorted[i];
+        }
+
+        return {
+          count: n,
+          p25: getQuantile(0.25),
+          median: getQuantile(0.50),
+          p75: getQuantile(0.75)
+        };
+      }
+
+      // 5. 交易年月比較輔助 (例如 115/03)
+      function parseTxDate(s) {
+        if (!s || typeof s !== 'string') return 0;
+        const parts = s.split('/');
+        const yr = parseInt(parts[0], 10) || 0;
+        const mo = parseInt(parts[1], 10) || 0;
+        return yr * 12 + mo;
+      }
+
+      // 6. 篩選可比成交
+      function filterComps() {
+        if (!compsData || !compsData.rows) return;
+
+        const district = districtSelect.value;
+        const type = typeSelect.value;
+        const age = ageSelect.value;
+        const ping = pingSelect.value;
+
+        // 必要條件沒選完，不查詢
+        if (!district) {
+          districtSelect.focus();
+          return;
+        }
+        if (!type) {
+          typeSelect.focus();
+          return;
+        }
+        if (!age) {
+          ageSelect.focus();
+          return;
+        }
+        if (!ping) {
+          pingSelect.focus();
+          return;
+        }
+
+        // 依規格在 rows 上篩選
+        // row 格式: [區, 類型, 屋齡年, 坪數, 單價, 總價, 交易年月]
+        currentFilteredRows = compsData.rows.filter(row => {
+          // 區＝使用者選的行政區（精確符合）
+          if (row[0] !== district) return false;
+
+          // 類型＝使用者選的類型（精確符合）
+          if (row[1] !== type) return false;
+
+          // 屋齡篩選
+          const rowAge = row[2];
+          if (age === '5 年內') {
+            if (rowAge === null || rowAge === undefined || isNaN(rowAge) || rowAge > 5) return false;
+          } else if (age === '6～20 年') {
+            if (rowAge === null || rowAge === undefined || isNaN(rowAge) || rowAge <= 5 || rowAge > 20) return false;
+          } else if (age === '20 年以上') {
+            if (rowAge === null || rowAge === undefined || isNaN(rowAge) || rowAge <= 20) return false;
+          }
+
+          // 坪數篩選（皆含端點）
+          const rowPing = Number(row[3]);
+          if (ping === '15 坪以下') {
+            if (isNaN(rowPing) || rowPing > 15) return false;
+          } else if (ping === '15～25 坪') {
+            if (isNaN(rowPing) || rowPing < 15 || rowPing > 25) return false;
+          } else if (ping === '25～40 坪') {
+            if (isNaN(rowPing) || rowPing < 25 || rowPing > 40) return false;
+          } else if (ping === '40～60 坪') {
+            if (isNaN(rowPing) || rowPing < 40 || rowPing > 60) return false;
+          } else if (ping === '60 坪以上') {
+            if (isNaN(rowPing) || rowPing < 60) return false;
+          }
+
+          return true;
+        });
+
+        renderSummary();
+      }
+
+      // 7. 渲染結果彙總
+      function renderSummary() {
+        const count = currentFilteredRows.length;
+        const prices = currentFilteredRows.map(r => Number(r[4])).filter(p => !isNaN(p));
+        currentStats = calculateStats(prices);
+
+        // 重設下游區塊
+        verdictResultCard.classList.add('is-hidden');
+        closestCompsSection.classList.add('is-hidden');
+
+        // 資料期間一行
+        const wStart = compsData.window_start || '—';
+        const wEnd = compsData.window_end || '—';
+        summaryPeriodLine.textContent = `資料期間：民國 ${wStart} 至 ${wEnd}。`;
+
+        summarySection.classList.remove('is-hidden');
+
+        if (count === 0) {
+          // 件數為 0 時，不顯示中位數與區間，改顯示指定提示句
+          summaryStatsGrid.classList.add('is-hidden');
+          summaryWarningNote.classList.add('is-hidden');
+          summaryNoticeBox.textContent = '這個條件沒有可比成交，請放寬類型、屋齡或坪數。';
+          summaryNoticeBox.classList.remove('is-hidden');
+          priceInputSection.classList.add('is-hidden');
+          return;
+        }
+
+        // 有件數時填入三個數字
+        statCountVal.textContent = count;
+        statMedianVal.textContent = currentStats.median.toFixed(1);
+        statRangeVal.textContent = `${currentStats.p25.toFixed(1)}～${currentStats.p75.toFixed(1)}`;
+        summaryStatsGrid.classList.remove('is-hidden');
+
+        if (count >= 1 && count <= 4) {
+          // 件數 1～4 時，仍顯示中位數與區間，並顯示樣本不足句
+          summaryNoticeBox.textContent = '樣本不足，不做開價判斷。';
+          summaryNoticeBox.classList.remove('is-hidden');
+          summaryWarningNote.classList.add('is-hidden');
+          priceInputSection.classList.add('is-hidden');
+        } else {
+          // 件數 >= 5
+          summaryNoticeBox.classList.add('is-hidden');
+          if (count >= 5 && count <= 9) {
+            summaryWarningNote.classList.remove('is-hidden');
+          } else {
+            summaryWarningNote.classList.add('is-hidden');
+          }
+          priceInputSection.classList.remove('is-hidden');
+        }
+      }
+
+      // 8. 換算單價即時計算
+      function updateConvertedPreview() {
+        const total = parseFloat(inputTotalPrice.value);
+        const ping = parseFloat(inputTotalPing.value);
+        if (!isNaN(total) && total > 0 && !isNaN(ping) && ping > 0) {
+          const unit = total / ping;
+          convertedPreviewVal.textContent = unit.toFixed(1);
+        } else {
+          convertedPreviewVal.textContent = '—';
+        }
+      }
+
+      // 9. 開價輸入方式切換
+      function handleModeChange() {
+        const isTotal = modeTotalRadio.checked;
+        if (isTotal) {
+          modeTotalFields.classList.remove('is-hidden');
+          convertedPreviewWrap.classList.remove('is-hidden');
+          modeUnitFields.classList.add('is-hidden');
+        } else {
+          modeTotalFields.classList.add('is-hidden');
+          convertedPreviewWrap.classList.add('is-hidden');
+          modeUnitFields.classList.remove('is-hidden');
+        }
+        verdictResultCard.classList.add('is-hidden');
+        closestCompsSection.classList.add('is-hidden');
+      }
+
+      // 10. 開價判斷與最接近成交查詢
+      function handleCheckPrice() {
+        if (!currentStats || currentStats.count < 5) return;
+
+        let askUnitPrice = 0;
+        let userPing = null;
+
+        if (modeTotalRadio.checked) {
+          const total = parseFloat(inputTotalPrice.value);
+          const ping = parseFloat(inputTotalPing.value);
+          if (isNaN(total) || total <= 0) {
+            inputTotalPrice.focus();
+            return;
+          }
+          if (isNaN(ping) || ping <= 0) {
+            inputTotalPing.focus();
+            return;
+          }
+          askUnitPrice = total / ping;
+          userPing = ping;
+        } else {
+          const unit = parseFloat(inputUnitPrice.value);
+          if (isNaN(unit) || unit <= 0) {
+            inputUnitPrice.focus();
+            return;
+          }
+          askUnitPrice = unit;
+          userPing = null;
+        }
+
+        // 判斷規則（完整精度比較，顯示四捨五入到小數第 1 位）
+        verdictResultCard.classList.remove('verdict-low', 'verdict-fair', 'verdict-high');
+
+        if (askUnitPrice < currentStats.p25) {
+          verdictTitle.textContent = '偏低';
+          verdictDesc.textContent = '低於中間區間的下緣（第 25 百分位）。';
+          verdictResultCard.classList.add('verdict-low');
+        } else if (askUnitPrice <= currentStats.p75) {
+          verdictTitle.textContent = '合理';
+          verdictDesc.textContent = '落在中間區間（第 25 到第 75 百分位，含兩端）。';
+          verdictResultCard.classList.add('verdict-fair');
+        } else {
+          verdictTitle.textContent = '偏高';
+          verdictDesc.textContent = '高於中間區間的上緣（第 75 百分位）。';
+          verdictResultCard.classList.add('verdict-high');
+        }
+
+        verdictAskVal.textContent = `${askUnitPrice.toFixed(1)} 萬／坪`;
+        verdictMedianVal.textContent = `${currentStats.median.toFixed(1)} 萬／坪`;
+        verdictRangeVal.textContent = `${currentStats.p25.toFixed(1)}～${currentStats.p75.toFixed(1)} 萬／坪`;
+        verdictResultCard.classList.remove('is-hidden');
+
+        // 渲染最接近的約 5 筆
+        renderClosestComps(askUnitPrice, userPing);
+      }
+
+      // 11. 排序與渲染最接近的成交
+      function renderClosestComps(askUnitPrice, userPing) {
+        const compsWithDiff = currentFilteredRows.map(row => {
+          const unit = Number(row[4]);
+          const ping = Number(row[3]);
+          const txDate = row[6];
+          return {
+            row,
+            unitDiff: Math.abs(unit - askUnitPrice),
+            pingDiff: userPing !== null ? Math.abs(ping - userPing) : null,
+            txDateVal: parseTxDate(txDate)
+          };
+        });
+
+        compsWithDiff.sort((a, b) => {
+          // 1. 單價差絕對值由小到大
+          const uDiff = a.unitDiff - b.unitDiff;
+          if (Math.abs(uDiff) > 1e-9) {
+            return uDiff;
+          }
+          // 2. 相差相同時，坪數較接近權狀坪數者在前（若無權狀坪數則略過此步）
+          if (userPing !== null) {
+            const pDiff = a.pingDiff - b.pingDiff;
+            if (Math.abs(pDiff) > 1e-9) {
+              return pDiff;
+            }
+          }
+          // 3. 交易年月較新者在前
+          return b.txDateVal - a.txDateVal;
+        });
+
+        const top5 = compsWithDiff.slice(0, 5).map(item => item.row);
+
+        compsTableBody.innerHTML = '';
+        top5.forEach(r => {
+          const tr = document.createElement('tr');
+
+          // row: [區, 類型, 屋齡年, 坪數, 單價, 總價, 交易年月]
+          const txDateStr = r[6] || '—';
+          const districtStr = r[0] || '—';
+          const typeStr = r[1] || '—';
+          const ageStr = (r[2] !== null && r[2] !== undefined && !isNaN(r[2])) ? `${Number(r[2]).toFixed(1)}年` : '—';
+          const pingStr = `${Number(r[3]).toFixed(1)}坪`;
+          const unitPriceStr = `${Number(r[4]).toFixed(1)}萬／坪`;
+          const totalPriceStr = `${Math.round(Number(r[5]))}萬`;
+
+          tr.innerHTML = `
+            <td>${txDateStr}</td>
+            <td>${districtStr}</td>
+            <td>${typeStr}</td>
+            <td>${ageStr}</td>
+            <td>${pingStr}</td>
+            <td>${unitPriceStr}</td>
+            <td>${totalPriceStr}</td>
+          `;
+          compsTableBody.appendChild(tr);
+        });
+
+        closestCompsSection.classList.remove('is-hidden');
+      }
+
+      // 事件監聽綁定
+      btnSubmitFilter.addEventListener('click', filterComps);
+      modeTotalRadio.addEventListener('change', handleModeChange);
+      modeUnitRadio.addEventListener('change', handleModeChange);
+      inputTotalPrice.addEventListener('input', updateConvertedPreview);
+      inputTotalPing.addEventListener('input', updateConvertedPreview);
+      btnCheckPrice.addEventListener('click', handleCheckPrice);
+
+      // 監聽鍵盤 Enter
+      inputTotalPrice.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleCheckPrice();
+      });
+      inputTotalPing.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleCheckPrice();
+      });
+      inputUnitPrice.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleCheckPrice();
+      });
+
+      // 頁面初始化
+      initNavigation();
+      loadCompsData();
+
+    })();
+  </script>
+
+  <!-- GoatCounter（原文） -->
+  <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
