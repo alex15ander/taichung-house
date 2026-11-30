@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>我買得起多少｜翔買鶴厝</title>
+  <meta name="description" content="用頭期款、月付和官方費率，先算你大概買得起多少。試算不等於核貸，實際以銀行審核為準。">
+  <meta name="theme-color" content="#F5F5F7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="我買得起多少｜翔買鶴厝">
+  <meta property="og:description" content="用頭期款、月付和官方費率，先算你大概買得起多少。試算不等於核貸，實際以銀行審核為準。">
+  <meta property="og:url" content="https://alex15ander.github.io/taichung-house/affordability/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F5F5F7;
+    }
+
+    body {
+      background-color: #F5F5F7;
+      color: #0F2042;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0F2042;
+      outline-offset: 2px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 20px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Site Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #0F2042;
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #E8E8ED;
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-back-pill:hover {
+      background-color: #DEDEE3;
+    }
+
+    .header-hero {
+      text-align: left;
+      padding: 4px 0 0;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F2042;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #6E6E73;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F2042;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: #6E6E73;
+      line-height: 1.5;
+    }
+
+    /* Instructions Box */
+    .instructions-card {
+      background-color: #FFFFFF;
+      padding: 18px 20px;
+    }
+
+    .instructions-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #48484A;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .instructions-list li::marker {
+      color: #8E8E93;
+    }
+
+    /* Segmented Control / Tabs */
+    .segmented-control {
+      display: flex;
+      background-color: #E8E8ED;
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented-btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #6E6E73;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .segmented-btn.active {
+      background-color: #0F2042;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 32, 66, 0.15);
+    }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row {
+        flex-direction: row;
+        gap: 14px;
+      }
+      .form-row .flex-1 {
+        flex: 1;
+      }
+    }
+
+    .form-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F2042;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .required-mark {
+      color: #C8102E;
+      margin-left: 2px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #D2D2D7;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #0F2042;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 6px;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%226%22%20viewBox%3D%220%200%2010%206%22%3E%3Cpath%20fill%3D%22%236E6E73%22%20d%3D%22M0%200l5%206%205-6z%22%2F%3E%3C%2Fsvg%3E');
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: #0F2042;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 32, 66, 0.12);
+    }
+
+    .input-unit-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit-wrapper .form-input {
+      padding-right: 56px;
+    }
+
+    .input-unit-suffix {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      color: #6E6E73;
+      pointer-events: none;
+      font-weight: 500;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .field-hint-alert {
+      color: #B43403;
+      font-weight: 500;
+    }
+
+    /* Preset Chips */
+    .chip-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0F2042;
+      background-color: #F0F0F3;
+      border: 1px solid #D2D2D7;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background-color: #E2E2E8;
+    }
+
+    .chip-btn.active {
+      background-color: #0F2042;
+      color: #FFFFFF;
+      border-color: #0F2042;
+    }
+
+    /* Radio & Checkbox Groups */
+    .radio-pill-group {
+      display: inline-flex;
+      background-color: #F0F0F3;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .radio-pill-item {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .radio-pill-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-pill-text {
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6E6E73;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .radio-pill-item input:checked + .radio-pill-text {
+      background-color: #FFFFFF;
+      color: #0F2042;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .checkbox-item {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #333336;
+      line-height: 1.45;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: #0F2042;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0F2042;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color 0.15s ease;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: #1A346B;
+    }
+
+    .btn-primary:active {
+      background-color: #0A1630;
+    }
+
+    /* Collapsible Section */
+    details.fee-details {
+      border: 1px solid #E5E5EA;
+      border-radius: 14px;
+      background-color: #FBFBFC;
+      padding: 14px 16px;
+      transition: all 0.2s ease;
+    }
+
+    details.fee-details[open] {
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    details.fee-details summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0F2042;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      user-select: none;
+    }
+
+    details.fee-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-chevron {
+      font-size: 13px;
+      color: #8E8E93;
+      transition: transform 0.2s ease;
+    }
+
+    details.fee-details[open] .summary-chevron {
+      transform: rotate(180deg);
+    }
+
+    .fee-content {
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Results */
+    .results-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border: 1px solid #E5E5EA;
+    }
+
+    .loan-headline {
+      font-size: 15px;
+      color: #48484A;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EFEFEF;
+    }
+
+    .loan-headline strong {
+      font-size: 17px;
+      color: #0F2042;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #E5E5EA;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      font-size: 15px;
+      color: #48484A;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-sublabel {
+      font-size: 12px;
+      color: #8E8E93;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0F2042;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fee-breakdown {
+      font-size: 13px;
+      color: #6E6E73;
+      background: #F8F8FA;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .fee-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .fee-item > span:first-child {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .fee-item > span:last-child {
+      text-align: right;
+    }
+
+    .stat-highlight {
+      background-color: #F4F6FA;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #D9E1EE;
+    }
+
+    .stat-highlight .stat-label {
+      font-weight: 600;
+      color: #0F2042;
+      font-size: 16px;
+    }
+
+    .stat-highlight .stat-value {
+      font-size: 20px;
+      color: #0F2042;
+      font-weight: 700;
+    }
+
+    .stat-jump {
+      color: #0F2042;
+      font-weight: 700;
+    }
+
+    .stat-condition-note {
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.5;
+      padding-top: 6px;
+    }
+
+    /* Comparison Table Container */
+    .compare-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .table-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #E5E5EA;
+      border-radius: 14px;
+      background-color: #FFFFFF;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+      text-align: left;
+      min-width: 620px;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #E5E5EA;
+      border-right: 1px solid #F0F0F3;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table th:last-child, .compare-table td:last-child {
+      border-right: none;
+    }
+
+    .compare-table thead th {
+      background-color: #F8F8FA;
+      color: #48484A;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* Sticky first column */
+    .compare-table th.col-sticky,
+    .compare-table td.col-sticky {
+      position: sticky;
+      left: 0;
+      background-color: #FFFFFF;
+      z-index: 2;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.04);
+      min-width: 120px;
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .compare-table thead th.col-sticky {
+      background-color: #F8F8FA;
+      z-index: 3;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #E8EEFA;
+      color: #0F2042;
+      margin-top: 4px;
+    }
+
+    .val-multiline {
+      white-space: normal;
+      min-width: 150px;
+      line-height: 1.45;
+    }
+
+    .val-multiline p {
+      margin-bottom: 4px;
+    }
+
+    .val-multiline p:last-child {
+      margin-bottom: 0;
+    }
+
+    .val-jump-alert {
+      font-weight: 700;
+      color: #0F2042;
+    }
+
+    .notice-box {
+      background-color: #FBFBFC;
+      border-left: 4px solid #0F2042;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: #48484A;
+      line-height: 1.5;
+    }
+
+    .notice-box.warning {
+      border-left-color: #C8102E;
+      background-color: #FEF7F7;
+      color: #9E0C24;
+    }
+
+    /* Link card */
+    .link-reference-box {
+      background-color: #F8F8FA;
+      border: 1px solid #E5E5EA;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #48484A;
+      line-height: 1.5;
+    }
+
+    .link-reference-box a {
+      color: #0F2042;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Site Footer */
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 4px 12px;
+      font-size: 13px;
+      color: #6E6E73;
+      line-height: 1.6;
+    }
+
+    .footer-disclaimer {
+      color: #48484A;
+    }
+
+    .footer-sources {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-title {
+      font-weight: 600;
+      color: #0F2042;
+    }
+
+    .source-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 0;
+    }
+
+    .source-list li {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .source-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #8E8E93;
+    }
+
+    .source-list a {
+      color: #0F2042;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F2042;
+      padding-top: 4px;
+    }
+
+    /* Helper styles */
+    .is-hidden {
+      display: none !important;
+    }
+
+    .unit-tag {
+      font-size: 12px;
+      color: #8E8E93;
+      margin-left: 2px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- 2. 頁首 -->
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a href="https://alex15ander.github.io/ecard/#buy" class="brand-nav-link" title="回電子名片買房分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <a href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill">‹ 回買房</a>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">我買得起多少</h1>
+        <p class="page-subtitle">用頭期款、月付和官方費率，先算你大概買得起多少。</p>
+      </div>
+    </header>
+
+    <!-- 3. 使用說明 -->
+    <section class="card instructions-card" aria-label="使用說明">
+      <ul class="instructions-list">
+        <li>本頁試算不等於銀行核貸。實際成數、利率、年限與能不能貸到，都以銀行審核為準。</li>
+        <li>契稅是依房屋評定現值計算，不是依成交總價；請填稅籍資料上的評定現值，本頁不會用總價去推估。</li>
+        <li>代書費與仲介費沒有法定固定金額，欄位標示「估算」，請填你實際或預期要付的費用；沒有確定可先填 0。</li>
+        <li>「新青安」（青年安心成家購屋優惠貸款）在查證日仍可申請。優惠利率會隨郵政基準利率變動，頁尾有來源與查證日期。</li>
+      </ul>
+    </section>
+
+    <!-- 4. 模式切換 -->
+    <div class="segmented-control" role="tablist" aria-label="試算模式切換">
+      <button type="button" class="segmented-btn active" id="tabModeDirect" role="tab" aria-selected="true" aria-controls="sectionDirect">試算這間房</button>
+      <button type="button" class="segmented-btn" id="tabModeReverse" role="tab" aria-selected="false" aria-controls="sectionReverse">反推可負擔總價</button>
+    </div>
+
+    <!-- 5 & 6. 模式一：試算這間房 輸入區 -->
+    <section id="sectionDirect" class="card" role="tabpanel" aria-labelledby="tabModeDirect">
+      <h2 class="card-title">房產條件輸入</h2>
+
+      <div class="form-group">
+        <label for="directTotalPrice" class="form-label">
+          <span>總價<span class="required-mark">*</span></span>
+        </label>
+        <div class="input-unit-wrapper">
+          <input type="number" id="directTotalPrice" class="form-input" placeholder="例如：1000" min="0" step="any" required>
+          <span class="input-unit-suffix">萬</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>自備款（頭期款）<span class="required-mark">*</span></span>
+          <div class="radio-pill-group" role="radiogroup" aria-label="自備款計算方式">
+            <label class="radio-pill-item">
+              <input type="radio" name="downpaymentType" id="dpTypePercent" value="percent" checked>
+              <span class="radio-pill-text">按比例</span>
+            </label>
+            <label class="radio-pill-item">
+              <input type="radio" name="downpaymentType" id="dpTypeAmount" value="amount">
+              <span class="radio-pill-text">按金額</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="wrapDpPercent" class="input-unit-wrapper">
+          <input type="number" id="directDpPercent" class="form-input" value="20" min="0.1" max="99.9" step="any" required>
+          <span class="input-unit-suffix">％</span>
+        </div>
+
+        <div id="wrapDpAmount" class="input-unit-wrapper is-hidden">
+          <input type="number" id="directDpAmount" class="form-input" placeholder="自備款金額" min="0" step="any">
+          <span class="input-unit-suffix">萬</span>
+        </div>
+
+        <div class="field-hint" id="dpCalcHint">
+          先填 20％只是方便試算，不是法定成數。新青安最高可貸 8 成，實際成數以銀行核貸為準。
+        </div>
+        <div class="field-hint" id="dpSyncHint">
+          自備款金額：<span id="dpConvertedAmountText">— 元</span>（佔 <span id="dpConvertedPercentText">20.0％</span>）
+        </div>
+      </div>
+
+      <div class="stat-highlight" id="directLoanPreviewBox" style="margin-top: -4px;">
+        <div class="stat-label">貸款金額估算</div>
+        <div class="stat-value" id="directLoanPreviewText">— 元</div>
+        <div class="field-hint" id="directLoanWarningText" style="display: none; color: #C8102E; margin-top: 4px;"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="directLoanYears" class="form-label">
+            <span>貸款年限<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="directLoanYears" class="form-input" value="30" min="1" max="40" step="1" required>
+            <span class="input-unit-suffix">年</span>
+          </div>
+          <div class="chip-group">
+            <button type="button" class="chip-btn" data-set-years="20">20 年</button>
+            <button type="button" class="chip-btn active" data-set-years="30">30 年</button>
+            <button type="button" class="chip-btn" data-set-years="40">40 年</button>
+          </div>
+          <div class="field-hint">先填 30 年只是常見試算年期，不是法定或核貸年限。</div>
+        </div>
+
+        <div class="form-group flex-1">
+          <label for="directInterestRate" class="form-label">
+            <span>年利率<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="directInterestRate" class="form-input" value="2.312" min="0.001" step="any" required>
+            <span class="input-unit-suffix">％</span>
+          </div>
+          <div class="field-hint">預設為中央銀行公布之 115 年 10 月五大銀行新承做購屋貸款利率 2.312％。這是當月新貸案件的平均值，不是你一定拿到的利率，可以改成銀行給你的報價。</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="directGraceYears" class="form-label">
+            <span>寬限期<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="directGraceYears" class="form-input" value="0" min="0" step="1" required>
+            <span class="input-unit-suffix">年</span>
+          </div>
+          <div class="chip-group">
+            <button type="button" class="chip-btn active" data-set-grace="0">0 年</button>
+            <button type="button" class="chip-btn" data-set-grace="1">1 年</button>
+            <button type="button" class="chip-btn" data-set-grace="2">2 年</button>
+            <button type="button" class="chip-btn" data-set-grace="3">3 年</button>
+            <button type="button" class="chip-btn" data-set-grace="5">5 年</button>
+          </div>
+          <div class="field-hint">寬限期內只繳利息、不還本金。寬限期須小於貸款年限。</div>
+        </div>
+
+        <div class="form-group flex-1">
+          <label class="form-label">
+            <span>還款方式<span class="required-mark">*</span></span>
+          </label>
+          <div class="select-wrap">
+            <select id="directRepayMethod" class="form-select">
+              <option value="annuity" selected>本息平均攤還</option>
+              <option value="linear">本金平均攤還</option>
+            </select>
+          </div>
+          <div class="field-hint">本息平均每月還款固定；本金平均每月還本固定、利息逐月遞減。</div>
+        </div>
+      </div>
+
+      <!-- 6. 買房當下雜費估算（可折疊） -->
+      <details class="fee-details" id="directFeeDetails" open>
+        <summary>
+          <span>買房當下雜費估算（法定稅費與服務費）</span>
+          <span class="summary-chevron">▼</span>
+        </summary>
+        <div class="fee-content">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="feeHouseVal" class="form-label">房屋評定現值</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="feeHouseVal" class="form-input" placeholder="留空為尚未估算" min="0" step="any">
+                <span class="input-unit-suffix">萬</span>
+              </div>
+              <div class="field-hint">契稅與建物登記費的稅基是房屋評定現值（當地不動產評價委員會評定的標準價格），不是成交總價。可在房屋稅籍證明或地方稅務機關查得。沒有資料可先留空，這兩項會顯示為尚未估算。</div>
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="feeLandVal" class="form-label">土地申報地價總額</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="feeLandVal" class="form-input" placeholder="留空為尚未估算" min="0" step="any">
+                <span class="input-unit-suffix">萬</span>
+              </div>
+              <div class="field-hint">土地所有權移轉登記費依申報地價計算。請填本筆土地的申報地價總額（單價×面積×持分）。沒有資料可先留空。</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="feeCertCount" class="form-label">書狀張數</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="feeCertCount" class="form-input" value="2" min="0" step="1">
+                <span class="input-unit-suffix">張</span>
+              </div>
+              <div class="field-hint">權利書狀每張 80 元，實際張數依地政機關核發為準；先填 2 張（常見為土地、建物各一），請依你的權狀張數修改。</div>
+            </div>
+
+            <div class="form-group flex-1" style="justify-content: center; padding-top: 24px;">
+              <label class="checkbox-item">
+                <input type="checkbox" id="stampBuyerExempt">
+                <span>印花稅改由賣方負擔或雙方另議，本頁不算入買方</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="feeAgentCustom" class="form-label">代書費（估算）</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="feeAgentCustom" class="form-input" placeholder="0" min="0" step="any">
+                <span class="input-unit-suffix">元</span>
+              </div>
+              <div class="field-hint">地政士服務費沒有法定固定金額，由你與地政士約定。沒有確定可填 0，或填你收到的報價。</div>
+            </div>
+
+            <div class="form-group flex-1">
+              <div class="form-label">
+                <span>仲介費（估算）</span>
+                <div class="radio-pill-group" role="radiogroup" aria-label="仲介費計算方式">
+                  <label class="radio-pill-item">
+                    <input type="radio" name="brokerFeeType" id="brokerFeeTypeAmount" value="amount" checked>
+                    <span class="radio-pill-text">金額</span>
+                  </label>
+                  <label class="radio-pill-item">
+                    <input type="radio" name="brokerFeeType" id="brokerFeeTypePercent" value="percent">
+                    <span class="radio-pill-text">％</span>
+                  </label>
+                </div>
+              </div>
+              <div class="input-unit-wrapper" id="wrapBrokerAmount">
+                <input type="number" id="feeBrokerAmount" class="form-input" placeholder="0" min="0" step="any">
+                <span class="input-unit-suffix">元</span>
+              </div>
+              <div class="input-unit-wrapper is-hidden" id="wrapBrokerPercent">
+                <input type="number" id="feeBrokerPercent" class="form-input" placeholder="0" min="0" max="100" step="any">
+                <span class="input-unit-suffix">％</span>
+              </div>
+              <div class="field-hint">仲介服務報酬由雙方議定，法規沒有固定費率；內政部規定的是向買賣一方或雙方收取的總額，合計不得超過實際成交價金 6％，這是上限不是應付的金額。請填你作為買方預期要付的仲介費；沒有找仲介或尚未約定可填 0。</div>
+              <div class="field-hint field-hint-alert is-hidden" id="brokerLimitAlert">你填的買方仲介費已超過法定報酬總額上限（成交價金 6％）。上限是買賣雙方合計，實際以契約為準。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <button type="button" id="btnCalcDirect" class="btn-primary">開始試算</button>
+    </section>
+
+    <!-- 7. 試算這間房：結果區 -->
+    <section id="resultCardDirect" class="results-card is-hidden" aria-live="polite">
+      <h2 class="card-title">試算結果</h2>
+      
+      <div class="loan-headline" id="resDirectLoanHeadline">
+        貸款金額：<strong>0</strong> 元（0.00 萬）
+      </div>
+
+      <div class="stat-list">
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>頭期款</span>
+            <span class="stat-sublabel">自備款</span>
+          </div>
+          <div class="stat-value" id="resDirectDownpayment">—</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>買房當下雜費估算</span>
+            <span class="stat-sublabel" id="resDirectFeeIncompleteHint" style="color: #6E6E73; display: none;">有項目尚未估算，合計不是完整的過戶費用。</span>
+          </div>
+          <div class="stat-value" id="resDirectFeeTotal">—</div>
+        </div>
+
+        <!-- 雜費明細折疊或小清單 -->
+        <div class="fee-breakdown">
+          <div class="fee-item"><span>契稅</span><span id="resFeeDeed">—</span></div>
+          <div class="fee-item"><span>印花稅</span><span id="resFeeStamp">—</span></div>
+          <div class="fee-item"><span>登記規費</span><span id="resFeeReg">—</span></div>
+          <div class="fee-item"><span>書狀費</span><span id="resFeeCert">—</span></div>
+          <div class="fee-item"><span>代書費（估算）</span><span id="resFeeAgent">—</span></div>
+          <div class="fee-item"><span>仲介費（估算）</span><span id="resFeeBroker">—</span></div>
+        </div>
+
+        <div class="stat-row stat-highlight">
+          <div class="stat-label">
+            <span id="resDirectTotalPrepLabel">買房當下大約要準備</span>
+            <span class="stat-sublabel">頭期款＋雜費合計</span>
+          </div>
+          <div class="stat-value" id="resDirectTotalPrep">—</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>寬限期內月付</span>
+            <span class="stat-sublabel" id="resDirectGraceDesc">只還利息，不還本金</span>
+          </div>
+          <div class="stat-value" id="resDirectGracePmt">—</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>寬限期後月付</span>
+            <span class="stat-sublabel" id="resDirectPostGraceDesc">本息攤還</span>
+          </div>
+          <div class="stat-value" id="resDirectPostGracePmt">—</div>
+        </div>
+
+        <div class="stat-row" id="rowDirectPmtDiff">
+          <div class="stat-label">
+            <span>月付增加</span>
+            <span class="stat-sublabel">寬限期結束後差額</span>
+          </div>
+          <div class="stat-value stat-jump" id="resDirectPmtDiff">—</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>總利息</span>
+            <span class="stat-sublabel">全期繳納利息加總</span>
+          </div>
+          <div class="stat-value" id="resDirectTotalInterest">—</div>
+        </div>
+      </div>
+
+      <div class="stat-condition-note" id="resDirectConditionNote">
+        條件與還款方式說明載入中…
+      </div>
+    </section>
+
+    <!-- 9. 模式二：反推可負擔總價 輸入區 -->
+    <section id="sectionReverse" class="card is-hidden" role="tabpanel" aria-labelledby="tabModeReverse">
+      <h2 class="card-title">反推可負擔總價</h2>
+
+      <div class="form-group">
+        <label for="revMonthlyIncome" class="form-label">
+          <span>月收入<span class="required-mark">*</span></span>
+        </label>
+        <div class="input-unit-wrapper">
+          <input type="number" id="revMonthlyIncome" class="form-input" placeholder="例如：80000" min="1" step="any" required>
+          <span class="input-unit-suffix">元</span>
+        </div>
+        <div class="field-hint">指可用來衡量還款的每月收入，本頁不做年度所得換算以外的扣減。</div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>房貸佔收入比<span class="required-mark">*</span></span>
+        </div>
+        <div class="chip-group" id="revRatioChips">
+          <button type="button" class="chip-btn active" data-ratio="0.3333333333333333">三分之一（33.3％）</button>
+          <button type="button" class="chip-btn" data-ratio="0.3">30％</button>
+          <button type="button" class="chip-btn" data-ratio="0.4">40％</button>
+          <button type="button" class="chip-btn" data-ratio="custom">自訂 ％</button>
+        </div>
+        <div class="input-unit-wrapper is-hidden" id="wrapRevRatioCustom" style="margin-top: 6px;">
+          <input type="number" id="revRatioCustomInput" class="form-input" placeholder="例如：35" min="1" max="100" step="any">
+          <span class="input-unit-suffix">％</span>
+        </div>
+        <div class="field-hint">先按月收入的三分之一估算可負擔月付，你可以改。</div>
+      </div>
+
+      <div class="form-group">
+        <label for="revDownpayment" class="form-label">
+          <span>自備款<span class="required-mark">*</span></span>
+        </label>
+        <div class="input-unit-wrapper">
+          <input type="number" id="revDownpayment" class="form-input" placeholder="例如：200" min="0.01" step="any" required>
+          <span class="input-unit-suffix">萬</span>
+        </div>
+        <div class="field-hint">你手頭預計投入購屋的現金準備金。</div>
+      </div>
+
+      <div class="form-group" style="padding: 10px 0 2px;">
+        <label class="checkbox-item">
+          <input type="checkbox" id="revUseQingAnPreset">
+          <span style="font-weight: 600; color: #0F2042;">改用新青安預設（40 年、寬限期 5 年、分段利率）</span>
+        </label>
+      </div>
+
+      <div class="form-row" id="revStandardFields">
+        <div class="form-group flex-1">
+          <label for="revLoanYears" class="form-label">
+            <span>貸款年限<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="revLoanYears" class="form-input" value="30" min="1" max="40" step="1">
+            <span class="input-unit-suffix">年</span>
+          </div>
+        </div>
+
+        <div class="form-group flex-1">
+          <label for="revGraceYears" class="form-label">
+            <span>寬限期<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="revGraceYears" class="form-input" value="0" min="0" step="1">
+            <span class="input-unit-suffix">年</span>
+          </div>
+        </div>
+
+        <div class="form-group flex-1">
+          <label for="revInterestRate" class="form-label">
+            <span>年利率<span class="required-mark">*</span></span>
+          </label>
+          <div class="input-unit-wrapper">
+            <input type="number" id="revInterestRate" class="form-input" value="2.312" min="0.001" step="any">
+            <span class="input-unit-suffix">％</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" id="revRepayMethodWrap">
+        <label class="form-label"><span>還款方式</span></label>
+        <div class="select-wrap">
+          <select id="revRepayMethod" class="form-select">
+            <option value="annuity" selected>本息平均攤還</option>
+            <option value="linear">本金平均攤還</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 反推模式雜費估算（預設收合） -->
+      <details class="fee-details" id="revFeeDetails">
+        <summary>
+          <span>買房當下雜費估算（可選填）</span>
+          <span class="summary-chevron">▼</span>
+        </summary>
+        <div class="fee-content">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="revFeeHouseVal" class="form-label">房屋評定現值</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="revFeeHouseVal" class="form-input" placeholder="留空為尚未估算" min="0" step="any">
+                <span class="input-unit-suffix">萬</span>
+              </div>
+              <div class="field-hint">契稅與建物登記費的稅基是房屋評定現值（當地不動產評價委員會評定的標準價格），不是成交總價。可在房屋稅籍證明或地方稅務機關查得。沒有資料可先留空，這兩項會顯示為尚未估算。</div>
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="revFeeLandVal" class="form-label">土地申報地價總額</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="revFeeLandVal" class="form-input" placeholder="留空為尚未估算" min="0" step="any">
+                <span class="input-unit-suffix">萬</span>
+              </div>
+              <div class="field-hint">土地所有權移轉登記費依申報地價計算。請填本筆土地的申報地價總額（單價×面積×持分）。沒有資料可先留空。</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="revFeeCertCount" class="form-label">書狀張數</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="revFeeCertCount" class="form-input" value="2" min="0" step="1">
+                <span class="input-unit-suffix">張</span>
+              </div>
+              <div class="field-hint">權利書狀每張 80 元，實際張數依地政機關核發為準；先填 2 張（常見為土地、建物各一），請依你的權狀張數修改。</div>
+            </div>
+
+            <div class="form-group flex-1" style="justify-content: center; padding-top: 24px;">
+              <label class="checkbox-item">
+                <input type="checkbox" id="revStampBuyerExempt">
+                <span>印花稅改由賣方負擔或雙方另議，本頁不算入買方</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="revFeeAgentCustom" class="form-label">代書費（估算）</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="revFeeAgentCustom" class="form-input" placeholder="0" min="0" step="any">
+                <span class="input-unit-suffix">元</span>
+              </div>
+              <div class="field-hint">地政士服務費沒有法定固定金額，由你與地政士約定。沒有確定可填 0，或填你收到的報價。</div>
+            </div>
+
+            <div class="form-group flex-1">
+              <label for="revFeeBrokerAmount" class="form-label">仲介費（估算）</label>
+              <div class="input-unit-wrapper">
+                <input type="number" id="revFeeBrokerAmount" class="form-input" placeholder="0" min="0" step="any">
+                <span class="input-unit-suffix">元</span>
+              </div>
+              <div class="field-hint">仲介服務報酬由雙方議定，法規沒有固定費率；內政部規定的是向買賣一方或雙方收取的總額，合計不得超過實際成交價金 6％，這是上限不是應付的金額。請填你作為買方預期要付的仲介費；沒有找仲介或尚未約定可填 0。</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <button type="button" id="btnCalcReverse" class="btn-primary">算出可負擔總價</button>
+    </section>
+
+    <!-- 9. 反推可負擔總價：結果區 -->
+    <section id="resultCardReverse" class="results-card is-hidden" aria-live="polite">
+      <h2 class="card-title">反推可負擔結果</h2>
+
+      <div class="stat-list">
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>可負擔月付</span>
+            <span class="stat-sublabel">依月收入與佔比估算</span>
+          </div>
+          <div class="stat-value" id="resRevAffordMonthly">— 元</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <span>可貸額上限</span>
+            <span class="stat-sublabel">各期應繳均不超過月付上限</span>
+          </div>
+          <div class="stat-value" id="resRevMaxLoan">— 元</div>
+        </div>
+
+        <div class="stat-row stat-highlight">
+          <div class="stat-label">
+            <span>可負擔總價上限</span>
+            <span class="stat-sublabel">可貸額上限＋自備款</span>
+          </div>
+          <div class="stat-value" id="resRevMaxPrice">— 元</div>
+        </div>
+      </div>
+
+      <div class="notice-box is-hidden" id="revQingAnConstraintNotice"></div>
+      <div class="notice-box warning is-hidden" id="revIncome200wWarning"></div>
+
+      <!-- 開價合不合理 連結 -->
+      <div class="link-reference-box">
+        算完可負擔總價後，可以到「<a href="https://alex15ander.github.io/taichung-house/price-check/" target="_blank" rel="noopener noreferrer">開價合不合理</a>」對照附近一年成交。
+      </div>
+    </section>
+
+    <!-- 8. 方案比較（一般房貸 vs 新青安） -->
+    <section class="card compare-section" aria-label="方案比較">
+      <div>
+        <h2 class="card-title">方案比較</h2>
+        <p class="card-subtitle" style="margin-top: 4px;">
+          左邊是一般房貸，右邊是新青安（青年安心成家購屋優惠貸款）。新青安有資格、總價、額度與成數限制，不是填了就會核貸。比較用的年限、寬限期可以兩邊不同；預設值見下方。
+        </p>
+      </div>
+
+      <!-- 比較專用控制面板（微調） -->
+      <details class="fee-details" id="compareControlsDetails">
+        <summary>
+          <span>調整比較參數（年限、寬限期、利率與額度身分）</span>
+          <span class="summary-chevron">▼</span>
+        </summary>
+        <div class="fee-content">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="compInputPrice" class="form-label">總價（萬）</label>
+              <input type="number" id="compInputPrice" class="form-input" min="0" step="any">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compInputDp" class="form-label">自備款（萬）</label>
+              <input type="number" id="compInputDp" class="form-input" min="0" step="any">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compRepayMethod" class="form-label">還款方式</label>
+              <div class="select-wrap">
+                <select id="compRepayMethod" class="form-select">
+                  <option value="annuity" selected>本息平均攤還</option>
+                  <option value="linear">本金平均攤還</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-weight: 600; font-size: 14px; color: #0F2042; margin-top: 6px;">一般房貸條件：</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="compStdYears" class="form-label">年限（年）</label>
+              <input type="number" id="compStdYears" class="form-input" value="30" min="1" max="40" step="1">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compStdGrace" class="form-label">寬限期（年）</label>
+              <input type="number" id="compStdGrace" class="form-input" value="0" min="0" step="1">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compStdRate" class="form-label">年利率（％）</label>
+              <input type="number" id="compStdRate" class="form-input" value="2.312" min="0.001" step="any">
+            </div>
+          </div>
+
+          <div style="font-weight: 600; font-size: 14px; color: #0F2042; margin-top: 6px;">新青安條件：</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="compQaYears" class="form-label">年限（年，最長 40）</label>
+              <input type="number" id="compQaYears" class="form-input" value="40" min="1" max="40" step="1">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compQaGrace" class="form-label">寬限期（年，最長 5）</label>
+              <input type="number" id="compQaGrace" class="form-input" value="5" min="0" max="5" step="1">
+            </div>
+            <div class="form-group flex-1">
+              <label for="compQaQuotaId" class="form-label">額度身分</label>
+              <div class="select-wrap">
+                <select id="compQaQuotaId" class="form-select">
+                  <option value="1000" selected>一般戶（最高 1,000 萬）</option>
+                  <option value="1200">申請日前 2 年內完成結婚登記之新婚家庭（最高 1,200 萬）</option>
+                  <option value="1500">育有未成年子女家庭（最高 1,500 萬）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label class="checkbox-item">
+                <input type="checkbox" id="compQaUseSingleRate">
+                <span>改用單一利率（取消官方附表三分段補貼）</span>
+              </label>
+            </div>
+            <div class="form-group flex-1 is-hidden" id="compQaSingleRateWrap">
+              <label for="compQaSingleRate" class="form-label">新青安單一利率（％）</label>
+              <input type="number" id="compQaSingleRate" class="form-input" value="2.275" min="0.001" step="any">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 警語提示區 -->
+      <div id="compAlertRegionOver" class="notice-box warning is-hidden">
+        這個總價已超過新青安在臺中市（其他縣市）的上限 2,000 萬，依財政部規定不得申辦。實際還要看銀行鑑價。
+      </div>
+
+      <div id="compAlertLoanRatio80" class="notice-box is-hidden">
+        新青安最高核貸 8 成，這個自備款比例可能不符合。實際成數以銀行核貸為準。
+      </div>
+
+      <div id="compAlertOverQuota" class="notice-box is-hidden">
+        超過新青安最高額度的部分，改按一般房貸利率估算。實際如何分段由銀行決定。
+      </div>
+
+      <!-- 比較表格 -->
+      <div class="table-scroll-container">
+        <table class="compare-table" aria-label="一般房貸與新青安比較表">
+          <thead>
+            <tr>
+              <th scope="col" class="col-sticky">方案</th>
+              <th scope="col">貸款年限</th>
+              <th scope="col">寬限期</th>
+              <th scope="col">年利率</th>
+              <th scope="col">寬限期內月付</th>
+              <th scope="col">寬限期後月付</th>
+              <th scope="col">月付增加</th>
+              <th scope="col">總利息</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-sticky">
+                <div>一般房貸</div>
+                <span class="plan-tag" style="background:#ECECF0; color:#48484A;">標準市場</span>
+              </td>
+              <td id="compTdStdYears">30 年</td>
+              <td id="compTdStdGrace">0 年</td>
+              <td id="compTdStdRate">2.312％</td>
+              <td id="compTdStdGracePmt">—</td>
+              <td id="compTdStdPostGracePmt" class="val-multiline">—</td>
+              <td id="compTdStdPmtDiff">—</td>
+              <td id="compTdStdTotalInterest">—</td>
+            </tr>
+            <tr>
+              <td class="col-sticky">
+                <div>新青安</div>
+                <span class="plan-tag">政策優惠</span>
+              </td>
+              <td id="compTdQaYears">40 年</td>
+              <td id="compTdQaGrace">5 年</td>
+              <td id="compTdQaRate" class="val-multiline">依財政部附表三分段</td>
+              <td id="compTdQaGracePmt" class="val-multiline">—</td>
+              <td id="compTdQaPostGracePmt" class="val-multiline">—</td>
+              <td id="compTdQaPmtDiff" class="val-jump-alert">—</td>
+              <td id="compTdQaTotalInterest">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 資格提醒（固定小字，不可省略） -->
+      <div class="field-hint" style="font-size: 12px; color: #8E8E93; line-height: 1.5; padding: 2px 4px;">
+        申貸時須未滿 50 歲，借款人與配偶及未成年子女均無自有住宅，借款人本人年所得總額不得逾 200 萬元，且限自住。112 年 8 月 1 日以後已核貸本優惠貸款或農安貸款者，不得再申辦。申請日至 118 年 7 月 31 日，撥款日至遲不得逾 118 年 10 月 31 日。
+      </div>
+    </section>
+
+    <!-- 10. 頁尾 -->
+    <footer class="site-footer">
+      <div class="footer-disclaimer">
+        試算不等於核貸，實際成數、利率、年限與能不能貸到，都以銀行審核為準；本頁也不是估價或投資建議，個案情形請洽專業人士。
+      </div>
+      <div class="footer-sources">
+        <p class="source-title">資料來源（查證日期：2026/11/30）：</p>
+        <ul class="source-list">
+          <li>契稅：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340105" target="_blank" rel="noopener noreferrer">契稅條例</a>第 3 條、第 13 條（買賣契稅為契價 6％；契價以評定標準價格為準）。</li>
+          <li>印花稅：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340091" target="_blank" rel="noopener noreferrer">印花稅法</a>第 7 條（典賣、讓售及分割不動產契據，按金額千分之一）。</li>
+          <li>登記規費：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060001" target="_blank" rel="noopener noreferrer">土地法</a>第 76 條（權利變更登記按申報地價或權利價值千分之一）；書狀費依「<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060122" target="_blank" rel="noopener noreferrer">土地或建築改良物權利書狀及申請應用地籍資料規費收費標準</a>」每張 80 元。</li>
+          <li>仲介報酬上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060066" target="_blank" rel="noopener noreferrer">不動產經紀業管理條例</a>第 19 條；報酬總額合計不得超過實際成交價金 6％（此為上限，不是固定費率）。</li>
+          <li>一般房貸預設利率：<a href="https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html" target="_blank" rel="noopener noreferrer">中央銀行</a>「115 年 10 月五大銀行新承做放款平均利率」附表，購屋貸款利率 2.312％（115 年 11 月 20 日公布；115 年 11 月數字預定 115 年 12 月 22 日發布）。</li>
+          <li>新青安：財政部國庫署「<a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer">公股銀行辦理青年安心成家購屋優惠貸款原則</a>」及附表三（115 年 8 月 1 日起撥貸案件）與「<a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer">問答集</a>」。查證日仍受理申請，申請日至 118 年 7 月 31 日，撥款日至遲不得逾 118 年 10 月 31 日。</li>
+        </ul>
+      </div>
+      <div class="footer-brand">
+        <span>翔買鶴厝</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // 1. 核心工具函數
+      function roundNtd(x) {
+        return Math.floor(x + 0.5);
+      }
+
+      function formatNum(n) {
+        if (n === null || n === undefined || isNaN(n)) return '—';
+        return Number(n).toLocaleString('zh-TW');
+      }
+
+      // 新青安附表三分段利率 (115年8月1日起新申貸、一段式機動)
+      function getQingAnRate(monthIdx, yearIdx) {
+        if (yearIdx <= 3) {
+          return 0.01775;
+        } else if (yearIdx === 4) {
+          return 0.019;
+        } else if (yearIdx === 5) {
+          return 0.02025;
+        } else if (yearIdx === 6) {
+          return 0.0215;
+        } else {
+          return 0.02275;
+        }
+      }
+
+      // 貸款模擬計算函數
+      function simulateLoan(principal, years, graceYears, rateSupplier, isLinear) {
+        if (principal <= 0) {
+          return {
+            monthlyPayments: [],
+            totalInterest: 0,
+            graceMonths: 0,
+            totalMonths: 0
+          };
+        }
+
+        var totalMonths = years * 12;
+        var graceMonths = graceYears * 12;
+        var balance = Number(principal);
+        var payments = [];
+        
+        var currentA = null;
+        var currentP = null;
+        var lastRate = null;
+
+        for (var m = 1; m <= totalMonths; m++) {
+          var yearIdx = Math.floor((m - 1) / 12) + 1;
+          var rate = rateSupplier(m, yearIdx);
+          var r = rate / 12.0;
+          var n = totalMonths - m + 1;
+          var inGrace = (m <= graceMonths);
+          var pmt = 0;
+
+          if (inGrace) {
+            pmt = balance * r;
+            // balance unchanged
+          } else {
+            var rateChanged = (rate !== lastRate);
+            var justLeftGrace = (m === graceMonths + 1);
+
+            if (!isLinear) {
+              // 本息平均攤還
+              if (justLeftGrace || rateChanged) {
+                if (r > 0) {
+                  var factor = Math.pow(1.0 + r, n);
+                  currentA = balance * r * factor / (factor - 1.0);
+                } else {
+                  currentA = balance / n;
+                }
+              }
+
+              if (m === totalMonths) {
+                pmt = balance + (balance * r);
+                balance = 0.0;
+              } else {
+                pmt = currentA;
+                var interest = balance * r;
+                var principalPaid = pmt - interest;
+                balance -= principalPaid;
+              }
+            } else {
+              // 本金平均攤還
+              if (justLeftGrace || rateChanged) {
+                currentP = balance / n;
+              }
+
+              if (m === totalMonths) {
+                pmt = balance + (balance * r);
+                balance = 0.0;
+              } else {
+                var pPrincipal = currentP;
+                var pInterest = balance * r;
+                pmt = pPrincipal + pInterest;
+                balance -= pPrincipal;
+              }
+            }
+          }
+
+          lastRate = rate;
+          payments.push(roundNtd(pmt));
+        }
+
+        var totalPaid = 0;
+        for (var i = 0; i < payments.length; i++) {
+          totalPaid += payments[i];
+        }
+        var totalInterest = totalPaid - principal;
+
+        return {
+          monthlyPayments: payments,
+          totalInterest: totalInterest,
+          graceMonths: graceMonths,
+          totalMonths: totalMonths
+        };
+      }
+
+      // 新青安超額拆單模擬
+      function simulateQingAnWithQuota(totalLoan, years, graceYears, quotaLimit, standardRateSupplier, isLinear, useSingleRate, singleRateVal) {
+        if (totalLoan <= 0) {
+          return {
+            monthlyPayments: [],
+            totalInterest: 0,
+            isOverQuota: false,
+            qaPortion: 0,
+            stdPortion: 0
+          };
+        }
+
+        var qaRateFn = function(m, y) {
+          if (useSingleRate) {
+            return singleRateVal;
+          }
+          return getQingAnRate(m, y);
+        };
+
+        if (totalLoan <= quotaLimit) {
+          var res = simulateLoan(totalLoan, years, graceYears, qaRateFn, isLinear);
+          res.isOverQuota = false;
+          res.qaPortion = totalLoan;
+          res.stdPortion = 0;
+          return res;
+        }
+
+        // 超額拆成兩筆同年限與寬限期
+        var qaPart = quotaLimit;
+        var stdPart = totalLoan - quotaLimit;
+
+        var totalMonths = years * 12;
+        var graceMonths = graceYears * 12;
+
+        var balQa = Number(qaPart);
+        var balStd = Number(stdPart);
+
+        var curAQa = null, curAStd = null;
+        var curPQa = null, curPStd = null;
+        var lastRQa = null, lastRStd = null;
+
+        var combinedPmts = [];
+
+        for (var m = 1; m <= totalMonths; m++) {
+          var yearIdx = Math.floor((m - 1) / 12) + 1;
+          var rQa = qaRateFn(m, yearIdx) / 12.0;
+          var rStd = standardRateSupplier(m, yearIdx) / 12.0;
+          var n = totalMonths - m + 1;
+          var inGrace = (m <= graceMonths);
+          var pmtRaw = 0;
+
+          if (inGrace) {
+            pmtRaw = (balQa * rQa) + (balStd * rStd);
+          } else {
+            var justLeftGrace = (m === graceMonths + 1);
+            var rQaChanged = (rQa !== lastRQa);
+            var rStdChanged = (rStd !== lastRStd);
+
+            if (!isLinear) {
+              if (justLeftGrace || rQaChanged) {
+                var factorQa = Math.pow(1.0 + rQa, n);
+                curAQa = balQa * rQa * factorQa / (factorQa - 1.0);
+              }
+              if (justLeftGrace || rStdChanged) {
+                var factorStd = Math.pow(1.0 + rStd, n);
+                curAStd = balStd * rStd * factorStd / (factorStd - 1.0);
+              }
+
+              if (m === totalMonths) {
+                pmtRaw = balQa + (balQa * rQa) + balStd + (balStd * rStd);
+                balQa = 0;
+                balStd = 0;
+              } else {
+                pmtRaw = curAQa + curAStd;
+                balQa -= (curAQa - balQa * rQa);
+                balStd -= (curAStd - balStd * rStd);
+              }
+            } else {
+              if (justLeftGrace || rQaChanged) {
+                curPQa = balQa / n;
+              }
+              if (justLeftGrace || rStdChanged) {
+                curPStd = balStd / n;
+              }
+
+              if (m === totalMonths) {
+                pmtRaw = balQa + (balQa * rQa) + balStd + (balStd * rStd);
+                balQa = 0;
+                balStd = 0;
+              } else {
+                pmtRaw = curPQa + (balQa * rQa) + curPStd + (balStd * rStd);
+                balQa -= curPQa;
+                balStd -= curPStd;
+              }
+            }
+          }
+
+          lastRQa = rQa;
+          lastRStd = rStd;
+          combinedPmts.push(roundNtd(pmtRaw));
+        }
+
+        var totalPaid = 0;
+        for (var i = 0; i < combinedPmts.length; i++) {
+          totalPaid += combinedPmts[i];
+        }
+
+        return {
+          monthlyPayments: combinedPmts,
+          totalInterest: totalPaid - totalLoan,
+          graceMonths: graceMonths,
+          totalMonths: totalMonths,
+          isOverQuota: true,
+          qaPortion: qaPart,
+          stdPortion: stdPart
+        };
+      }
+
+      // 雜費計算核心
+      function calculateFees(totalPriceNtd, houseValWan, landValWan, certCount, stampBuyerExempt, agentCustomNtd, brokerType, brokerVal) {
+        var deedTax = null;
+        var stampTax = 0;
+        var landRegFee = null;
+        var houseRegFee = null;
+        var regFeeTotal = null;
+        var certFee = 80 * (certCount !== null && certCount >= 0 ? certCount : 2);
+        var agentFee = agentCustomNtd ? Number(agentCustomNtd) : 0;
+        var brokerFee = 0;
+        var hasIncomplete = false;
+
+        // 契稅：評定現值 × 6%
+        if (houseValWan !== null && !isNaN(houseValWan) && houseValWan >= 0) {
+          deedTax = roundNtd(houseValWan * 10000 * 0.06);
+          houseRegFee = roundNtd(houseValWan * 10000 * 0.001);
+        } else {
+          hasIncomplete = true;
+        }
+
+        // 印花稅：總價 × 1‰，不足 1 元免計（取整）
+        if (totalPriceNtd > 0) {
+          var rawStamp = Math.floor(totalPriceNtd * 0.001);
+          if (!stampBuyerExempt) {
+            stampTax = rawStamp;
+          } else {
+            stampTax = 0;
+          }
+        }
+
+        // 土地登記費：土地申報地價總額 × 1‰
+        if (landValWan !== null && !isNaN(landValWan) && landValWan >= 0) {
+          landRegFee = roundNtd(landValWan * 10000 * 0.001);
+        } else {
+          hasIncomplete = true;
+        }
+
+        // 登記規費合計
+        if (landRegFee !== null && houseRegFee !== null) {
+          regFeeTotal = landRegFee + houseRegFee;
+        } else {
+          regFeeTotal = null;
+        }
+
+        // 仲介費
+        if (brokerType === 'percent') {
+          if (brokerVal !== null && !isNaN(brokerVal) && brokerVal > 0) {
+            brokerFee = roundNtd(totalPriceNtd * (Number(brokerVal) / 100.0));
+          }
+        } else {
+          if (brokerVal !== null && !isNaN(brokerVal) && brokerVal > 0) {
+            brokerFee = Number(brokerVal);
+          }
+        }
+
+        var brokerOver6Percent = false;
+        if (totalPriceNtd > 0 && brokerFee > totalPriceNtd * 0.06) {
+          brokerOver6Percent = true;
+        }
+
+        // 雜費加總（僅加總已有數字的項目）
+        var feeTotal = 0;
+        if (deedTax !== null) feeTotal += deedTax;
+        feeTotal += stampTax;
+        if (landRegFee !== null) feeTotal += landRegFee;
+        if (houseRegFee !== null) feeTotal += houseRegFee;
+        feeTotal += certFee;
+        feeTotal += agentFee;
+        feeTotal += brokerFee;
+
+        return {
+          deedTax: deedTax,
+          stampTax: stampTax,
+          stampRaw: Math.floor(totalPriceNtd * 0.001),
+          stampBuyerExempt: stampBuyerExempt,
+          landRegFee: landRegFee,
+          houseRegFee: houseRegFee,
+          regFeeTotal: regFeeTotal,
+          certFee: certFee,
+          agentFee: agentFee,
+          brokerFee: brokerFee,
+          brokerOver6Percent: brokerOver6Percent,
+          feeTotal: feeTotal,
+          hasIncomplete: hasIncomplete
+        };
+      }
+
+      // DOM 元件取得
+      var tabModeDirect = document.getElementById('tabModeDirect');
+      var tabModeReverse = document.getElementById('tabModeReverse');
+      var sectionDirect = document.getElementById('sectionDirect');
+      var sectionReverse = document.getElementById('sectionReverse');
+      var resultCardDirect = document.getElementById('resultCardDirect');
+      var resultCardReverse = document.getElementById('resultCardReverse');
+
+      // Mode 1 輸入元件
+      var directTotalPrice = document.getElementById('directTotalPrice');
+      var dpTypePercent = document.getElementById('dpTypePercent');
+      var dpTypeAmount = document.getElementById('dpTypeAmount');
+      var wrapDpPercent = document.getElementById('wrapDpPercent');
+      var wrapDpAmount = document.getElementById('wrapDpAmount');
+      var directDpPercent = document.getElementById('directDpPercent');
+      var directDpAmount = document.getElementById('directDpAmount');
+      var dpConvertedAmountText = document.getElementById('dpConvertedAmountText');
+      var dpConvertedPercentText = document.getElementById('dpConvertedPercentText');
+      var directLoanPreviewText = document.getElementById('directLoanPreviewText');
+      var directLoanWarningText = document.getElementById('directLoanWarningText');
+      var directLoanYears = document.getElementById('directLoanYears');
+      var directInterestRate = document.getElementById('directInterestRate');
+      var directGraceYears = document.getElementById('directGraceYears');
+      var directRepayMethod = document.getElementById('directRepayMethod');
+      var btnCalcDirect = document.getElementById('btnCalcDirect');
+
+      // Mode 1 雜費
+      var feeHouseVal = document.getElementById('feeHouseVal');
+      var feeLandVal = document.getElementById('feeLandVal');
+      var feeCertCount = document.getElementById('feeCertCount');
+      var stampBuyerExempt = document.getElementById('stampBuyerExempt');
+      var feeAgentCustom = document.getElementById('feeAgentCustom');
+      var brokerFeeTypeAmount = document.getElementById('brokerFeeTypeAmount');
+      var brokerFeeTypePercent = document.getElementById('brokerFeeTypePercent');
+      var wrapBrokerAmount = document.getElementById('wrapBrokerAmount');
+      var wrapBrokerPercent = document.getElementById('wrapBrokerPercent');
+      var feeBrokerAmount = document.getElementById('feeBrokerAmount');
+      var feeBrokerPercent = document.getElementById('feeBrokerPercent');
+      var brokerLimitAlert = document.getElementById('brokerLimitAlert');
+
+      // Mode 1 結果元件
+      var resDirectLoanHeadline = document.getElementById('resDirectLoanHeadline');
+      var resDirectDownpayment = document.getElementById('resDirectDownpayment');
+      var resDirectFeeTotal = document.getElementById('resDirectFeeTotal');
+      var resDirectFeeIncompleteHint = document.getElementById('resDirectFeeIncompleteHint');
+      var resFeeDeed = document.getElementById('resFeeDeed');
+      var resFeeStamp = document.getElementById('resFeeStamp');
+      var resFeeReg = document.getElementById('resFeeReg');
+      var resFeeCert = document.getElementById('resFeeCert');
+      var resFeeAgent = document.getElementById('resFeeAgent');
+      var resFeeBroker = document.getElementById('resFeeBroker');
+      var resDirectTotalPrepLabel = document.getElementById('resDirectTotalPrepLabel');
+      var resDirectTotalPrep = document.getElementById('resDirectTotalPrep');
+      var resDirectGracePmt = document.getElementById('resDirectGracePmt');
+      var resDirectPostGracePmt = document.getElementById('resDirectPostGracePmt');
+      var rowDirectPmtDiff = document.getElementById('rowDirectPmtDiff');
+      var resDirectPmtDiff = document.getElementById('resDirectPmtDiff');
+      var resDirectTotalInterest = document.getElementById('resDirectTotalInterest');
+      var resDirectConditionNote = document.getElementById('resDirectConditionNote');
+
+      // Mode 2 輸入元件
+      var revMonthlyIncome = document.getElementById('revMonthlyIncome');
+      var revRatioChips = document.getElementById('revRatioChips');
+      var wrapRevRatioCustom = document.getElementById('wrapRevRatioCustom');
+      var revRatioCustomInput = document.getElementById('revRatioCustomInput');
+      var revDownpayment = document.getElementById('revDownpayment');
+      var revUseQingAnPreset = document.getElementById('revUseQingAnPreset');
+      var revStandardFields = document.getElementById('revStandardFields');
+      var revLoanYears = document.getElementById('revLoanYears');
+      var revGraceYears = document.getElementById('revGraceYears');
+      var revInterestRate = document.getElementById('revInterestRate');
+      var revRepayMethodWrap = document.getElementById('revRepayMethodWrap');
+      var revRepayMethod = document.getElementById('revRepayMethod');
+      var btnCalcReverse = document.getElementById('btnCalcReverse');
+
+      // Mode 2 雜費元件
+      var revFeeHouseVal = document.getElementById('revFeeHouseVal');
+      var revFeeLandVal = document.getElementById('revFeeLandVal');
+      var revFeeCertCount = document.getElementById('revFeeCertCount');
+      var revStampBuyerExempt = document.getElementById('revStampBuyerExempt');
+      var revFeeAgentCustom = document.getElementById('revFeeAgentCustom');
+      var revFeeBrokerAmount = document.getElementById('revFeeBrokerAmount');
+
+      // Mode 2 結果元件
+      var resRevAffordMonthly = document.getElementById('resRevAffordMonthly');
+      var resRevMaxLoan = document.getElementById('resRevMaxLoan');
+      var resRevMaxPrice = document.getElementById('resRevMaxPrice');
+      var revQingAnConstraintNotice = document.getElementById('revQingAnConstraintNotice');
+      var revIncome200wWarning = document.getElementById('revIncome200wWarning');
+
+      // 方案比較元件
+      var compInputPrice = document.getElementById('compInputPrice');
+      var compInputDp = document.getElementById('compInputDp');
+      var compRepayMethod = document.getElementById('compRepayMethod');
+      var compStdYears = document.getElementById('compStdYears');
+      var compStdGrace = document.getElementById('compStdGrace');
+      var compStdRate = document.getElementById('compStdRate');
+      var compQaYears = document.getElementById('compQaYears');
+      var compQaGrace = document.getElementById('compQaGrace');
+      var compQaQuotaId = document.getElementById('compQaQuotaId');
+      var compQaUseSingleRate = document.getElementById('compQaUseSingleRate');
+      var compQaSingleRateWrap = document.getElementById('compQaSingleRateWrap');
+      var compQaSingleRate = document.getElementById('compQaSingleRate');
+
+      var compAlertRegionOver = document.getElementById('compAlertRegionOver');
+      var compAlertLoanRatio80 = document.getElementById('compAlertLoanRatio80');
+      var compAlertOverQuota = document.getElementById('compAlertOverQuota');
+
+      var compTdStdYears = document.getElementById('compTdStdYears');
+      var compTdStdGrace = document.getElementById('compTdStdGrace');
+      var compTdStdRate = document.getElementById('compTdStdRate');
+      var compTdStdGracePmt = document.getElementById('compTdStdGracePmt');
+      var compTdStdPostGracePmt = document.getElementById('compTdStdPostGracePmt');
+      var compTdStdPmtDiff = document.getElementById('compTdStdPmtDiff');
+      var compTdStdTotalInterest = document.getElementById('compTdStdTotalInterest');
+
+      var compTdQaYears = document.getElementById('compTdQaYears');
+      var compTdQaGrace = document.getElementById('compTdQaGrace');
+      var compTdQaRate = document.getElementById('compTdQaRate');
+      var compTdQaGracePmt = document.getElementById('compTdQaGracePmt');
+      var compTdQaPostGracePmt = document.getElementById('compTdQaPostGracePmt');
+      var compTdQaPmtDiff = document.getElementById('compTdQaPmtDiff');
+      var compTdQaTotalInterest = document.getElementById('compTdQaTotalInterest');
+
+      // 當前狀態變數
+      var currentMode = 'direct'; // 'direct' or 'reverse'
+      var currentRevRatio = 1.0 / 3.0; // 房貸佔收入比
+
+      // 模式切換邏輯
+      function setMode(mode) {
+        currentMode = mode;
+        if (mode === 'direct') {
+          tabModeDirect.classList.add('active');
+          tabModeDirect.setAttribute('aria-selected', 'true');
+          tabModeReverse.classList.remove('active');
+          tabModeReverse.setAttribute('aria-selected', 'false');
+
+          sectionDirect.classList.remove('is-hidden');
+          sectionReverse.classList.add('is-hidden');
+          resultCardReverse.classList.add('is-hidden');
+          if (directTotalPrice.value && Number(directTotalPrice.value) > 0) {
+            handleCalcDirect();
+          }
+        } else {
+          tabModeReverse.classList.add('active');
+          tabModeReverse.setAttribute('aria-selected', 'true');
+          tabModeDirect.classList.remove('active');
+          tabModeDirect.setAttribute('aria-selected', 'false');
+
+          sectionReverse.classList.remove('is-hidden');
+          sectionDirect.classList.add('is-hidden');
+          resultCardDirect.classList.add('is-hidden');
+          if (revMonthlyIncome.value && Number(revMonthlyIncome.value) > 0) {
+            handleCalcReverse();
+          }
+        }
+      }
+
+      tabModeDirect.addEventListener('click', function() { setMode('direct'); });
+      tabModeReverse.addEventListener('click', function() { setMode('reverse'); });
+
+      // 自備款比例／金額切換與連動
+      function syncDirectDownpayment(fromSource) {
+        var totalPriceWan = parseFloat(directTotalPrice.value);
+        var isPercent = dpTypePercent.checked;
+
+        if (isNaN(totalPriceWan) || totalPriceWan <= 0) {
+          dpConvertedAmountText.textContent = '— 元';
+          dpConvertedPercentText.textContent = isPercent ? (parseFloat(directDpPercent.value) || 20).toFixed(1) + '％' : '— ％';
+          directLoanPreviewText.textContent = '— 元';
+          directLoanWarningText.style.display = 'none';
+          return;
+        }
+
+        var totalPriceNtd = totalPriceWan * 10000;
+        var dpNtd = 0;
+        var dpPct = 0;
+
+        if (isPercent) {
+          dpPct = parseFloat(directDpPercent.value);
+          if (isNaN(dpPct)) dpPct = 20;
+          dpNtd = totalPriceNtd * (dpPct / 100.0);
+          directDpAmount.value = (dpNtd / 10000).toFixed(2);
+        } else {
+          var dpWan = parseFloat(directDpAmount.value);
+          if (isNaN(dpWan)) dpWan = 0;
+          dpNtd = dpWan * 10000;
+          dpPct = totalPriceNtd > 0 ? (dpNtd / totalPriceNtd) * 100.0 : 0;
+          directDpPercent.value = dpPct.toFixed(1);
+        }
+
+        dpConvertedAmountText.textContent = formatNum(roundNtd(dpNtd)) + ' 元';
+        dpConvertedPercentText.textContent = dpPct.toFixed(1) + '％';
+
+        var loanNtd = totalPriceNtd - dpNtd;
+        if (dpNtd >= totalPriceNtd) {
+          directLoanPreviewText.textContent = '0 元（0.00 萬）';
+          directLoanWarningText.textContent = '自備款已達總價，沒有貸款需要試算。';
+          directLoanWarningText.style.display = 'block';
+        } else {
+          directLoanWarningText.style.display = 'none';
+          directLoanPreviewText.textContent = formatNum(roundNtd(loanNtd)) + ' 元（' + (loanNtd / 10000).toFixed(2) + ' 萬）';
+        }
+
+        // 同步至方案比較微調面板
+        compInputPrice.value = totalPriceWan;
+        compInputDp.value = (dpNtd / 10000).toFixed(2);
+      }
+
+      directTotalPrice.addEventListener('input', function() {
+        syncDirectDownpayment('totalPrice');
+      });
+
+      directDpPercent.addEventListener('input', function() {
+        syncDirectDownpayment('percent');
+      });
+
+      directDpAmount.addEventListener('input', function() {
+        syncDirectDownpayment('amount');
+      });
+
+      dpTypePercent.addEventListener('change', function() {
+        wrapDpPercent.classList.remove('is-hidden');
+        wrapDpAmount.classList.add('is-hidden');
+        syncDirectDownpayment('toggle');
+      });
+
+      dpTypeAmount.addEventListener('change', function() {
+        wrapDpAmount.classList.remove('is-hidden');
+        wrapDpPercent.classList.add('is-hidden');
+        syncDirectDownpayment('toggle');
+      });
+
+      // 快捷按鈕事件（年限、寬限期）
+      document.querySelectorAll('[data-set-years]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var y = this.getAttribute('data-set-years');
+          directLoanYears.value = y;
+          document.querySelectorAll('[data-set-years]').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      directLoanYears.addEventListener('input', function() {
+        var val = this.value;
+        document.querySelectorAll('[data-set-years]').forEach(function(b) {
+          if (b.getAttribute('data-set-years') === val) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-set-grace]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var g = this.getAttribute('data-set-grace');
+          directGraceYears.value = g;
+          document.querySelectorAll('[data-set-grace]').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      directGraceYears.addEventListener('input', function() {
+        var val = this.value;
+        document.querySelectorAll('[data-set-grace]').forEach(function(b) {
+          if (b.getAttribute('data-set-grace') === val) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+      });
+
+      // 仲介費方式切換
+      brokerFeeTypeAmount.addEventListener('change', function() {
+        wrapBrokerAmount.classList.remove('is-hidden');
+        wrapBrokerPercent.classList.add('is-hidden');
+        checkBrokerLimit();
+      });
+
+      brokerFeeTypePercent.addEventListener('change', function() {
+        wrapBrokerPercent.classList.remove('is-hidden');
+        wrapBrokerAmount.classList.add('is-hidden');
+        checkBrokerLimit();
+      });
+
+      function checkBrokerLimit() {
+        var totalPriceWan = parseFloat(directTotalPrice.value);
+        var totalPriceNtd = (isNaN(totalPriceWan) ? 0 : totalPriceWan) * 10000;
+        var isPct = brokerFeeTypePercent.checked;
+        var fee = 0;
+
+        if (isPct) {
+          var p = parseFloat(feeBrokerPercent.value);
+          if (!isNaN(p) && p > 6) {
+            brokerLimitAlert.classList.remove('is-hidden');
+            return;
+          }
+          if (!isNaN(p)) fee = totalPriceNtd * (p / 100.0);
+        } else {
+          var a = parseFloat(feeBrokerAmount.value);
+          if (!isNaN(a)) fee = a;
+        }
+
+        if (totalPriceNtd > 0 && fee > totalPriceNtd * 0.06) {
+          brokerLimitAlert.classList.remove('is-hidden');
+        } else {
+          brokerLimitAlert.classList.add('is-hidden');
+        }
+      }
+
+      feeBrokerAmount.addEventListener('input', checkBrokerLimit);
+      feeBrokerPercent.addEventListener('input', checkBrokerLimit);
+
+      // 試算這間房 點擊計算
+      btnCalcDirect.addEventListener('click', handleCalcDirect);
+
+      function handleCalcDirect() {
+        // 驗證
+        var totalPriceWan = parseFloat(directTotalPrice.value);
+        if (isNaN(totalPriceWan) || totalPriceWan <= 0) {
+          directTotalPrice.focus();
+          return;
+        }
+
+        var isDpPercent = dpTypePercent.checked;
+        var dpPct = parseFloat(directDpPercent.value);
+        var dpWan = parseFloat(directDpAmount.value);
+
+        if (isDpPercent && (isNaN(dpPct) || dpPct <= 0 || dpPct >= 100)) {
+          directDpPercent.focus();
+          return;
+        }
+        if (!isDpPercent && (isNaN(dpWan) || dpWan <= 0)) {
+          directDpAmount.focus();
+          return;
+        }
+
+        var loanYears = parseInt(directLoanYears.value, 10);
+        if (isNaN(loanYears) || loanYears <= 0 || loanYears > 40) {
+          directLoanYears.focus();
+          return;
+        }
+
+        var interestRate = parseFloat(directInterestRate.value);
+        if (isNaN(interestRate) || interestRate <= 0) {
+          directInterestRate.focus();
+          return;
+        }
+
+        var graceYears = parseInt(directGraceYears.value, 10);
+        if (isNaN(graceYears) || graceYears < 0 || graceYears >= loanYears) {
+          directGraceYears.focus();
+          return;
+        }
+
+        var totalPriceNtd = totalPriceWan * 10000;
+        var downpaymentNtd = isDpPercent ? (totalPriceNtd * (dpPct / 100.0)) : (dpWan * 10000);
+        var loanNtd = totalPriceNtd - downpaymentNtd;
+
+        resultCardDirect.classList.remove('is-hidden');
+
+        if (downpaymentNtd >= totalPriceNtd) {
+          resDirectLoanHeadline.innerHTML = '自備款已達總價，沒有貸款需要試算。';
+          resDirectDownpayment.textContent = formatNum(roundNtd(downpaymentNtd)) + ' 元（' + (downpaymentNtd / 10000).toFixed(2) + ' 萬）';
+          resDirectFeeTotal.textContent = '0 元';
+          resDirectTotalPrep.textContent = formatNum(roundNtd(downpaymentNtd)) + ' 元';
+          resDirectGracePmt.textContent = '—';
+          resDirectPostGracePmt.textContent = '—';
+          rowDirectPmtDiff.style.display = 'none';
+          resDirectTotalInterest.textContent = '0 元';
+          resDirectConditionNote.textContent = '自備款大於或等於成交總價，不需辦理房屋貸款。';
+          updateComparison(totalPriceWan, downpaymentNtd / 10000, directRepayMethod.value);
+          return;
+        }
+
+        var isLinear = (directRepayMethod.value === 'linear');
+
+        // 貸款計算
+        var stdRateSupplier = function() { return interestRate / 100.0; };
+        var loanResult = simulateLoan(loanNtd, loanYears, graceYears, stdRateSupplier, isLinear);
+
+        // 雜費計算
+        var houseVal = feeHouseVal.value !== '' ? parseFloat(feeHouseVal.value) : null;
+        var landVal = feeLandVal.value !== '' ? parseFloat(feeLandVal.value) : null;
+        var certCount = feeCertCount.value !== '' ? parseInt(feeCertCount.value, 10) : 2;
+        var stampExempt = stampBuyerExempt.checked;
+        var agentFeeVal = feeAgentCustom.value !== '' ? parseFloat(feeAgentCustom.value) : 0;
+        var brokerType = brokerFeeTypePercent.checked ? 'percent' : 'amount';
+        var brokerVal = brokerType === 'percent' ? parseFloat(feeBrokerPercent.value) : parseFloat(feeBrokerAmount.value);
+
+        var fees = calculateFees(totalPriceNtd, houseVal, landVal, certCount, stampExempt, agentFeeVal, brokerType, brokerVal);
+
+        // 渲染結果
+        resDirectLoanHeadline.innerHTML = '貸款金額：<strong>' + formatNum(roundNtd(loanNtd)) + '</strong> 元（' + (loanNtd / 10000).toFixed(2) + ' 萬）。';
+        resDirectDownpayment.textContent = formatNum(roundNtd(downpaymentNtd)) + ' 元（' + (downpaymentNtd / 10000).toFixed(2) + ' 萬）';
+
+        // 雜費分項
+        resFeeDeed.textContent = fees.deedTax !== null ? formatNum(fees.deedTax) + ' 元' : '—';
+        if (fees.stampBuyerExempt) {
+          resFeeStamp.textContent = '0 元（依法仍應貼用，僅不計入本頁買方準備金）';
+        } else {
+          resFeeStamp.textContent = formatNum(fees.stampTax) + ' 元';
+        }
+        if (fees.regFeeTotal !== null) {
+          resFeeReg.textContent = formatNum(fees.regFeeTotal) + ' 元（土地 ' + formatNum(fees.landRegFee) + ' 元、建物 ' + formatNum(fees.houseRegFee) + ' 元）';
+        } else {
+          resFeeReg.textContent = '—';
+        }
+        resFeeCert.textContent = formatNum(fees.certFee) + ' 元（80 元 × ' + certCount + ' 張）';
+        resFeeAgent.textContent = formatNum(fees.agentFee) + ' 元';
+        resFeeBroker.textContent = formatNum(fees.brokerFee) + ' 元';
+
+        resDirectFeeTotal.textContent = formatNum(fees.feeTotal) + ' 元';
+        if (fees.hasIncomplete) {
+          resDirectFeeIncompleteHint.style.display = 'block';
+          resDirectTotalPrepLabel.textContent = '已估算部分小計';
+        } else {
+          resDirectFeeIncompleteHint.style.display = 'none';
+          resDirectTotalPrepLabel.textContent = '買房當下大約要準備';
+        }
+
+        var totalPrep = roundNtd(downpaymentNtd) + fees.feeTotal;
+        resDirectTotalPrep.textContent = formatNum(totalPrep) + ' 元';
+
+        // 還款月付與寬限期
+        var pmts = loanResult.monthlyPayments;
+        var graceMonths = graceYears * 12;
+
+        if (graceYears === 0) {
+          resDirectGracePmt.textContent = '沒有寬限期，第一期就依下面的月付繳。';
+          if (!isLinear) {
+            resDirectPostGracePmt.textContent = formatNum(pmts[0]) + ' 元／月';
+          } else {
+            resDirectPostGracePmt.textContent = '第一期 ' + formatNum(pmts[0]) + ' 元／月，其後逐月降低';
+          }
+          rowDirectPmtDiff.style.display = 'none';
+        } else {
+          rowDirectPmtDiff.style.display = 'flex';
+          resDirectGracePmt.textContent = formatNum(pmts[0]) + ' 元／月';
+
+          var firstPostGracePmt = pmts[graceMonths];
+          var lastGracePmt = pmts[graceMonths - 1];
+          var pmtDiff = firstPostGracePmt - lastGracePmt;
+
+          if (!isLinear) {
+            resDirectPostGracePmt.innerHTML = formatNum(firstPostGracePmt) + ' 元／月 <span style="font-size:12px; font-weight:normal; color:#0F2042;">（寬限期結束，開始還本，月付提高）</span>';
+          } else {
+            resDirectPostGracePmt.innerHTML = '第一期 ' + formatNum(firstPostGracePmt) + ' 元／月，其後逐月降低 <span style="font-size:12px; font-weight:normal; color:#0F2042;">（寬限期結束，開始還本，月付提高）</span>';
+          }
+          resDirectPmtDiff.textContent = formatNum(pmtDiff) + ' 元';
+        }
+
+        resDirectTotalInterest.textContent = formatNum(loanResult.totalInterest) + ' 元';
+
+        var repayMethodName = isLinear ? '本金平均攤還' : '本息平均攤還';
+        resDirectConditionNote.innerHTML = '<p>條件：貸款 ' + formatNum(roundNtd(loanNtd)) + ' 元（' + (loanNtd / 10000).toFixed(2) + ' 萬），年限 ' + loanYears + ' 年，年利率 ' + interestRate + '％，寬限期 ' + graceYears + ' 年</p><p>還款方式：' + repayMethodName + '</p>';
+
+        // 更新方案比較
+        updateComparison(totalPriceWan, downpaymentNtd / 10000, directRepayMethod.value);
+      }
+
+      // Mode 2 比例快捷切換
+      revRatioChips.querySelectorAll('.chip-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          revRatioChips.querySelectorAll('.chip-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var r = btn.getAttribute('data-ratio');
+          if (r === 'custom') {
+            wrapRevRatioCustom.classList.remove('is-hidden');
+            revRatioCustomInput.focus();
+            if (revRatioCustomInput.value) {
+              currentRevRatio = parseFloat(revRatioCustomInput.value) / 100.0;
+            }
+          } else {
+            wrapRevRatioCustom.classList.add('is-hidden');
+            currentRevRatio = parseFloat(r);
+          }
+        });
+      });
+
+      revRatioCustomInput.addEventListener('input', function() {
+        var v = parseFloat(this.value);
+        if (!isNaN(v) && v > 0 && v <= 100) {
+          currentRevRatio = v / 100.0;
+        }
+      });
+
+      // Mode 2 新青安切換
+      revUseQingAnPreset.addEventListener('change', function() {
+        if (this.checked) {
+          revStandardFields.classList.add('is-hidden');
+          revRepayMethodWrap.classList.add('is-hidden');
+        } else {
+          revStandardFields.classList.remove('is-hidden');
+          revRepayMethodWrap.classList.remove('is-hidden');
+        }
+      });
+
+      // Mode 2 反推計算
+      btnCalcReverse.addEventListener('click', handleCalcReverse);
+
+      function handleCalcReverse() {
+        var income = parseFloat(revMonthlyIncome.value);
+        if (isNaN(income) || income <= 0) {
+          revMonthlyIncome.focus();
+          return;
+        }
+
+        var dpWan = parseFloat(revDownpayment.value);
+        if (isNaN(dpWan) || dpWan <= 0) {
+          revDownpayment.focus();
+          return;
+        }
+
+        var dpNtd = dpWan * 10000;
+        var affordableMonthlyPmt = roundNtd(income * currentRevRatio);
+
+        var useQa = revUseQingAnPreset.checked;
+        var years = 30;
+        var grace = 0;
+        var rateSupplier = function() { return 0.02312; };
+        var isLinear = false;
+
+        if (!useQa) {
+          years = parseInt(revLoanYears.value, 10) || 30;
+          grace = parseInt(revGraceYears.value, 10) || 0;
+          var rate = parseFloat(revInterestRate.value) || 2.312;
+          rateSupplier = function() { return rate / 100.0; };
+          isLinear = (revRepayMethod.value === 'linear');
+        } else {
+          years = 40;
+          grace = 5;
+          rateSupplier = getQingAnRate;
+          isLinear = false;
+        }
+
+        // 二分搜尋最大的整數元可貸額上限 L
+        var low = 0;
+        var high = 200000000; // 2 億上限
+        var bestL = 0;
+
+        while (low <= high) {
+          var mid = Math.floor((low + high) / 2);
+          var sim = simulateLoan(mid, years, grace, rateSupplier, isLinear);
+          var maxP = 0;
+          for (var i = 0; i < sim.monthlyPayments.length; i++) {
+            if (sim.monthlyPayments[i] > maxP) maxP = sim.monthlyPayments[i];
+          }
+
+          if (maxP <= affordableMonthlyPmt) {
+            bestL = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+
+        var finalLoan = bestL;
+        var finalTotalPrice = finalLoan + dpNtd;
+
+        // 若勾選新青安：檢查 8 成、額度、2,000 萬上限，並標明哪一條先碰到
+        revQingAnConstraintNotice.classList.add('is-hidden');
+        revIncome200wWarning.classList.add('is-hidden');
+
+        if (useQa) {
+          // 1. 8 成限制：總價上限至多讓自備款佔 20% -> L <= dpNtd * 4, P <= dpNtd * 5
+          var cap80Loan = dpNtd * 4;
+          // 2. 額度限制：1,000 萬
+          var capQuotaLoan = 10000000;
+          // 3. 地區上限 2,000 萬：P <= 20,000,000 -> L <= 20,000,000 - dpNtd
+          var capRegionLoan = Math.max(0, 20000000 - dpNtd);
+
+          var constraints = [
+            { id: 'repay', val: bestL, desc: '受限於月還款能力（月收入與負擔比）' },
+            { id: 'ratio80', val: cap80Loan, desc: '受限於新青安最高核貸 8 成（自備款須佔 20％ 以上），以你的自備款 ' + dpWan + ' 萬元計算，最高可貸額度為 ' + formatNum(cap80Loan) + ' 元。' },
+            { id: 'quota', val: capQuotaLoan, desc: '受限於新青安一般戶最高額度 1,000 萬元上限。' },
+            { id: 'region', val: capRegionLoan, desc: '受限於新青安在臺中市住宅總價上限 2,000 萬元（扣除自備款後最高可貸 ' + formatNum(capRegionLoan) + ' 元）。' }
+          ];
+
+          var strictest = constraints[0];
+          for (var c = 1; c < constraints.length; c++) {
+            if (constraints[c].val < strictest.val) {
+              strictest = constraints[c];
+            }
+          }
+
+          finalLoan = strictest.val;
+          finalTotalPrice = finalLoan + dpNtd;
+
+          revQingAnConstraintNotice.textContent = strictest.desc;
+          revQingAnConstraintNotice.classList.remove('is-hidden');
+
+          // 年所得 200 萬檢查
+          if (income * 12 > 2000000) {
+            revIncome200wWarning.textContent = '你填的月收入換算年所得已超過新青安『本人年所得總額不得逾 200 萬元』的限制，可能無法申辦。';
+            revIncome200wWarning.classList.remove('is-hidden');
+          }
+        }
+
+        resultCardReverse.classList.remove('is-hidden');
+        resRevAffordMonthly.textContent = formatNum(affordableMonthlyPmt) + ' 元';
+        resRevMaxLoan.textContent = formatNum(finalLoan) + ' 元（約 ' + (finalLoan / 10000).toFixed(2) + ' 萬）';
+        resRevMaxPrice.textContent = formatNum(finalTotalPrice) + ' 元（約 ' + (finalTotalPrice / 10000).toFixed(2) + ' 萬）';
+
+        // 更新方案比較
+        updateComparison(finalTotalPrice / 10000, dpWan, useQa ? 'annuity' : revRepayMethod.value);
+      }
+
+      // 方案比較邏輯
+      function updateComparison(totalPriceWan, dpWan, repayMethodVal) {
+        if (!totalPriceWan || isNaN(totalPriceWan) || totalPriceWan <= 0) return;
+
+        compInputPrice.value = totalPriceWan;
+        compInputDp.value = dpWan;
+        compRepayMethod.value = repayMethodVal;
+
+        renderComparisonTable();
+      }
+
+      // 監聽方案比較面板微調輸入
+      compInputPrice.addEventListener('input', renderComparisonTable);
+      compInputDp.addEventListener('input', renderComparisonTable);
+      compRepayMethod.addEventListener('change', renderComparisonTable);
+      compStdYears.addEventListener('input', renderComparisonTable);
+      compStdGrace.addEventListener('input', renderComparisonTable);
+      compStdRate.addEventListener('input', renderComparisonTable);
+      compQaYears.addEventListener('input', renderComparisonTable);
+      compQaGrace.addEventListener('input', renderComparisonTable);
+      compQaQuotaId.addEventListener('change', renderComparisonTable);
+      compQaUseSingleRate.addEventListener('change', function() {
+        if (this.checked) {
+          compQaSingleRateWrap.classList.remove('is-hidden');
+        } else {
+          compQaSingleRateWrap.classList.add('is-hidden');
+        }
+        renderComparisonTable();
+      });
+      compQaSingleRate.addEventListener('input', renderComparisonTable);
+
+      function renderComparisonTable() {
+        var priceWan = parseFloat(compInputPrice.value);
+        var dpWan = parseFloat(compInputDp.value);
+        if (isNaN(priceWan) || priceWan <= 0) return;
+        if (isNaN(dpWan) || dpWan < 0) dpWan = 0;
+
+        var priceNtd = priceWan * 10000;
+        var dpNtd = dpWan * 10000;
+        var loanNtd = Math.max(0, priceNtd - dpNtd);
+
+        var isLinear = (compRepayMethod.value === 'linear');
+
+        // 一般房貸參數
+        var stdYears = parseInt(compStdYears.value, 10) || 30;
+        var stdGrace = parseInt(compStdGrace.value, 10) || 0;
+        var stdRatePct = parseFloat(compStdRate.value) || 2.312;
+        var stdRate = stdRatePct / 100.0;
+
+        // 新青安參數
+        var qaYears = parseInt(compQaYears.value, 10) || 40;
+        var qaGrace = parseInt(compQaGrace.value, 10) || 5;
+        var qaQuotaWan = parseFloat(compQaQuotaId.value) || 1000;
+        var qaQuotaNtd = qaQuotaWan * 10000;
+        var qaUseSingle = compQaUseSingleRate.checked;
+        var qaSingleRatePct = parseFloat(compQaSingleRate.value) || 2.275;
+        var qaSingleRate = qaSingleRatePct / 100.0;
+
+        // 警語判斷
+        // 1. 地區 2,000 萬上限
+        var isQaOver2000Wan = (priceWan > 2000);
+        if (isQaOver2000Wan) {
+          compAlertRegionOver.classList.remove('is-hidden');
+        } else {
+          compAlertRegionOver.classList.add('is-hidden');
+        }
+
+        // 2. 貸款成數 > 80%
+        if (priceNtd > 0 && (loanNtd / priceNtd) > 0.8) {
+          compAlertLoanRatio80.classList.remove('is-hidden');
+        } else {
+          compAlertLoanRatio80.classList.add('is-hidden');
+        }
+
+        // 3. 超過額度身分上限
+        if (loanNtd > qaQuotaNtd && !isQaOver2000Wan) {
+          compAlertOverQuota.classList.remove('is-hidden');
+        } else {
+          compAlertOverQuota.classList.add('is-hidden');
+        }
+
+        // 執行一般房貸模擬
+        var stdSim = simulateLoan(loanNtd, stdYears, stdGrace, function() { return stdRate; }, isLinear);
+        compTdStdYears.textContent = stdYears + ' 年';
+        compTdStdGrace.textContent = stdGrace + ' 年';
+        compTdStdRate.textContent = stdRatePct.toFixed(3) + '％';
+
+        var stdPmts = stdSim.monthlyPayments;
+        var stdGraceM = stdGrace * 12;
+
+        if (loanNtd <= 0) {
+          compTdStdGracePmt.textContent = '—';
+          compTdStdPostGracePmt.textContent = '0 元／月';
+          compTdStdPmtDiff.textContent = '—';
+          compTdStdTotalInterest.textContent = '0 元';
+        } else if (stdGrace === 0) {
+          compTdStdGracePmt.textContent = '—';
+          compTdStdPostGracePmt.textContent = formatNum(stdPmts[0]) + ' 元／月' + (isLinear ? '（首期，逐月遞減）' : '');
+          compTdStdPmtDiff.textContent = '—';
+          compTdStdTotalInterest.textContent = formatNum(stdSim.totalInterest) + ' 元';
+        } else {
+          compTdStdGracePmt.textContent = formatNum(stdPmts[0]) + ' 元／月';
+          var stdFirstPost = stdPmts[stdGraceM];
+          var stdLastGrace = stdPmts[stdGraceM - 1];
+          var stdDiff = stdFirstPost - stdLastGrace;
+
+          compTdStdPostGracePmt.textContent = formatNum(stdFirstPost) + ' 元／月' + (isLinear ? '（首期，逐月遞減）' : '');
+          compTdStdPmtDiff.textContent = formatNum(stdDiff) + ' 元';
+          compTdStdTotalInterest.textContent = formatNum(stdSim.totalInterest) + ' 元';
+        }
+
+        // 執行新青安模擬
+        compTdQaYears.textContent = qaYears + ' 年';
+        compTdQaGrace.textContent = qaGrace + ' 年';
+
+        if (qaUseSingle) {
+          compTdQaRate.textContent = qaSingleRatePct.toFixed(3) + '％（單一利率）';
+        } else {
+          compTdQaRate.innerHTML = '第 1–3 年：1.775％<br>第 4 年：1.9％<br>第 5 年：2.025％<br>第 6 年：2.15％<br>第 7 年起：2.275％';
+        }
+
+        if (isQaOver2000Wan) {
+          compTdQaGracePmt.textContent = '—';
+          compTdQaPostGracePmt.textContent = '不得申辦（總價超過 2,000 萬）';
+          compTdQaPmtDiff.textContent = '—';
+          compTdQaTotalInterest.textContent = '—';
+          return;
+        }
+
+        if (loanNtd <= 0) {
+          compTdQaGracePmt.textContent = '—';
+          compTdQaPostGracePmt.textContent = '0 元／月';
+          compTdQaPmtDiff.textContent = '—';
+          compTdQaTotalInterest.textContent = '0 元';
+          return;
+        }
+
+        var stdRateFn = function() { return stdRate; };
+        var qaSim = simulateQingAnWithQuota(loanNtd, qaYears, qaGrace, qaQuotaNtd, stdRateFn, isLinear, qaUseSingle, qaSingleRate);
+
+        var qaPmts = qaSim.monthlyPayments;
+        var qaGraceM = qaGrace * 12;
+
+        // 寬限期內月付
+        if (qaGrace === 0) {
+          compTdQaGracePmt.textContent = '—';
+        } else {
+          if (qaUseSingle) {
+            compTdQaGracePmt.textContent = formatNum(qaPmts[0]) + ' 元／月';
+          } else {
+            // 按照各年期列出
+            var linesGrace = [];
+            if (qaGrace >= 1) {
+              linesGrace.push('<p>第 1–3 年：' + formatNum(qaPmts[0]) + ' 元／月（年利率 1.775％）</p>');
+            }
+            if (qaGrace >= 4) {
+              linesGrace.push('<p>第 4 年：' + formatNum(qaPmts[36]) + ' 元／月（年利率 1.9％）</p>');
+            }
+            if (qaGrace >= 5) {
+              linesGrace.push('<p>第 5 年：' + formatNum(qaPmts[48]) + ' 元／月（年利率 2.025％）</p>');
+            }
+            compTdQaGracePmt.innerHTML = linesGrace.join('');
+          }
+        }
+
+        // 寬限期後月付
+        if (qaUseSingle) {
+          var pmtVal = qaPmts[qaGraceM];
+          compTdQaPostGracePmt.textContent = formatNum(pmtVal) + ' 元／月' + (isLinear ? '（首期，逐月遞減）' : '');
+        } else {
+          var postLines = [];
+          if (qaGrace === 5) {
+            // 第 6 年為寬限期後第一年
+            postLines.push('<p>第 6 年：' + formatNum(qaPmts[60]) + ' 元／月（年利率 2.15％）<br><span style="font-size:12px; color:#0F2042;">（寬限期結束，月付提高）</span></p>');
+            if (qaYears > 6) {
+              postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月（年利率 2.275％）</p>');
+            }
+          } else if (qaGrace === 0) {
+            postLines.push('<p>第 1–3 年：' + formatNum(qaPmts[0]) + ' 元／月（年利率 1.775％）</p>');
+            if (qaYears >= 4) postLines.push('<p>第 4 年：' + formatNum(qaPmts[36]) + ' 元／月（年利率 1.9％）</p>');
+            if (qaYears >= 5) postLines.push('<p>第 5 年：' + formatNum(qaPmts[48]) + ' 元／月（年利率 2.025％）</p>');
+            if (qaYears >= 6) postLines.push('<p>第 6 年：' + formatNum(qaPmts[60]) + ' 元／月（年利率 2.15％）</p>');
+            if (qaYears >= 7) postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月（年利率 2.275％）</p>');
+          } else {
+            // 任意自訂寬限期
+            var firstPostM = qaGraceM;
+            var firstPostYear = Math.floor(firstPostM / 12) + 1;
+            postLines.push('<p>第 ' + firstPostYear + ' 年：' + formatNum(qaPmts[firstPostM]) + ' 元／月 <span style="font-size:12px; color:#0F2042;">（寬限期結束，月付提高）</span></p>');
+            if (qaYears >= 7 && firstPostYear < 7) {
+              postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月</p>');
+            }
+          }
+          compTdQaPostGracePmt.innerHTML = postLines.join('');
+        }
+
+        // 月付增加
+        if (qaGrace === 0) {
+          compTdQaPmtDiff.textContent = '—';
+        } else {
+          var qaFirstPostPmt = qaPmts[qaGraceM];
+          var qaLastGracePmt = qaPmts[qaGraceM - 1];
+          var qaDiff = qaFirstPostPmt - qaLastGracePmt;
+          compTdQaPmtDiff.textContent = formatNum(qaDiff) + ' 元';
+        }
+
+        compTdQaTotalInterest.textContent = formatNum(qaSim.totalInterest) + ' 元';
+      }
+
+      // 初始化方案比較預設值（以預設 1,000 萬、20% 自備款）
+      // 不預填 QA 示範數字；使用者試算或自行填入比較條件後才顯示。
+
+    })();
+  </script>
+
+  <!-- 11. GoatCounter -->
+  <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
