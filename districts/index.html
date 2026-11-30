@@ -832,6 +832,11 @@
           });
           chipsBar.appendChild(btn);
         });
+        const activeChip = chipsBar.querySelector('.district-chip.is-active');
+        if (activeChip) {
+          const wrap = chipsBar.parentElement;
+          wrap.scrollLeft = Math.max(0, activeChip.offsetLeft - (wrap.clientWidth - activeChip.offsetWidth) / 2);
+        }
       }
 
       // Select District & update History
