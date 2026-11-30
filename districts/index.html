@@ -6,6 +6,24 @@
   <title>台中行政區速查｜翔買鶴厝</title>
   <meta name="description" content="查台中八個行政區的定位、近一年行情、戶籍人口、交通機能與重大建設。行情與人口來自官方資料檔，僅供參考。">
   <meta name="theme-color" content="#F5F5F7">
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -26,12 +44,12 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
     }
 
     body {
-      background-color: #F5F5F7;
-      color: #0F2042;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       line-height: 1.5;
       font-size: 16px;
@@ -43,7 +61,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid #0F2042;
+      outline: 2px solid var(--color-focus);
       outline-offset: 2px;
     }
 
@@ -76,7 +94,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       font-size: 17px;
       min-height: 44px;
@@ -87,7 +105,7 @@
       height: 32px;
       border-radius: 8px;
       object-fit: contain;
-      background: #FFFFFF;
+      background: var(--color-surface);
       display: block;
     }
 
@@ -97,8 +115,8 @@
       gap: 4px;
       font-size: 15px;
       font-weight: 500;
-      color: #0F2042;
-      background-color: #E8E8ED;
+      color: var(--color-ink);
+      background-color: var(--color-chip);
       padding: 8px 14px;
       border-radius: 980px;
       text-decoration: none;
@@ -108,7 +126,7 @@
     }
 
     .nav-back-pill:hover {
-      background-color: #DEDEE3;
+      background-color: var(--color-chip-hover);
     }
 
     .header-hero {
@@ -120,14 +138,14 @@
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #0F2042;
+      color: var(--color-ink);
       line-height: 1.2;
       margin-bottom: 8px;
     }
 
     .page-subtitle {
       font-size: 16px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.45;
     }
 
@@ -152,9 +170,9 @@
     }
 
     .district-chip {
-      background-color: #FFFFFF;
-      color: #0F2042;
-      border: 1px solid #D2D2D7;
+      background-color: var(--color-on-accent);
+      color: var(--color-ink);
+      border: 1px solid var(--color-track);
       border-radius: 980px;
       padding: 8px 16px;
       font-size: 15px;
@@ -170,23 +188,23 @@
     }
 
     .district-chip:hover {
-      background-color: #E8E8ED;
-      border-color: #C7C7CC;
+      background-color: var(--color-chip);
+      border-color: var(--color-chevron);
     }
 
     .district-chip.is-active {
-      background-color: #0F2042;
-      color: #FFFFFF;
-      border-color: #0F2042;
+      background-color: var(--color-accent);
+      color: var(--color-on-accent);
+      border-color: var(--color-accent);
       font-weight: 600;
     }
 
     /* Main Card */
     .main-card {
-      background-color: #FFFFFF;
+      background-color: var(--color-on-accent);
       border-radius: 18px;
       padding: 24px 20px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 32px;
@@ -206,7 +224,7 @@
     }
 
     .card-section + .card-section {
-      border-top: 1px solid #E5E5EA;
+      border-top: 1px solid var(--color-track);
       padding-top: 28px;
     }
 
@@ -219,7 +237,7 @@
     .section-title {
       font-size: 20px;
       font-weight: 700;
-      color: #0F2042;
+      color: var(--color-ink);
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
@@ -229,7 +247,7 @@
 
     .section-meta-line {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.4;
     }
 
@@ -237,7 +255,7 @@
     .tagline-content {
       font-size: 16px;
       line-height: 1.65;
-      color: #1C1C1E;
+      color: var(--color-ink);
     }
 
     .draft-badge {
@@ -245,9 +263,9 @@
       vertical-align: middle;
       font-size: 12px;
       font-weight: 600;
-      color: #6E6E73;
-      background-color: #E8E8ED;
-      border: 1px solid #D2D2D7;
+      color: var(--color-secondary);
+      background-color: var(--color-chip);
+      border: 1px solid var(--color-track);
       padding: 2px 7px;
       border-radius: 6px;
       margin-right: 6px;
@@ -259,9 +277,9 @@
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid #E5E5EA;
+      border: 1px solid var(--color-track);
       border-radius: 12px;
-      background: #FFFFFF;
+      background: var(--color-surface);
     }
 
     .data-table {
@@ -275,7 +293,7 @@
     .data-table th,
     .data-table td {
       padding: 12px 14px;
-      border-bottom: 1px solid #E5E5EA;
+      border-bottom: 1px solid var(--color-track);
       text-align: right;
     }
 
@@ -284,22 +302,22 @@
       position: sticky;
       left: 0;
       text-align: left;
-      background-color: #FFFFFF;
-      border-right: 1px solid #E5E5EA;
+      background-color: var(--color-on-accent);
+      border-right: 1px solid var(--color-track);
       z-index: 1;
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .data-table thead th {
-      background-color: #F5F5F7;
-      color: #6E6E73;
+      background-color: var(--color-bg);
+      color: var(--color-secondary);
       font-weight: 600;
       font-size: 13px;
     }
 
     .data-table thead th:first-child {
-      background-color: #F5F5F7;
+      background-color: var(--color-bg);
       z-index: 2;
     }
 
@@ -308,11 +326,11 @@
     }
 
     .data-table tbody tr:hover td {
-      background-color: #F9F9FB;
+      background-color: var(--color-row-hover);
     }
 
     .data-table tbody tr:hover td:first-child {
-      background-color: #F9F9FB;
+      background-color: var(--color-row-hover);
     }
 
     /* Projects Table specific wrap */
@@ -345,30 +363,30 @@
     }
 
     .status-done {
-      background-color: #E3F2FD;
-      color: #0D47A1;
+      background-color: var(--color-flag-blue-bg);
+      color: var(--color-flag-blue);
     }
 
     .status-building {
-      background-color: #FFF3E0;
-      color: #E65100;
+      background-color: var(--color-flag-orange-bg);
+      color: var(--color-flag-orange);
     }
 
     .status-approved {
-      background-color: #E8F5E9;
-      color: #1B5E20;
+      background-color: var(--color-flag-green-bg);
+      color: var(--color-flag-green);
     }
 
     .status-planning {
-      background-color: #F3E5F5;
-      color: #4A148C;
+      background-color: var(--color-flag-purple-bg);
+      color: var(--color-flag-purple);
     }
 
     .project-flag {
       display: block;
       margin-top: 4px;
       font-size: 12px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       line-height: 1.35;
       font-weight: normal;
     }
@@ -377,13 +395,13 @@
       display: block;
       margin-top: 4px;
       font-size: 12px;
-      color: #0F2042;
+      color: var(--color-ink);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
     .project-source-link:hover {
-      color: #1A346B;
+      color: var(--color-accent-hover);
     }
 
     /* Population List */
@@ -399,13 +417,13 @@
       gap: 3px;
       font-size: 15px;
       line-height: 1.5;
-      color: #1C1C1E;
+      color: var(--color-ink);
     }
 
     .stat-item-primary {
       font-size: 16px;
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .stat-highlight {
@@ -414,7 +432,7 @@
 
     .stat-note-inline {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
     }
 
     .age-bars-wrap {
@@ -422,8 +440,8 @@
       flex-direction: column;
       gap: 8px;
       margin-top: 4px;
-      background-color: #F9F9FB;
-      border: 1px solid #E5E5EA;
+      background-color: var(--color-row-hover);
+      border: 1px solid var(--color-track);
       border-radius: 12px;
       padding: 12px 14px;
     }
@@ -436,13 +454,13 @@
     }
 
     .age-bar-label {
-      color: #6E6E73;
+      color: var(--color-secondary);
       font-weight: 500;
     }
 
     .age-bar-val {
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     /* Amenities Subsections */
@@ -461,7 +479,7 @@
     .amenity-subheading {
       font-size: 16px;
       font-weight: 700;
-      color: #0F2042;
+      color: var(--color-ink);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -475,8 +493,8 @@
     }
 
     .amenity-item {
-      background-color: #F9F9FB;
-      border: 1px solid #E5E5EA;
+      background-color: var(--color-row-hover);
+      border: 1px solid var(--color-track);
       border-radius: 10px;
       padding: 10px 14px;
       display: flex;
@@ -495,39 +513,39 @@
     .amenity-name {
       font-size: 15px;
       font-weight: 600;
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .amenity-source-link {
       font-size: 12px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
     .amenity-source-link:hover {
-      color: #0F2042;
+      color: var(--color-ink);
     }
 
     .amenity-detail {
       font-size: 14px;
-      color: #48484A;
+      color: var(--color-secondary);
       line-height: 1.45;
     }
 
     .amenity-note-block {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.5;
-      background-color: #F2F2F7;
+      background-color: var(--color-bg);
       border-radius: 8px;
       padding: 8px 12px;
       margin-top: 4px;
     }
 
     .schools-summary-card {
-      background-color: #F9F9FB;
-      border: 1px solid #E5E5EA;
+      background-color: var(--color-row-hover);
+      border: 1px solid var(--color-track);
       border-radius: 10px;
       padding: 12px 14px;
       display: flex;
@@ -545,24 +563,24 @@
     }
 
     .tool-link-row a {
-      color: #0F2042;
+      color: var(--color-ink);
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     .tool-link-row a:hover {
-      color: #1A346B;
+      color: var(--color-accent-hover);
     }
 
     .table-note {
       font-size: 13px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       line-height: 1.5;
     }
 
     .error-notice {
-      color: #8E8E93;
+      color: var(--color-tertiary);
       font-size: 14px;
       line-height: 1.5;
       padding: 8px 0;
@@ -571,14 +589,14 @@
     /* Sources Section */
     .sources-content {
       font-size: 13px;
-      color: #6E6E73;
+      color: var(--color-secondary);
       line-height: 1.6;
     }
 
     /* Footer */
     .site-footer {
       padding: 24px 4px 16px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
       font-size: 13px;
       line-height: 1.7;
       text-align: left;
@@ -589,7 +607,7 @@
 
     .footer-meta {
       font-size: 12px;
-      color: #8E8E93;
+      color: var(--color-tertiary);
     }
   </style>
 </head>
@@ -602,7 +620,13 @@
           <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
           <span>翔買鶴厝</span>
         </a>
-        <a id="nav-back-pill" href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill">‹ 回買房</a>
+        <div class="brand-nav-actions">
+          <a id="nav-back-pill" href="https://alex15ander.github.io/ecard/#buy" class="nav-back-pill">‹ 回買房</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          </button>
+        </div>
       </nav>
       <div class="header-hero">
         <h1 class="page-title">台中行政區速查</h1>
@@ -1514,6 +1538,7 @@
   </script>
 
   <!-- GoatCounter tracker -->
+  <script src="../assets/theme.js"></script>
   <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
