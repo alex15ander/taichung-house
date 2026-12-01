@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>賣掉實拿多少｜翔買鶴厝</title>
+  <meta name="description" content="輸入成交價、買入成本與持有期間，試算賣掉後大概能拿走多少現金。本頁是估算，實際稅費以申報與核定為準。">
+  <meta name="theme-color" content="#F5F5F7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="賣掉實拿多少｜翔買鶴厝">
+  <meta property="og:description" content="輸入成交價、買入成本與持有期間，試算賣掉後大概能拿走多少現金。本頁是估算，實際稅費以申報與核定為準。">
+  <meta property="og:url" content="https://alex15ander.github.io/taichung-house/sell-net/">
+
+  <!-- Anti-flicker inline theme script -->
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-bg, #F5F5F7);
+    }
+
+    body {
+      background-color: var(--color-bg, #F5F5F7);
+      color: var(--color-ink, #0F2042);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus, #0F2042);
+      outline-offset: 2px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 20px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Site Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--color-ink, #0F2042);
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+    }
+
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: var(--color-surface, #FFFFFF);
+      display: block;
+    }
+
+    .brand-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-ink, #0F2042);
+      background-color: var(--color-chip, #E8E8ED);
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-back-pill:hover {
+      background-color: var(--color-chip-hover, #DEDEE3);
+    }
+
+    .header-hero {
+      text-align: left;
+      padding: 4px 0 0;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--color-surface, #FFFFFF);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card, 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-ink, #0F2042);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.5;
+    }
+
+    /* Instructions Box */
+    .instructions-card {
+      background-color: var(--color-surface, #FFFFFF);
+      padding: 18px 20px;
+    }
+
+    .instructions-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--color-secondary, #6E6E73);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .instructions-list li::marker {
+      color: var(--color-tertiary, #8E8E93);
+    }
+
+    /* Form Layout */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .form-group-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req {
+      color: var(--color-danger, #C8102E);
+      font-weight: bold;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--color-input-border, #E5E5EA);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--color-ink, #0F2042);
+      background-color: var(--color-surface, #FFFFFF);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--color-focus, #0F2042);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(15, 32, 66, 0.1);
+    }
+
+    .has-unit {
+      padding-right: 48px;
+    }
+
+    .unit-text {
+      position: absolute;
+      right: 12px;
+      font-size: 14px;
+      color: var(--color-secondary, #6E6E73);
+      pointer-events: none;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.4;
+    }
+
+    /* Warning Banner */
+    .field-warning {
+      display: none;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--color-warning-bg, #FFFBEB);
+      color: var(--color-warning-text, #92400E);
+      border: 1px solid var(--color-warning-border, #FDE68A);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    /* Checkbox & Radio items */
+    .checkbox-group,
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item,
+    .radio-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.45;
+    }
+
+    .checkbox-item input,
+    .radio-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--color-accent, #0F2042);
+      flex-shrink: 0;
+    }
+
+    .mode-tabs {
+      display: flex;
+      background-color: var(--color-chip, #E8E8ED);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .mode-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-secondary, #6E6E73);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab-btn.active {
+      background-color: var(--color-surface, #FFFFFF);
+      color: var(--color-ink, #0F2042);
+      box-shadow: var(--shadow-seg, 0 1px 3px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Action Button */
+    .btn-calc {
+      width: 100%;
+      height: 50px;
+      background-color: var(--color-accent, #0F2042);
+      color: var(--color-on-accent, #FFFFFF);
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease;
+      box-shadow: 0 4px 14px rgba(15, 32, 66, 0.15);
+    }
+
+    .btn-calc:hover {
+      opacity: 0.92;
+    }
+
+    .btn-calc:active {
+      transform: scale(0.99);
+    }
+
+    /* Results Card */
+    .results-card {
+      border: 2px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      display: none;
+    }
+
+    .results-card.visible {
+      display: flex;
+    }
+
+    .net-hero {
+      text-align: center;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .net-hero-label {
+      font-size: 15px;
+      color: var(--color-secondary, #6E6E73);
+      margin-bottom: 4px;
+    }
+
+    .net-hero-val {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.15;
+    }
+
+    .net-hero-val.negative {
+      color: var(--color-danger, #C8102E);
+    }
+
+    .net-hero-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 980px;
+      background: var(--color-chip, #E8E8ED);
+      color: var(--color-ink, #0F2042);
+    }
+
+    .result-alert-box {
+      background: var(--color-warning-bg, #FFFBEB);
+      color: var(--color-warning-text, #92400E);
+      border: 1px solid var(--color-warning-border, #FDE68A);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .result-alert-box.danger {
+      background: var(--color-danger-bg, #F8E8EA);
+      color: var(--color-danger, #C8102E);
+      border-color: rgba(200, 16, 46, 0.2);
+    }
+
+    /* Tables */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 12px;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      line-height: 1.4;
+    }
+
+    .breakdown-table th {
+      background-color: var(--color-chip, #E8E8ED);
+      color: var(--color-ink, #0F2042);
+      font-weight: 600;
+    }
+
+    .breakdown-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .breakdown-table .row-total {
+      font-weight: 700;
+      background-color: rgba(15, 32, 66, 0.03);
+    }
+
+    .val-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .text-deduct {
+      color: var(--color-danger, #C8102E);
+    }
+
+    .text-income {
+      color: var(--color-ink, #0F2042);
+    }
+
+    /* Collapsible Details */
+    details.tax-details {
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--color-surface, #FFFFFF);
+    }
+
+    details.tax-details summary {
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+      cursor: pointer;
+      background: var(--color-chip, #E8E8ED);
+      user-select: none;
+    }
+
+    details.tax-details summary:hover {
+      background: var(--color-chip-hover, #DEDEE3);
+    }
+
+    .details-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .formula-step {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .formula-title {
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+    }
+
+    .formula-box {
+      background: var(--color-bg, #F5F5F7);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.5;
+    }
+
+    /* Disclaimer & Footer */
+    .disclaimer-text {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.5;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .verification-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 8px 12px;
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.6;
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .footer-block-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+      margin-bottom: 6px;
+    }
+
+    .footer-list {
+      list-style: decimal;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--color-secondary);
+      line-height: 1.55;
+    }
+
+    .footer-list a {
+      color: inherit;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .site-sign-off {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-tertiary, #8E8E93);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- 2. 頁首 -->
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a href="https://alex15ander.github.io/ecard/#sell" class="brand-nav-link" id="brandNavHome" title="回電子名片賣房分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <div class="brand-nav-actions">
+          <a href="https://alex15ander.github.io/ecard/#sell" class="nav-back-pill" id="navBackPill">‹ 回賣房</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          </button>
+        </div>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">賣掉實拿多少</h1>
+        <p class="page-subtitle">先算賣掉後大概能拿走多少現金。試算不是申報結果。</p>
+      </div>
+    </header>
+
+    <!-- 3. 使用說明 -->
+    <section class="card instructions-card" aria-label="使用說明">
+      <ul class="instructions-list">
+        <li>本頁是估算，不是申報結果，也不能代替稅單。實際應納的房地合一稅、土地增值稅與各項費用，以你申報時的契約、憑證和稽徵機關核定為準。</li>
+        <li>本頁只自動計算「105 年 1 月 1 日以後取得、且在 110 年 7 月 1 日以後出售」的個人房地合一稅 2.0（境內居住者）。更早取得或更早出售的案件，請看結果區說明，不要把 2.0 稅率套上去。</li>
+        <li>自住優惠、土地增值稅自用住宅用地，條件不同，要分開勾選。本頁不會查戶籍、出租或營業紀錄；勾選代表你自行確認符合法定條件。</li>
+        <li>仲介費、代書費、塗銷費與提前清償違約金請填你實際或預期要付的金額。沒有法定固定金額的項目，欄位會標「估算」；不確定可先填 0。</li>
+      </ul>
+    </section>
+
+    <!-- 4. 輸入區 -->
+    <form id="sellForm" onsubmit="event.preventDefault(); calculateNet();">
+      <!-- 卡片一：成交與持有 -->
+      <section class="card" aria-labelledby="heading-deal">
+        <h2 class="card-title" id="heading-deal">成交與持有</h2>
+        
+        <div class="form-group">
+          <label for="dealPrice">成交價 <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="dealPrice" class="has-unit" step="0.01" min="0.01" placeholder="例如：1200" required>
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">買方出資購買的成交總價額。</span>
+        </div>
+
+        <div class="form-group">
+          <label for="buyPrice">買入價 <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="buyPrice" class="has-unit" step="0.01" min="0.01" placeholder="例如：800" required>
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">當初出價買入的成交價額（不含額外費用）。</span>
+        </div>
+
+        <!-- 持有計算方式選擇 -->
+        <div class="form-group">
+          <label>持有期間計算方式</label>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab-btn active" id="tabModeDate" onclick="setHoldingMode('date')">依移轉登記日期</button>
+            <button type="button" class="mode-tab-btn" id="tabModeYears" onclick="setHoldingMode('years')">直接填持有年數</button>
+          </div>
+        </div>
+
+        <!-- 日期模式欄位 -->
+        <div id="holdingDateSection" class="form-group-row">
+          <div class="form-group">
+            <label for="acquireDate">取得日 <span class="req">*</span></label>
+            <input type="date" id="acquireDate" required>
+            <span class="field-hint">完成所有權移轉登記日。</span>
+          </div>
+          <div class="form-group">
+            <label for="transferDate">預計交易日 <span class="req">*</span></label>
+            <input type="date" id="transferDate" required>
+            <span class="field-hint">預計完成移轉登記日。</span>
+          </div>
+        </div>
+
+        <!-- 年數模式欄位 -->
+        <div id="holdingYearsSection" class="form-group" style="display: none;">
+          <label for="holdingYearsInput">持有年數 <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="holdingYearsInput" class="has-unit" step="0.1" min="0.1" placeholder="例如：5.5">
+            <span class="unit-text">年</span>
+          </div>
+          <div style="margin-top: 8px;">
+            <label class="checkbox-item">
+              <input type="checkbox" id="confirmPost2016">
+              <span>這間是 105 年 1 月 1 日以後取得（適用房地合一新制 2.0）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="remainMortgage">剩餘房貸</label>
+          <div class="input-wrap">
+            <input type="number" id="remainMortgage" class="has-unit" step="0.01" min="0" value="0">
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">賣出交屋時預計向銀行清償之貸款本金餘額；無房貸請填 0。</span>
+        </div>
+      </section>
+
+      <!-- 卡片二：房地合一稅自住優惠條件 -->
+      <section class="card" aria-labelledby="heading-self-use">
+        <h2 class="card-title" id="heading-self-use">房地合一稅自住優惠（400 萬免稅與 10%）</h2>
+        <p class="card-subtitle">依所得稅法規定，以下三項條件必須全部符合並持有滿 6 年，才適用 400 萬免稅額及超額 10% 稅率；少一項則按一般持有年限稅率計算。</p>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="condRegAndLive">
+            <span>本人或配偶、未成年子女已在這間房屋設籍，並持有且實際居住連續滿 6 年</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="condNoRentOrBiz">
+            <span>交易前 6 年內均無出租、供營業或執行業務使用</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="condNotUsedIn6Y">
+            <span>本人、配偶及未成年子女在交易前 6 年內未曾適用過這項自住房地租稅優惠</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 卡片三：取得成本與賣出費用 -->
+      <section class="card" aria-labelledby="heading-expenses">
+        <h2 class="card-title" id="heading-expenses">成本與賣出費用</h2>
+
+        <div class="form-group">
+          <label for="acquireExpenses">取得成本費用</label>
+          <div class="input-wrap">
+            <input type="number" id="acquireExpenses" class="has-unit" step="0.01" min="0" value="0">
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">當初買入時支付之契稅、印花稅、代書費、仲介費或達耐用年限之重大修繕費（須有合法憑證）。</span>
+        </div>
+
+        <div class="form-group">
+          <label>仲介服務費</label>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab-btn active" id="tabBrokerPercent" onclick="setBrokerMode('percent')">按比例（％）</button>
+            <button type="button" class="mode-tab-btn" id="tabBrokerAmount" onclick="setBrokerMode('amount')">自訂金額（萬）</button>
+          </div>
+          <div class="input-wrap" id="brokerPercentWrap">
+            <input type="number" id="brokerPercent" class="has-unit" step="0.1" min="0" value="4">
+            <span class="unit-text">％</span>
+          </div>
+          <div class="input-wrap" id="brokerAmountWrap" style="display: none;">
+            <input type="number" id="brokerAmount" class="has-unit" step="0.01" min="0" value="0">
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint" id="brokerHintText">先填 4% 只是常見議價起點，方便試算，不是法定賣方上限。法令規定是向買賣一方或雙方收取的報酬合計不得超過實際成交價金 6%，實際以你和仲介簽的契約為準。</span>
+          <div class="field-warning" id="brokerOverWarning">
+            依內政部報酬計收標準，向買賣一方或雙方收取的報酬合計不得超過實際成交價金 6%。你填的賣方費用已超過這個上限，請再核對契約；本頁仍先按你填的金額試算。
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="escrowFee">代書費（估算）</label>
+            <div class="input-wrap">
+              <input type="number" id="escrowFee" class="has-unit" step="0.01" min="0" value="0">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">沒有法定固定金額，請填你實際或預期要付的費用；不確定可先填 0。</span>
+          </div>
+          <div class="form-group">
+            <label for="dischargeFee">抵押權塗銷費（估算）</label>
+            <div class="input-wrap">
+              <input type="number" id="dischargeFee" class="has-unit" step="0.01" min="0" value="0">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">沒有法定固定金額，請填你實際或預期要付的費用；不確定可先填 0。</span>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="prepayPenalty">提前清償違約金</label>
+            <div class="input-wrap">
+              <input type="number" id="prepayPenalty" class="has-unit" step="0.01" min="0" value="0">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">房貸若在綁約期內提前清償可能產生的違約金（不計入房地合一扣除額，但會自實拿扣除）。</span>
+          </div>
+          <div class="form-group">
+            <label for="otherSellerFee">其他賣方費用</label>
+            <div class="input-wrap">
+              <input type="number" id="otherSellerFee" class="has-unit" step="0.01" min="0" value="0">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">例如履約保證手續費、搬遷清潔或契約另行約定由賣方負擔之費用。</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <label class="checkbox-item">
+            <input type="checkbox" id="useDeemedExpense">
+            <span>改用未提示費用的法定推計費用（按成交價 3%，上限 30 萬元）</span>
+          </label>
+          <span class="field-hint" style="display: block; margin-top: 4px; margin-left: 28px;">若勾選，計算房地合一所得稅時相關費用改採 min(成交價 × 3%, 30萬)；實際填寫之仲介、代書等費用仍會從實拿現金中扣除。</span>
+        </div>
+
+        <!-- 舊制房屋交易所得稅（選填） -->
+        <div id="oldTaxSection" class="form-group" style="display: none; margin-top: 12px; padding: 12px; border: 1px dashed var(--color-separator); border-radius: 10px;">
+          <label for="oldSystemTax">自行估算的舊制房屋財產交易所得稅（選填）</label>
+          <div class="input-wrap">
+            <input type="number" id="oldSystemTax" class="has-unit" step="0.01" min="0" value="0">
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">因取得日在 104 年 12 月 31 日以前，本頁不自動計算舊制房屋財產交易所得稅。若有自估金額可填入，以利試算實拿現金。</span>
+        </div>
+      </section>
+
+      <!-- 卡片四：土地增值稅（簡化試算） -->
+      <section class="card" aria-labelledby="heading-land-tax">
+        <h2 class="card-title" id="heading-land-tax">土地增值稅（簡化試算）</h2>
+        <p class="card-subtitle">土地增值稅是依公告現值計算漲價，不是依成交價。請填權狀或稅單上的土地現值，本頁不會用成交價去推估。沒有資料可先留空，土地增值稅與房地合一可減除的土地漲價總數額會顯示尚未估算。</p>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="currentLandValue">本次公告土地現值總額</label>
+            <div class="input-wrap">
+              <input type="number" id="currentLandValue" class="has-unit" step="0.01" min="0" placeholder="選填，例如：300">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">持有土地持分面積 × 當期每平方公尺公告土地現值。</span>
+          </div>
+          <div class="form-group">
+            <label for="declaredLandValue">申報移轉現值總額</label>
+            <div class="input-wrap">
+              <input type="number" id="declaredLandValue" class="has-unit" step="0.01" min="0" placeholder="預設同公告現值">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">選填，未填預設等於公告現值；若低於公告現值將改以公告現值計。</span>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="previousLandValue">前次移轉現值（或原規定地價）</label>
+            <div class="input-wrap">
+              <input type="number" id="previousLandValue" class="has-unit" step="0.01" min="0" placeholder="選填，例如：200">
+              <span class="unit-text">萬元</span>
+            </div>
+            <span class="field-hint">前次取得時之移轉現值總額（見土地謄本）。</span>
+          </div>
+          <div class="form-group">
+            <label for="cpiIndex">消費者物價總指數（CPI）</label>
+            <div class="input-wrap">
+              <input type="number" id="cpiIndex" class="has-unit" step="0.1" min="100" placeholder="未填視為 100">
+              <span class="unit-text">％</span>
+            </div>
+            <span class="field-hint">選填，未填或低於 100 視為 100（不調整前次現值）。</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="landImprovement">改良土地費用等</label>
+          <div class="input-wrap">
+            <input type="number" id="landImprovement" class="has-unit" step="0.01" min="0" value="0">
+            <span class="unit-text">萬元</span>
+          </div>
+          <span class="field-hint">改良土地費用、工程受益費或重劃負擔總費用（須有主管機關證明）。</span>
+        </div>
+
+        <div class="form-group">
+          <label>土地增值稅稅率選擇</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="landTaxType" value="general" checked>
+              <span>一般用地稅率（按漲價倍數 20%、30%、40% 累進速算，持有逾 20 年享長期減徵）</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="landTaxType" value="self">
+              <span>我確認符合自用住宅用地條件（優惠稅率 10%）</span>
+            </label>
+          </div>
+          <span class="field-hint" style="margin-top: 4px;">自用住宅用地另有設籍、面積、前一年未出租或營業、一生一次或一生一屋等條件，與上面的房地合一自住優惠不同。本頁勾選後全額按 10% 試算，不處理超過面積的部分。</span>
+        </div>
+
+        <div style="margin-top: 4px;">
+          <label class="checkbox-item">
+            <input type="checkbox" id="involuntaryFactor">
+            <span>符合財政部公告之非自願離職、調職等非自願因素（持有 5 年以下適用 20% 稅率）</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 試算按鈕 -->
+      <button type="submit" class="btn-calc" id="btnSubmit">開始試算</button>
+    </form>
+
+    <!-- 6. 結果區 -->
+    <section class="card results-card" id="resultsCard" aria-label="試算結果">
+      <div class="net-hero">
+        <div class="net-hero-label">成交後預估實拿現金</div>
+        <div class="net-hero-val" id="netCashVal">0 元</div>
+        <div class="net-hero-badge" id="netCashRateBadge">稅率試算中</div>
+      </div>
+
+      <!-- 警示區塊：缺現值、負值、臨界日等 -->
+      <div class="result-alert-box danger" id="incompleteAlert" style="display: none;">
+        <strong>尚無法算出完整實拿：</strong>
+        <span id="incompleteMsg">缺少本次公告土地現值或前次移轉現值，無法計算土地增值稅及土地漲價總數額之減除。已列出其餘確定之項目。</span>
+      </div>
+
+      <div class="result-alert-box danger" id="negativeNetAlert" style="display: none;">
+        試算實拿為負數，表示成交所得不足以支應剩餘房貸、仲介費與各項稅費，交屋時可能需要自行補足差額。
+      </div>
+
+      <div class="result-alert-box" id="anniversaryAlert" style="display: none;">
+        交易日剛好落在取得日之週年臨界日，法定年限認定臨界日請再向國稅局確認。
+      </div>
+
+      <div class="result-alert-box" id="taxRegimeAlert" style="display: none;">
+        <span id="taxRegimeMsg"></span>
+      </div>
+
+      <!-- 分項明細表 -->
+      <div class="table-container">
+        <table class="breakdown-table" aria-label="收支與稅費明細表">
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>計算說明</th>
+              <th class="val-cell">金額（新臺幣）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>成交總價</td>
+              <td>出價買方之應付價額</td>
+              <td class="val-cell text-income" id="rowDealPrice">+ 0 元</td>
+            </tr>
+            <tr>
+              <td>剩餘房貸</td>
+              <td>清償原貸款銀行之本金餘額</td>
+              <td class="val-cell text-deduct" id="rowMortgage">- 0 元</td>
+            </tr>
+            <tr>
+              <td>仲介服務費</td>
+              <td id="rowBrokerDesc">按 4% 計算</td>
+              <td class="val-cell text-deduct" id="rowBroker">- 0 元</td>
+            </tr>
+            <tr>
+              <td>房地合一所得稅</td>
+              <td id="rowHouseTaxDesc">新制 2.0 稅額</td>
+              <td class="val-cell text-deduct" id="rowHouseTax">- 0 元</td>
+            </tr>
+            <tr>
+              <td>土地增值稅</td>
+              <td id="rowLandTaxDesc">公告現值簡化試算</td>
+              <td class="val-cell text-deduct" id="rowLandTax">- 0 元</td>
+            </tr>
+            <tr>
+              <td>代書費（估算）</td>
+              <td>簽約或賣方產權登記手續</td>
+              <td class="val-cell text-deduct" id="rowEscrow">- 0 元</td>
+            </tr>
+            <tr>
+              <td>抵押權塗銷費（估算）</td>
+              <td>代辦清償塗銷登記規費與代書費</td>
+              <td class="val-cell text-deduct" id="rowDischarge">- 0 元</td>
+            </tr>
+            <tr>
+              <td>提前清償違約金</td>
+              <td>房貸未過綁約期之違約金</td>
+              <td class="val-cell text-deduct" id="rowPenalty">- 0 元</td>
+            </tr>
+            <tr>
+              <td>其他賣方費用</td>
+              <td>履保費、清潔搬遷等</td>
+              <td class="val-cell text-deduct" id="rowOtherFee">- 0 元</td>
+            </tr>
+            <tr class="row-total">
+              <td>實拿現金</td>
+              <td>扣除所有稅費、房貸與成本費用後</td>
+              <td class="val-cell" id="rowNetCash">0 元</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 可展開的稅額明細（預設展開） -->
+      <details class="tax-details" open>
+        <summary>點擊展開／收合稅額詳細計算過程</summary>
+        <div class="details-content">
+          <!-- 房地合一稅過程 -->
+          <div class="formula-step">
+            <span class="formula-title">一、房地合一所得稅計算流程</span>
+            <div class="formula-box" id="formulaHouseTaxBox">
+              尚未試算
+            </div>
+          </div>
+
+          <!-- 土地增值稅過程 -->
+          <div class="formula-step">
+            <span class="formula-title">二、土地增值稅計算流程</span>
+            <div class="formula-box" id="formulaLandTaxBox">
+              尚未試算
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 免責聲明 -->
+      <div class="disclaimer-text">
+        本頁試算僅供參考，不構成稅務、法律或投資建議。實際稅額取決於申報方式、成本費用憑證、公告現值與稽徵機關核定。請在簽約或申報前洽詢地政士或會計師。
+      </div>
+    </section>
+
+    <!-- 7. 頁尾 -->
+    <footer class="verification-footer" aria-label="來源與查證說明">
+      <div>
+        <h2 class="footer-block-title">來源與查證日期（查證日期：2026/12/01）</h2>
+        <ul class="footer-list">
+          <li>房地合一稅 2.0 稅率、課稅所得與自住優惠：所得稅法第 14 條之 4、第 4 條之 5；財政部稅務入口網稅率表（115-04-27）、FAQ 1808、1809、1811；財政部「稅制設計-個人-房地合一」、房地合一稅 2.0 常見問答。<br>
+            <a href="https://www.etax.nat.gov.tw/etwmain/alien-tax-service/individual-house-land-transaction-tax/m75JLQo" target="_blank" rel="noopener noreferrer">財政部稅率表</a>　
+            <a href="https://www.mof.gov.tw/houseandland/multiplehtml/de144e74630c4ac59f2d84a068c889c9" target="_blank" rel="noopener noreferrer">稅制設計-個人-房地合一</a>　
+            <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=14-4&amp;pcode=G0340003" target="_blank" rel="noopener noreferrer">所得稅法第 14 條之 4</a>
+          </li>
+          <li>土地增值稅稅率、自用 10% 與長期持有減徵：土地稅法第 31、33、34 條；財政部稅務入口網土地增值稅說明；臺北市稅捐稽徵處稅率速算表；財政部台財稅字第 09404517050 號。<br>
+            <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=33&amp;pcode=G0340096" target="_blank" rel="noopener noreferrer">土地稅法第 33 條</a>　
+            <a href="https://tpctax.gov.taipei/News_Content.aspx?n=30B34D3A1A5888A6&amp;s=5058F4B44CC97A25" target="_blank" rel="noopener noreferrer">臺北市稅捐稽徵處速算表</a>
+          </li>
+          <li>仲介報酬：不動產經紀業管理條例第 19 條；內政部「不動產仲介經紀業報酬計收標準規定」（向買賣一方或雙方收取合計不得超過實際成交價金 6%，此為上限而非固定比率）。4% 不是法定賣方上限。<br>
+            <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=19&amp;pcode=D0060066" target="_blank" rel="noopener noreferrer">不動產經紀業管理條例第 19 條</a>　
+            <a href="https://land.gov.taipei/News_Content.aspx?n=836A6D9F6E91D3F3&amp;s=44C446CA352466CD" target="_blank" rel="noopener noreferrer">臺北市政府地政局說明</a>
+          </li>
+          <li>代書費、塗銷費、提前清償違約金沒有法定固定金額，本頁僅依你填的數字估算。</li>
+        </ul>
+        <p class="footer-note">本頁是簡化試算。實際稅額以申報與稽徵機關核定為準，建議洽詢地政士或會計師。</p>
+      </div>
+      <div class="site-sign-off">翔買鶴厝</div>
+    </footer>
+  </div>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    (function () {
+      // 處理 ?from= 查詢參數
+      var params = new URLSearchParams(window.location.search);
+      var from = params.get("from");
+      var pill = document.getElementById("navBackPill");
+      var brandNav = document.getElementById("brandNavHome");
+
+      var fromMap = {
+        buy: { text: "‹ 回買房", hash: "#buy", title: "回電子名片買房分頁" },
+        rent: { text: "‹ 回收租", hash: "#rent", title: "回電子名片收租分頁" },
+        tenant: { text: "‹ 回租屋", hash: "#tenant", title: "回電子名片租屋分頁" },
+        invest: { text: "‹ 回投資客", hash: "#invest", title: "回電子名片投資客分頁" },
+        sell: { text: "‹ 回賣房", hash: "#sell", title: "回電子名片賣房分頁" }
+      };
+
+      var target = fromMap[from] || fromMap.sell;
+      var targetUrl = "https://alex15ander.github.io/ecard/" + target.hash;
+      if (pill) {
+        pill.textContent = target.text;
+        pill.setAttribute("href", targetUrl);
+      }
+      if (brandNav) {
+        brandNav.setAttribute("href", targetUrl);
+        brandNav.setAttribute("title", target.title);
+      }
+
+      // 預設今日日期（2026-12-01）
+      var transferDateInput = document.getElementById("transferDate");
+      if (transferDateInput) {
+        var today = new Date();
+        var yyyy = today.getFullYear();
+        var mm = String(today.getMonth() + 1).padStart(2, '0');
+        var dd = String(today.getDate()).padStart(2, '0');
+        transferDateInput.value = yyyy + "-" + mm + "-" + dd;
+      }
+    })();
+
+    // 介面切換模式
+    var holdingMode = "date";
+    function setHoldingMode(mode) {
+      holdingMode = mode;
+      var tabDate = document.getElementById("tabModeDate");
+      var tabYears = document.getElementById("tabModeYears");
+      var secDate = document.getElementById("holdingDateSection");
+      var secYears = document.getElementById("holdingYearsSection");
+      var acquireDate = document.getElementById("acquireDate");
+      var transferDate = document.getElementById("transferDate");
+      var holdingYearsInput = document.getElementById("holdingYearsInput");
+
+      if (mode === "date") {
+        tabDate.classList.add("active");
+        tabYears.classList.remove("active");
+        secDate.style.display = "grid";
+        secYears.style.display = "none";
+        acquireDate.required = true;
+        transferDate.required = true;
+        holdingYearsInput.required = false;
+      } else {
+        tabDate.classList.remove("active");
+        tabYears.classList.add("active");
+        secDate.style.display = "none";
+        secYears.style.display = "block";
+        acquireDate.required = false;
+        transferDate.required = false;
+        holdingYearsInput.required = true;
+      }
+      checkOldTaxVisibility();
+    }
+
+    var brokerMode = "percent";
+    function setBrokerMode(mode) {
+      brokerMode = mode;
+      var tabP = document.getElementById("tabBrokerPercent");
+      var tabA = document.getElementById("tabBrokerAmount");
+      var wrapP = document.getElementById("brokerPercentWrap");
+      var wrapA = document.getElementById("brokerAmountWrap");
+
+      if (mode === "percent") {
+        tabP.classList.add("active");
+        tabA.classList.remove("active");
+        wrapP.style.display = "flex";
+        wrapA.style.display = "none";
+      } else {
+        tabP.classList.remove("active");
+        tabA.classList.add("active");
+        wrapP.style.display = "none";
+        wrapA.style.display = "flex";
+      }
+      checkBrokerWarning();
+    }
+
+    function checkBrokerWarning() {
+      var warn = document.getElementById("brokerOverWarning");
+      var deal = parseFloat(document.getElementById("dealPrice").value) || 0;
+      var isOver = false;
+
+      if (brokerMode === "percent") {
+        var pct = parseFloat(document.getElementById("brokerPercent").value) || 0;
+        if (pct > 6) isOver = true;
+      } else {
+        var amt = parseFloat(document.getElementById("brokerAmount").value) || 0;
+        if (deal > 0 && (amt / deal) > 0.06) isOver = true;
+      }
+      warn.style.display = isOver ? "block" : "none";
+    }
+
+    document.getElementById("brokerPercent").addEventListener("input", checkBrokerWarning);
+    document.getElementById("brokerAmount").addEventListener("input", checkBrokerWarning);
+    document.getElementById("dealPrice").addEventListener("input", checkBrokerWarning);
+
+    function checkOldTaxVisibility() {
+      var oldSec = document.getElementById("oldTaxSection");
+      if (holdingMode === "date") {
+        var aVal = document.getElementById("acquireDate").value;
+        if (aVal && aVal <= "2015-12-31") {
+          oldSec.style.display = "block";
+        } else {
+          oldSec.style.display = "none";
+        }
+      } else {
+        var confirm2016 = document.getElementById("confirmPost2016").checked;
+        if (!confirm2016) {
+          oldSec.style.display = "block";
+        } else {
+          oldSec.style.display = "none";
+        }
+      }
+    }
+
+    document.getElementById("acquireDate").addEventListener("change", checkOldTaxVisibility);
+    document.getElementById("confirmPost2016").addEventListener("change", checkOldTaxVisibility);
+
+    // 格式化數字
+    function formatNTD(num) {
+      return (Math.round(num) || 0).toLocaleString("zh-TW");
+    }
+
+    // 週年比較與持有年限計算
+    function parseDate(str) {
+      if (!str) return null;
+      var parts = str.split("-");
+      return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    }
+
+    function getAnniversaryDate(baseDate, n) {
+      var y = baseDate.getFullYear() + n;
+      var m = baseDate.getMonth();
+      var d = baseDate.getDate();
+      // 處理閏年 2/29 遇到平年
+      var test = new Date(y, m, d);
+      if (m === 1 && d === 29 && test.getMonth() !== 1) {
+        test = new Date(y, 1, 28);
+      }
+      return test;
+    }
+
+    function calculateNet() {
+      // 1. 取得輸入值並換算為元
+      var dealPriceWan = parseFloat(document.getElementById("dealPrice").value);
+      var buyPriceWan = parseFloat(document.getElementById("buyPrice").value);
+
+      if (!dealPriceWan || dealPriceWan <= 0) {
+        document.getElementById("dealPrice").focus();
+        return;
+      }
+      if (!buyPriceWan || buyPriceWan <= 0) {
+        document.getElementById("buyPrice").focus();
+        return;
+      }
+
+      var dealPrice = Math.round(dealPriceWan * 10000);
+      var buyPrice = Math.round(buyPriceWan * 10000);
+      var remainMortgage = Math.round((parseFloat(document.getElementById("remainMortgage").value) || 0) * 10000);
+      var acquireExpenses = Math.round((parseFloat(document.getElementById("acquireExpenses").value) || 0) * 10000);
+
+      // 仲介費
+      var brokerFee = 0;
+      var brokerDesc = "";
+      if (brokerMode === "percent") {
+        var bPct = parseFloat(document.getElementById("brokerPercent").value) || 0;
+        brokerFee = Math.round(dealPrice * (bPct / 100));
+        brokerDesc = "按成交價 " + bPct + "％ 計算";
+      } else {
+        var bAmtWan = parseFloat(document.getElementById("brokerAmount").value) || 0;
+        brokerFee = Math.round(bAmtWan * 10000);
+        brokerDesc = "自訂金額 " + bAmtWan + " 萬元";
+      }
+
+      var escrowFee = Math.round((parseFloat(document.getElementById("escrowFee").value) || 0) * 10000);
+      var dischargeFee = Math.round((parseFloat(document.getElementById("dischargeFee").value) || 0) * 10000);
+      var prepayPenalty = Math.round((parseFloat(document.getElementById("prepayPenalty").value) || 0) * 10000);
+      var otherSellerFee = Math.round((parseFloat(document.getElementById("otherSellerFee").value) || 0) * 10000);
+      var useDeemed = document.getElementById("useDeemedExpense").checked;
+
+      // 自住三條件
+      var cond1 = document.getElementById("condRegAndLive").checked;
+      var cond2 = document.getElementById("condNoRentOrBiz").checked;
+      var cond3 = document.getElementById("condNotUsedIn6Y").checked;
+      var allSelfUseConditions = cond1 && cond2 && cond3;
+
+      var involuntary = document.getElementById("involuntaryFactor").checked;
+
+      // 持有年限分析
+      var holdingYears = 0;
+      var holdingMonths = 0;
+      var isExactAnniversary = false;
+      var isPost2016 = false;
+      var isPost20210701 = true;
+      var isPriorTo2016 = false;
+      var isPriorTo202107 = false;
+      var holdingSummaryText = "";
+
+      if (holdingMode === "date") {
+        var aDateStr = document.getElementById("acquireDate").value;
+        var tDateStr = document.getElementById("transferDate").value;
+        if (!aDateStr) {
+          document.getElementById("acquireDate").focus();
+          return;
+        }
+        if (!tDateStr) {
+          document.getElementById("transferDate").focus();
+          return;
+        }
+
+        var dAcquire = parseDate(aDateStr);
+        var dTransfer = parseDate(tDateStr);
+
+        if (dTransfer < dAcquire) {
+          alert("預計交易日不可早於取得日！");
+          document.getElementById("transferDate").focus();
+          return;
+        }
+
+        isPriorTo2016 = (aDateStr <= "2015-12-31");
+        isPriorTo202107 = (tDateStr <= "2021-06-30");
+        isPost2016 = !isPriorTo2016;
+        isPost20210701 = !isPriorTo202107;
+
+        // 計算完整年與月
+        var y1 = dAcquire.getFullYear(), m1 = dAcquire.getMonth(), d1 = dAcquire.getDate();
+        var y2 = dTransfer.getFullYear(), m2 = dTransfer.getMonth(), d2 = dTransfer.getDate();
+
+        var totalM = (y2 - y1) * 12 + (m2 - m1);
+        if (d2 < d1) totalM--;
+        holdingYears = Math.floor(totalM / 12);
+        holdingMonths = totalM % 12;
+        holdingSummaryText = holdingYears + " 年 " + holdingMonths + " 個月";
+
+        // 週年臨界判斷
+        var annCheckYears = [2, 5, 6, 10, 20, 30, 40];
+        for (var i = 0; i < annCheckYears.length; i++) {
+          var targetAnn = getAnniversaryDate(dAcquire, annCheckYears[i]);
+          if (targetAnn.getFullYear() === y2 && targetAnn.getMonth() === m2 && targetAnn.getDate() === d2) {
+            isExactAnniversary = true;
+            break;
+          }
+        }
+      } else {
+        // 年數模式
+        var yInput = parseFloat(document.getElementById("holdingYearsInput").value);
+        if (isNaN(yInput) || yInput <= 0) {
+          document.getElementById("holdingYearsInput").focus();
+          return;
+        }
+        holdingYears = yInput;
+        holdingMonths = Math.round((yInput - Math.floor(yInput)) * 12);
+        holdingSummaryText = yInput + " 年";
+        isPost2016 = document.getElementById("confirmPost2016").checked;
+        isPriorTo2016 = !isPost2016;
+        isPost20210701 = true; // 預設今天交易
+      }
+
+      // 2. 土地增值稅計算
+      var currLandWanStr = document.getElementById("currentLandValue").value.trim();
+      var prevLandWanStr = document.getElementById("previousLandValue").value.trim();
+      var declLandWanStr = document.getElementById("declaredLandValue").value.trim();
+      var cpiStr = document.getElementById("cpiIndex").value.trim();
+      var improveWan = parseFloat(document.getElementById("landImprovement").value) || 0;
+      var landTaxType = document.querySelector('input[name="landTaxType"]:checked').value;
+
+      var hasLandValues = (currLandWanStr !== "" && prevLandWanStr !== "");
+      var landTax = 0;
+      var deductibleLandGain = 0;
+      var landTaxFormulaText = "";
+      var landGainAmount = 0;
+
+      if (hasLandValues) {
+        var currLandWan = parseFloat(currLandWanStr) || 0;
+        var prevLandWan = parseFloat(prevLandWanStr) || 0;
+        var declLandWan = declLandWanStr !== "" ? parseFloat(declLandWanStr) : currLandWan;
+
+        // 若申報現值低於公告現值，以公告現值計
+        var effectiveDeclWan = Math.max(declLandWan, currLandWan);
+        var cpi = parseFloat(cpiStr);
+        if (isNaN(cpi) || cpi < 100) cpi = 100;
+
+        var currLand = Math.round(currLandWan * 10000);
+        var effectiveDecl = Math.round(effectiveDeclWan * 10000);
+        var prevLand = Math.round(prevLandWan * 10000);
+        var improveLand = Math.round(improveWan * 10000);
+
+        // 調整後前次移轉現值 B
+        var adjustedPrev = Math.round(prevLand * (cpi / 100));
+
+        // 土地漲價總數額 a
+        landGainAmount = Math.max(0, effectiveDecl - adjustedPrev - improveLand);
+
+        // 房地合一可減除土地漲價總數額 (以公告土地現值為準)
+        deductibleLandGain = Math.max(0, currLand - adjustedPrev);
+
+        if (landTaxType === "self") {
+          // 自用住宅用地 10%
+          landTax = Math.round(landGainAmount * 0.10);
+          landTaxFormulaText = "【自用住宅用地 10%】\n" +
+            "• 申報移轉現值總額：" + formatNTD(effectiveDecl) + " 元\n" +
+            "• 前次現值（物價調整後）：" + formatNTD(adjustedPrev) + " 元 (CPI " + cpi + "%)\n" +
+            "• 改良土地費用：" + formatNTD(improveLand) + " 元\n" +
+            "• 土地漲價總數額 a ＝ " + formatNTD(landGainAmount) + " 元\n" +
+            "• 應納土地增值稅 ＝ a × 10% ＝ " + formatNTD(landTax) + " 元（全額按 10%，無長期減徵）";
+        } else {
+          // 一般用地速算表
+          var multiplier = adjustedPrev > 0 ? (landGainAmount / adjustedPrev) : 0;
+          var baseTax = 0;
+          var bracketDesc = "";
+          var reductionRate = 0;
+          var actualHoldingY = (holdingMode === "date") ? holdingYears : holdingYears;
+
+          if (actualHoldingY > 40) reductionRate = 0.40;
+          else if (actualHoldingY > 30) reductionRate = 0.30;
+          else if (actualHoldingY > 20) reductionRate = 0.20;
+
+          if (multiplier <= 1.0) {
+            bracketDesc = "第一級（漲價倍數未達 1 倍，稅率 20%）";
+            baseTax = Math.round(landGainAmount * 0.20);
+            landTax = baseTax; // 最低級距不適用長期減徵
+          } else if (multiplier <= 2.0) {
+            bracketDesc = "第二級（漲價倍數 1~2 倍，速算 a × 30% - 前次 × 10%）";
+            baseTax = Math.round(landGainAmount * 0.30 - adjustedPrev * 0.10);
+            var excess20 = baseTax - Math.round(landGainAmount * 0.20);
+            landTax = Math.round(Math.round(landGainAmount * 0.20) + excess20 * (1 - reductionRate));
+          } else {
+            bracketDesc = "第三級（漲價倍數超過 2 倍，速算 a × 40% - 前次 × 30%）";
+            baseTax = Math.round(landGainAmount * 0.40 - adjustedPrev * 0.30);
+            var excess20_3 = baseTax - Math.round(landGainAmount * 0.20);
+            landTax = Math.round(Math.round(landGainAmount * 0.20) + excess20_3 * (1 - reductionRate));
+          }
+
+          landTaxFormulaText = "【一般用地累進稅率】\n" +
+            "• 申報移轉現值總額：" + formatNTD(effectiveDecl) + " 元\n" +
+            "• 前次現值（物價調整後）：" + formatNTD(adjustedPrev) + " 元 (CPI " + cpi + "%)\n" +
+            "• 改良土地費用：" + formatNTD(improveLand) + " 元\n" +
+            "• 土地漲價總數額 a ＝ " + formatNTD(landGainAmount) + " 元\n" +
+            "• 漲價倍數 ＝ " + (adjustedPrev > 0 ? (multiplier).toFixed(4) : "—") + "（" + bracketDesc + "）\n" +
+            "• 土地持有年限：" + holdingSummaryText + (reductionRate > 0 ? ("（享長期持有減徵 " + (reductionRate * 100) + "%）") : "（無長期減徵）") + "\n" +
+            "• 應納土地增值稅 ＝ " + formatNTD(landTax) + " 元";
+        }
+      } else {
+        landTaxFormulaText = "缺少「本次公告土地現值」或「前次移轉現值」，土地增值稅與可減除之土地漲價總數額尚未估算。";
+      }
+
+      // 3. 房地合一所得稅計算
+      var canAutoCalcHouseTax = isPost2016 && isPost20210701 && hasLandValues;
+      var houseTax = 0;
+      var taxableIncome = 0;
+      var houseTaxRateDesc = "";
+      var houseTaxFormulaText = "";
+      var costTotal = buyPrice + acquireExpenses;
+      var expenseDeductible = 0;
+
+      if (useDeemed) {
+        expenseDeductible = Math.min(Math.round(dealPrice * 0.03), 300000);
+      } else {
+        expenseDeductible = brokerFee + escrowFee + dischargeFee + otherSellerFee;
+      }
+
+      if (isPriorTo2016) {
+        houseTaxRateDesc = "適用舊制房屋交易所得稅（本頁不自動計算）";
+        var oldTaxWan = parseFloat(document.getElementById("oldSystemTax").value) || 0;
+        houseTax = Math.round(oldTaxWan * 10000);
+        houseTaxFormulaText = "【取得日為 104/12/31 以前，適用舊制】\n" +
+          "出售房屋應於次年 5 月申報個人綜合所得稅之「財產交易所得」，土地部分免所得稅。本頁依您自填之預估金額扣除：" + formatNTD(houseTax) + " 元。";
+      } else if (isPriorTo202107) {
+        houseTaxRateDesc = "適用房地合一 1.0（本頁不自動計算）";
+        houseTax = 0;
+        houseTaxFormulaText = "【交易日在 110/06/30 以前，適用房地合一 1.0】\n本頁試算工具專為 2.0 新制設計，歷史 1.0 交易請洽專業會計師或國稅局。";
+      } else if (!hasLandValues) {
+        houseTaxRateDesc = "缺少土地現值（無法計算土地漲價扣除額）";
+        houseTax = 0;
+        houseTaxFormulaText = "因缺少公告現值或前次現值，無法確認可減除之土地漲價總數額，房地合一課稅所得與應納稅額尚未能估算。";
+      } else {
+        // 房地合一 2.0 正式計算
+        // 課稅所得 ＝ 成交價額 − 取得成本 − 相關費用 − 土地漲價總數額
+        taxableIncome = dealPrice - costTotal - expenseDeductible - deductibleLandGain;
+
+        if (taxableIncome <= 0) {
+          taxableIncome = 0;
+          houseTax = 0;
+          houseTaxRateDesc = "無課稅所得（免納房地合一稅）";
+          houseTaxFormulaText = "• 成交價額：" + formatNTD(dealPrice) + " 元\n" +
+            "• 減：取得成本：" + formatNTD(costTotal) + " 元（買入價 " + formatNTD(buyPrice) + " ＋ 成本費用 " + formatNTD(acquireExpenses) + "）\n" +
+            "• 減：相關費用：" + formatNTD(expenseDeductible) + " 元" + (useDeemed ? "（法定推計 3% 上限 30 萬）" : "（實際賣出費用）") + "\n" +
+            "• 減：土地漲價總數額減除額：" + formatNTD(deductibleLandGain) + " 元\n" +
+            "• 課稅所得 ＝ 0 元（無獲利或虧損）\n" +
+            "• 應納房地合一稅 ＝ 0 元";
+        } else {
+          // 判定稅率
+          // 先檢驗自住三條件 + 持有滿 6 年
+          var isSelfUseEligible = false;
+          if (allSelfUseConditions) {
+            if (holdingMode === "date") {
+              // 取得日之 6 週年
+              var sixYrAnn = getAnniversaryDate(parseDate(document.getElementById("acquireDate").value), 6);
+              var dTrans = parseDate(document.getElementById("transferDate").value);
+              if (dTrans >= sixYrAnn) {
+                isSelfUseEligible = true;
+              }
+            } else {
+              if (holdingYears >= 6.0) {
+                isSelfUseEligible = true;
+              }
+            }
+          }
+
+          if (isSelfUseEligible) {
+            houseTaxRateDesc = "適用自住優惠（400 萬免稅，超過部分 10%）";
+            var excess400 = Math.max(0, taxableIncome - 4000000);
+            houseTax = Math.round(excess400 * 0.10);
+
+            houseTaxFormulaText = "• 成交價額：" + formatNTD(dealPrice) + " 元\n" +
+              "• 減：取得成本：" + formatNTD(costTotal) + " 元\n" +
+              "• 減：相關費用：" + formatNTD(expenseDeductible) + " 元" + (useDeemed ? "（法定推計 3%）" : "") + "\n" +
+              "• 減：土地漲價總數額減除額：" + formatNTD(deductibleLandGain) + " 元\n" +
+              "• 課稅所得 ＝ " + formatNTD(taxableIncome) + " 元\n" +
+              "• 自住優惠扣除額：4,000,000 元（免稅）\n" +
+              "• 超過免稅額部分 ＝ " + formatNTD(excess400) + " 元\n" +
+              "• 應納房地合一稅 ＝ " + formatNTD(excess400) + " × 10% ＝ " + formatNTD(houseTax) + " 元";
+          } else {
+            // 一般稅率
+            var rate = 0.20;
+            var bracketName = "";
+
+            if (involuntary && holdingYears <= 5.0) {
+              rate = 0.20;
+              bracketName = "非自願因素優惠稅率 20%";
+            } else {
+              if (holdingMode === "date") {
+                var dAcq = parseDate(document.getElementById("acquireDate").value);
+                var dTra = parseDate(document.getElementById("transferDate").value);
+                var ann2 = getAnniversaryDate(dAcq, 2);
+                var ann5 = getAnniversaryDate(dAcq, 5);
+                var ann10 = getAnniversaryDate(dAcq, 10);
+
+                if (dTra <= ann2) {
+                  rate = 0.45;
+                  bracketName = "持有二年以內（稅率 45%）";
+                } else if (dTra <= ann5) {
+                  rate = 0.35;
+                  bracketName = "超過二年，未逾五年（稅率 35%）";
+                } else if (dTra <= ann10) {
+                  rate = 0.20;
+                  bracketName = "超過五年，未逾十年（稅率 20%）";
+                } else {
+                  rate = 0.15;
+                  bracketName = "超過十年（稅率 15%）";
+                }
+              } else {
+                if (holdingYears <= 2.0) {
+                  rate = 0.45;
+                  bracketName = "持有二年以內（稅率 45%）";
+                } else if (holdingYears <= 5.0) {
+                  rate = 0.35;
+                  bracketName = "超過二年，未逾五年（稅率 35%）";
+                } else if (holdingYears <= 10.0) {
+                  rate = 0.20;
+                  bracketName = "超過五年，未逾十年（稅率 20%）";
+                } else {
+                  rate = 0.15;
+                  bracketName = "超過十年（稅率 15%）";
+                }
+              }
+            }
+
+            houseTaxRateDesc = bracketName;
+            houseTax = Math.round(taxableIncome * rate);
+
+            houseTaxFormulaText = "• 成交價額：" + formatNTD(dealPrice) + " 元\n" +
+              "• 減：取得成本：" + formatNTD(costTotal) + " 元（買入價 " + formatNTD(buyPrice) + " ＋ 成本費用 " + formatNTD(acquireExpenses) + "）\n" +
+              "• 減：相關費用：" + formatNTD(expenseDeductible) + " 元" + (useDeemed ? "（法定推計 3%）" : "") + "\n" +
+              "• 減：土地漲價總數額減除額：" + formatNTD(deductibleLandGain) + " 元\n" +
+              "• 課稅所得 ＝ " + formatNTD(taxableIncome) + " 元\n" +
+              "• 適用稅率：" + bracketName + "\n" +
+              "• 應納房地合一稅 ＝ " + formatNTD(taxableIncome) + " × " + (rate * 100) + "% ＝ " + formatNTD(houseTax) + " 元";
+          }
+        }
+      }
+
+      // 4. 實拿現金計算
+      // 實拿現金 ＝ 成交價 − 剩餘房貸 − 仲介費 − 房地合一稅 − 土地增值稅 − 代書費 − 塗銷費 − 提前清償違約金 − 其他賣方費用
+      var totalDeductions = remainMortgage + brokerFee + houseTax + landTax + escrowFee + dischargeFee + prepayPenalty + otherSellerFee;
+      var netCash = dealPrice - totalDeductions;
+
+      // 5. 渲染結果到畫面
+      var resultsCard = document.getElementById("resultsCard");
+      resultsCard.classList.add("visible");
+
+      var netCashValElem = document.getElementById("netCashVal");
+      var netCashBadgeElem = document.getElementById("netCashRateBadge");
+      var incompleteAlert = document.getElementById("incompleteAlert");
+      var negativeAlert = document.getElementById("negativeNetAlert");
+      var anniversaryAlert = document.getElementById("anniversaryAlert");
+      var taxRegimeAlert = document.getElementById("taxRegimeAlert");
+      var taxRegimeMsg = document.getElementById("taxRegimeMsg");
+
+      // 缺現值警告
+      if (!hasLandValues) {
+        netCashValElem.textContent = "尚無法算出完整實拿";
+        netCashValElem.classList.remove("negative");
+        netCashBadgeElem.textContent = "待補齊土地現值";
+        incompleteAlert.style.display = "block";
+      } else {
+        incompleteAlert.style.display = "none";
+        netCashValElem.textContent = formatNTD(netCash) + " 元";
+        if (netCash < 0) {
+          netCashValElem.classList.add("negative");
+          negativeAlert.style.display = "block";
+        } else {
+          netCashValElem.classList.remove("negative");
+          negativeAlert.style.display = "none";
+        }
+        netCashBadgeElem.textContent = houseTaxRateDesc;
+      }
+
+      // 週年臨界日提示
+      anniversaryAlert.style.display = (isExactAnniversary && holdingMode === "date") ? "block" : "none";
+
+      // 舊制或 1.0 提示
+      if (isPriorTo2016) {
+        taxRegimeAlert.style.display = "block";
+        taxRegimeMsg.textContent = "這間房屋取得日於 104 年 12 月 31 日以前，原則適用所得稅「舊制」，本頁無法自動精確計算個人綜合所得稅之財產交易所得稅。請參考上方自填預估扣除。";
+      } else if (isPriorTo202107) {
+        taxRegimeAlert.style.display = "block";
+        taxRegimeMsg.textContent = "本交易日適用房地合一 1.0 稅率，本頁未自動套算歷史 1.0 稅額。";
+      } else {
+        taxRegimeAlert.style.display = "none";
+      }
+
+      // 明細表格更新
+      document.getElementById("rowDealPrice").textContent = "+ " + formatNTD(dealPrice) + " 元";
+      document.getElementById("rowMortgage").textContent = "- " + formatNTD(remainMortgage) + " 元";
+      document.getElementById("rowBroker").textContent = "- " + formatNTD(brokerFee) + " 元";
+      document.getElementById("rowBrokerDesc").textContent = brokerDesc;
+
+      document.getElementById("rowHouseTax").textContent = hasLandValues ? ("- " + formatNTD(houseTax) + " 元") : "尚未估算";
+      document.getElementById("rowHouseTaxDesc").textContent = houseTaxRateDesc;
+
+      document.getElementById("rowLandTax").textContent = hasLandValues ? ("- " + formatNTD(landTax) + " 元") : "尚未估算";
+      document.getElementById("rowLandTaxDesc").textContent = hasLandValues ? (landTaxType === "self" ? "自用住宅 10%" : "一般用地累進稅率") : "未填公告現值，無法試算";
+
+      document.getElementById("rowEscrow").textContent = "- " + formatNTD(escrowFee) + " 元";
+      document.getElementById("rowDischarge").textContent = "- " + formatNTD(dischargeFee) + " 元";
+      document.getElementById("rowPenalty").textContent = "- " + formatNTD(prepayPenalty) + " 元";
+      document.getElementById("rowOtherFee").textContent = "- " + formatNTD(otherSellerFee) + " 元";
+
+      document.getElementById("rowNetCash").textContent = hasLandValues ? (formatNTD(netCash) + " 元") : "尚無法算出完整實拿";
+
+      // 稅額計算詳細文字
+      document.getElementById("formulaHouseTaxBox").innerText = houseTaxFormulaText;
+      document.getElementById("formulaLandTaxBox").innerText = landTaxFormulaText;
+
+      // 平滑捲動至結果
+      resultsCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+
+  <!-- 8. 主題與分析腳本 -->
+  <script src="../assets/theme.js"></script>
+  <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
