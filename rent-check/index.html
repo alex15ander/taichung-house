@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>租金合不合理｜翔買鶴厝</title>
+  <meta name="description" content="用台中八區與路段近 12 個月的實價登錄租金，看月租落在中位數與 25–75% 區間的什麼位置。可選擇含社宅或排除社宅。本頁是統計比較，不是估價，也不等於某間房子該付多少。">
+  <meta name="theme-color" content="#F5F5F7">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="租金合不合理｜翔買鶴厝">
+  <meta property="og:description" content="用台中八區與路段近 12 個月的實價登錄租金，看月租落在中位數與 25–75% 區間的什麼位置。可選擇含社宅或排除社宅。本頁是統計比較，不是估價，也不等於某間房子該付多少。">
+  <meta property="og:url" content="https://alex15ander.github.io/taichung-house/rent-check/">
+
+  <!-- Anti-flicker inline theme script -->
+  <script>
+    (function () {
+      var key = "ecard-theme";
+      var theme;
+      try {
+        var stored = localStorage.getItem(key);
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      if (!theme) {
+        theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/theme.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-bg, #F5F5F7);
+    }
+
+    body {
+      background-color: var(--color-bg, #F5F5F7);
+      color: var(--color-ink, #0F2042);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus, #0F2042);
+      outline-offset: 2px;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 720px;
+      padding: 20px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Site Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .brand-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .brand-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--color-ink, #0F2042);
+      font-weight: 600;
+      font-size: 17px;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-ink, #0F2042);
+      background-color: var(--color-chip, #E8E8ED);
+      padding: 8px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      min-height: 36px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-back-pill:hover {
+      background-color: var(--color-chip-hover, #DEDEE3);
+    }
+
+    .header-hero {
+      text-align: left;
+      padding: 4px 0 0;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.5;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--color-surface, #FFFFFF);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card, 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(15, 32, 66, 0.06));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Instructions Card */
+    .instructions-card {
+      padding: 18px 20px;
+      gap: 12px;
+    }
+
+    .instructions-list {
+      list-style: disc;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--color-secondary, #6E6E73);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .instructions-list li::marker {
+      color: var(--color-tertiary, #8E8E93);
+    }
+
+    .instructions-details {
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      padding-top: 12px;
+    }
+
+    .instructions-details summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+    }
+
+    .instructions-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .instructions-details summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--color-secondary, #6E6E73);
+      border-bottom: 2px solid var(--color-secondary, #6E6E73);
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .instructions-details[open] summary::after {
+      transform: rotate(-135deg);
+    }
+
+    .instructions-details .instructions-list {
+      margin-top: 10px;
+    }
+
+    /* Status Banners */
+    .status-card {
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 15px;
+      color: var(--color-secondary, #6E6E73);
+    }
+
+    .status-card.is-error {
+      background-color: var(--color-danger-bg, #F8E8EA);
+      color: var(--color-danger, #C8102E);
+      border: 1px solid var(--color-danger, #C8102E);
+      text-align: left;
+      font-weight: 500;
+    }
+
+    /* Social Housing Toggle Panel */
+    .social-panel {
+      background-color: var(--color-bg, #F5F5F7);
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      min-height: 36px;
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--color-track, #E5E5EA);
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .switch-input:checked + .switch-track {
+      background-color: var(--color-accent, #0F2042);
+    }
+
+    .switch-input:checked + .switch-track .switch-thumb {
+      transform: translateX(20px);
+      background-color: var(--color-on-accent, #FFFFFF);
+    }
+
+    .switch-input:focus-visible + .switch-track {
+      outline: 2px solid var(--color-focus, #0F2042);
+      outline-offset: 2px;
+    }
+
+    .switch-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-ink, #0F2042);
+    }
+
+    .social-status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 980px;
+      background-color: var(--color-chip, #E8E8ED);
+      color: var(--color-ink, #0F2042);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-status-pill.active {
+      background-color: var(--color-accent, #0F2042);
+      color: var(--color-on-accent, #FFFFFF);
+    }
+
+    .social-desc {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.55;
+    }
+
+    /* Form Controls */
+    .query-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+    }
+
+    .required-mark {
+      color: var(--color-danger, #C8102E);
+      margin-left: 2px;
+    }
+
+    .road-count-hint {
+      font-size: 12px;
+      color: var(--color-secondary, #6E6E73);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--color-secondary, #6E6E73);
+      border-bottom: 2px solid var(--color-secondary, #6E6E73);
+      transform: translateY(-65%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--color-input-border, #E5E5EA);
+      border-radius: 12px;
+      background-color: var(--color-surface, #FFFFFF);
+      color: var(--color-ink, #0F2042);
+      font-size: 16px;
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-select {
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    .form-input::placeholder {
+      color: var(--color-tertiary, #8E8E93);
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      border-color: var(--color-focus, #0F2042);
+      outline: none;
+    }
+
+    .form-select:disabled,
+    .form-input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .road-filter-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .road-filter-input {
+      height: 40px;
+      padding: 8px 36px 8px 12px;
+      font-size: 16px;
+      background-color: var(--color-bg, #F5F5F7);
+    }
+
+    .road-filter-clear {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background-color: var(--color-chip, #E8E8ED);
+      color: var(--color-ink, #0F2042);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .road-filter-clear.visible {
+      display: inline-flex;
+    }
+
+    .input-unit-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit-wrap .form-input {
+      padding-right: 72px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-unit-wrap.is-short-unit .form-input {
+      padding-right: 42px;
+    }
+
+    .input-unit-suffix {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-secondary, #6E6E73);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.45;
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: var(--color-danger, #C8102E);
+      line-height: 1.45;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--color-accent, #0F2042);
+      color: var(--color-on-accent, #FFFFFF);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--color-accent-hover, #1E3A6E);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Result Card */
+    .result-top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-heading-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .result-heading {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-ink, #0F2042);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .result-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 980px;
+      background-color: var(--color-chip, #E8E8ED);
+      color: var(--color-ink, #0F2042);
+    }
+
+    .meta-tag.is-accent {
+      background-color: var(--color-accent, #0F2042);
+      color: var(--color-on-accent, #FFFFFF);
+    }
+
+    .window-line {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.45;
+    }
+
+    .fallback-notice {
+      background-color: var(--color-accent-soft, #E8ECF4);
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.55;
+    }
+
+    .sample-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .sample-count {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-ink, #0F2042);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .small-sample-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background-color: var(--color-warning-bg, #FFFBEB);
+      color: var(--color-warning-text, #92400E);
+      border: 1px solid var(--color-warning-border, #FDE68A);
+      line-height: 1.4;
+    }
+
+    .notice-box {
+      background-color: var(--color-bg, #F5F5F7);
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-ink, #0F2042);
+      line-height: 1.5;
+    }
+
+    .verdicts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verdict-box {
+      background-color: var(--color-bg, #F5F5F7);
+      border: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .verdict-category {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-secondary, #6E6E73);
+    }
+
+    .verdict-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .verdict-box.is-low .verdict-title {
+      color: var(--color-verdict-low, #1E6091);
+    }
+
+    .verdict-box.is-fair .verdict-title {
+      color: var(--color-verdict-fair, #1A7A48);
+    }
+
+    .verdict-box.is-high .verdict-title {
+      color: var(--color-verdict-high, #A33A00);
+    }
+
+    .verdict-desc {
+      font-size: 14px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.55;
+    }
+
+    .verdict-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .verdict-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .verdict-row-label {
+      color: var(--color-secondary, #6E6E73);
+      flex-shrink: 0;
+    }
+
+    .verdict-row-val {
+      font-weight: 700;
+      color: var(--color-ink, #0F2042);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .divergence-note {
+      background-color: var(--color-warning-bg, #FFFBEB);
+      border: 1px solid var(--color-warning-border, #FDE68A);
+      color: var(--color-warning-text, #92400E);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .condition-note {
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .lookup-link-note {
+      font-size: 14px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.6;
+      padding: 0 4px;
+    }
+
+    .lookup-link-note a {
+      color: var(--color-ink, #0F2042);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Footer */
+    .verification-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px 4px 12px;
+      font-size: 13px;
+      color: var(--color-secondary, #6E6E73);
+      line-height: 1.65;
+      border-top: 1px solid var(--color-separator, rgba(60, 60, 67, 0.12));
+    }
+
+    .verification-footer a {
+      color: inherit;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .site-sign-off {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-tertiary, #8E8E93);
+      padding-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 390px) {
+      .page-container {
+        padding: 16px 12px 64px;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .verdict-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- 頁首（導覽，不是 CTA） -->
+    <header class="site-header">
+      <nav class="brand-nav-bar" aria-label="導覽">
+        <a href="https://alex15ander.github.io/ecard/#tenant" class="brand-nav-link" id="brandNavHome" title="回電子名片租客分頁">
+          <img src="../assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
+          <span>翔買鶴厝</span>
+        </a>
+        <div class="brand-nav-actions">
+          <a href="https://alex15ander.github.io/ecard/#tenant" class="nav-back-pill" id="navBackPill">‹ 回租客</a>
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          </button>
+        </div>
+      </nav>
+      <div class="header-hero">
+        <h1 class="page-title">租金合不合理</h1>
+        <p class="page-subtitle">用近 12 個月登錄租金，看這筆月租大概落在什麼位置</p>
+      </div>
+    </header>
+
+    <!-- 閱讀與使用說明（社宅、判斷規則、路段回退、屋況預設顯示，其餘可展開） -->
+    <section class="card instructions-card" aria-label="閱讀與使用說明">
+      <ul class="instructions-list">
+        <li>預設包含社會住宅代管、社會住宅包租轉租。這類租金通常低於一般市場，會把中位數與區間往下拉。若要看較接近市場的分布，請打開「排除社宅」。</li>
+        <li>中間區間是第 25 到第 75 百分位（含兩端）。月租低於第 25 百分位視為偏低，落在這段視為合理，高於第 75 百分位視為偏高。這是和近期登錄租金比位置，不是建議你該租、該收或該還價。</li>
+        <li>指定路段但該路段未滿 10 筆時，改用同一行政區的統計，並會在結果裡說明。</li>
+        <li>屋況、是否附傢俱、樓層、管理費與其他費用都會影響實際租金，本頁無法從登錄資料看出這些條件。</li>
+      </ul>
+      <details class="instructions-details">
+        <summary>展開完整說明</summary>
+        <ul class="instructions-list">
+          <li>數字來自內政部實價登錄已申報並揭露的租賃案件，不是所有正在出租的房子，也不能代表這間房子實際該付或該收的租金。</li>
+          <li>時間範圍是「已公布的訂約日」近 12 個月。租賃資料大約落後 40 日，不是更新到今天。本頁資料的起迄日以載入的資料檔為準，須顯示在頁面上。</li>
+          <li>「一般代管」「一般轉租」「一般包租」不是社宅，排除社宅時仍會保留。</li>
+          <li>有填坪數時，會再用「月租 ÷ 坪數」算出每坪月租，和資料裡的每坪租金區間比較。月租總額與每坪租金可能落在不同位置。</li>
+          <li>樣本滿 10 筆才當成較穩定的比較；5 到 9 筆會標「樣本少，不宜當穩定行情」，仍可顯示判斷；未滿 5 筆只顯示「樣本不足」，不給偏低、合理或偏高。</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 載入中／錯誤狀態 -->
+    <section class="card status-card" id="statusCard" role="status" aria-live="polite">
+      資料載入中
+    </section>
+
+    <!-- 查詢條件 -->
+    <section class="card" aria-label="查詢條件">
+      <form id="rentCheckForm" class="query-form" novalidate>
+        <div class="social-panel">
+          <div class="social-row">
+            <label class="switch-label" for="excludeSocialToggle">
+              <input type="checkbox" id="excludeSocialToggle" class="switch-input" role="switch" aria-checked="false">
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+              <span class="switch-text">排除社宅</span>
+            </label>
+            <span class="social-status-pill" id="socialStatusPill">目前：全部（含社宅）</span>
+          </div>
+          <p class="social-desc">社宅是指社會住宅代管、社會住宅包租轉租，租金通常低於一般市場。預設會算進去，所以中位數可能比你在市場上看到的開價低。打開「排除社宅」後，這兩類會從統計中拿掉；一般代管、一般轉租、一般包租仍會保留。</p>
+        </div>
+
+        <div class="filter-grid">
+          <div class="form-group">
+            <label class="form-label" for="districtSelect">行政區<span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select id="districtSelect" class="form-select" required disabled>
+                <option value="" disabled selected>請選一個行政區</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rentalTypeSelect">出租型態</label>
+            <div class="select-wrap">
+              <select id="rentalTypeSelect" class="form-select" disabled>
+                <option value="all">全部型態</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" for="roadSelect">路段</label>
+            <span class="road-count-hint" id="roadCountHint"></span>
+          </div>
+          <div class="road-filter-wrap">
+            <input type="search" id="roadFilterInput" class="form-input road-filter-input" placeholder="篩選路段名稱（可空白）" aria-label="篩選路段名稱" autocomplete="off" disabled>
+            <button type="button" id="roadFilterClear" class="road-filter-clear" aria-label="清除路段篩選">×</button>
+          </div>
+          <div class="select-wrap">
+            <select id="roadSelect" class="form-select" disabled>
+              <option value="">不指定路段</option>
+            </select>
+          </div>
+          <p class="field-hint">可空白。未滿 10 筆的路段，會改用該行政區的統計。</p>
+        </div>
+
+        <div class="filter-grid">
+          <div class="form-group">
+            <label class="form-label" for="monthRentInput">月租<span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="input-unit-wrap">
+              <input type="number" id="monthRentInput" class="form-input" inputmode="numeric" min="1" step="any" placeholder="請輸入金額" required>
+              <span class="input-unit-suffix">元／月</span>
+            </div>
+            <p class="field-error hidden" id="monthRentError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pingInput">坪數</label>
+            <div class="input-unit-wrap is-short-unit">
+              <input type="number" id="pingInput" class="form-input" inputmode="decimal" min="0.01" step="any" placeholder="可空白">
+              <span class="input-unit-suffix">坪</span>
+            </div>
+            <p class="field-hint">可空白。有填才會再比較每坪月租。請用合約或權狀上、你們用來談租金的面積。</p>
+            <p class="field-error hidden" id="pingError" role="alert"></p>
+          </div>
+        </div>
+
+        <button type="submit" id="checkBtn" class="btn-primary" disabled>看看落在哪裡</button>
+      </form>
+    </section>
+
+    <!-- 結果區 -->
+    <section class="card hidden" id="resultCard" aria-label="比較結果" aria-live="polite">
+      <div class="result-top-bar">
+        <div class="result-heading-row">
+          <h2 class="result-heading" id="resultHeading"></h2>
+          <div class="result-meta-tags" id="resultMetaTags"></div>
+        </div>
+        <p class="window-line" id="windowLine"></p>
+      </div>
+
+      <div class="fallback-notice hidden" id="fallbackNotice"></div>
+
+      <div id="resultBody"></div>
+
+      <p class="condition-note">屋況、是否附傢俱、樓層、管理費與其他費用都會影響實際租金，本頁無法從登錄資料看出這些條件。</p>
+    </section>
+
+    <!-- 純文字連結到台中租金查詢（不是 CTA） -->
+    <p class="lookup-link-note">若要先看各區或路段的中位數與區間，可使用<a href="../rent-lookup/" target="_blank" rel="noopener noreferrer" id="rentLookupLink">台中租金查詢</a>。</p>
+
+    <!-- 頁尾 -->
+    <footer class="verification-footer" aria-label="資料來源與說明">
+      <p>資料來源：內政部不動產成交案件實際資訊（租賃開放資料，臺中市）。下載頁：<a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener noreferrer">https://plvr.land.moi.gov.tw/DownloadOpenData</a></p>
+      <p id="footerCheckedLine">查證日期：2026/12/01</p>
+      <p>統計僅含住宅房屋租賃；每坪月租由官方「單價元平方公尺」乘 3.305785。中位數與 25–75% 是樣本觀察值，不是官方核價。實際可租或可收的價格仍要看屋況、契約與市場，本頁不能取代看屋或議價。</p>
+      <div class="site-sign-off">翔買鶴厝</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. 處理 ?from= 查詢參數（導覽，不是 CTA）
+      var params = new URLSearchParams(window.location.search);
+      var from = params.get("from");
+      var pill = document.getElementById("navBackPill");
+      var brandNav = document.getElementById("brandNavHome");
+      var rentLookupLink = document.getElementById("rentLookupLink");
+
+      var fromMap = {
+        tenant: { text: "‹ 回租客", hash: "#tenant", title: "回電子名片租客分頁" },
+        rent: { text: "‹ 回收租", hash: "#rent", title: "回電子名片收租分頁" },
+        invest: { text: "‹ 回投資客", hash: "#invest", title: "回電子名片投資客分頁" },
+        buy: { text: "‹ 回買房", hash: "#buy", title: "回電子名片買房分頁" },
+        sell: { text: "‹ 回賣房", hash: "#sell", title: "回電子名片賣房分頁" }
+      };
+
+      var navTarget = (from && fromMap[from]) ? fromMap[from] : fromMap.tenant;
+      var navUrl = "https://alex15ander.github.io/ecard/" + navTarget.hash;
+      if (pill) {
+        pill.textContent = navTarget.text;
+        pill.setAttribute("href", navUrl);
+      }
+      if (brandNav) {
+        brandNav.setAttribute("href", navUrl);
+        brandNav.setAttribute("title", navTarget.title);
+      }
+      if (rentLookupLink && from) {
+        rentLookupLink.setAttribute("href", "../rent-lookup/?from=" + encodeURIComponent(from));
+      }
+
+      // 2. 狀態與 DOM 參照
+      var state = {
+        data: null,
+        excludeSocial: false,
+        district: "",
+        rentalType: "all",
+        road: "",
+        roadFilter: "",
+        hasResult: false
+      };
+
+      var elStatusCard = document.getElementById("statusCard");
+      var elForm = document.getElementById("rentCheckForm");
+      var elExcludeSocial = document.getElementById("excludeSocialToggle");
+      var elSocialStatus = document.getElementById("socialStatusPill");
+      var elDistrictSelect = document.getElementById("districtSelect");
+      var elRentalTypeSelect = document.getElementById("rentalTypeSelect");
+      var elRoadCountHint = document.getElementById("roadCountHint");
+      var elRoadFilterInput = document.getElementById("roadFilterInput");
+      var elRoadFilterClear = document.getElementById("roadFilterClear");
+      var elRoadSelect = document.getElementById("roadSelect");
+      var elMonthRentInput = document.getElementById("monthRentInput");
+      var elMonthRentError = document.getElementById("monthRentError");
+      var elPingInput = document.getElementById("pingInput");
+      var elPingError = document.getElementById("pingError");
+      var elCheckBtn = document.getElementById("checkBtn");
+
+      var elResultCard = document.getElementById("resultCard");
+      var elResultHeading = document.getElementById("resultHeading");
+      var elResultMetaTags = document.getElementById("resultMetaTags");
+      var elWindowLine = document.getElementById("windowLine");
+      var elFallbackNotice = document.getElementById("fallbackNotice");
+      var elResultBody = document.getElementById("resultBody");
+      var elFooterCheckedLine = document.getElementById("footerCheckedLine");
+
+      // 3. 工具函式
+      function isFiniteNum(v) {
+        return typeof v === "number" && isFinite(v);
+      }
+
+      function formatInt(val) {
+        if (val === null || val === undefined || !isFinite(Number(val))) return "—";
+        return Math.round(Number(val)).toLocaleString("en-US");
+      }
+
+      function formatPing(val) {
+        if (val === null || val === undefined || !isFinite(Number(val))) return "—";
+        return Number(val).toLocaleString("en-US", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1
+        });
+      }
+
+      function formatSlashDate(isoStr) {
+        if (!isoStr || typeof isoStr !== "string") return "";
+        var match = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!match) return isoStr;
+        return match[1] + "/" + match[2] + "/" + match[3];
+      }
+
+      function getThresholds() {
+        var t = (state.data && state.data.thresholds) || {};
+        return {
+          showPrice: typeof t.show_price === "number" ? t.show_price : 10,
+          flagSmall: typeof t.flag_small === "number" ? t.flag_small : 5
+        };
+      }
+
+      function getUniverseKey() {
+        return state.excludeSocial ? "ex_social" : "all";
+      }
+
+      function getRentalTypeLabel(typeId) {
+        if (!state.data || !Array.isArray(state.data.rental_types)) return typeId;
+        for (var i = 0; i < state.data.rental_types.length; i++) {
+          if (state.data.rental_types[i].id === typeId) {
+            return state.data.rental_types[i].label;
+          }
+        }
+        return typeId;
+      }
+
+      function parsePositiveInput(rawStr) {
+        var trimmed = (rawStr || "").trim();
+        if (trimmed === "") return { empty: true, valid: false, value: null };
+        var num = Number(trimmed);
+        if (!isFinite(num) || num <= 0) return { empty: false, valid: false, value: null };
+        return { empty: false, valid: true, value: num };
+      }
+
+      function updateSocialUI() {
+        elExcludeSocial.setAttribute("aria-checked", state.excludeSocial ? "true" : "false");
+        if (state.excludeSocial) {
+          elSocialStatus.textContent = "目前：已排除社宅";
+          elSocialStatus.classList.add("active");
+        } else {
+          elSocialStatus.textContent = "目前：全部（含社宅）";
+          elSocialStatus.classList.remove("active");
+        }
+      }
+
+      function updateButtonAndValidation(showErrors) {
+        var rentInfo = parsePositiveInput(elMonthRentInput.value);
+        var pingInfo = parsePositiveInput(elPingInput.value);
+
+        var rentValid = rentInfo.valid;
+        var pingValid = pingInfo.empty || pingInfo.valid;
+        var ready = Boolean(state.data && state.district && rentValid && pingValid);
+
+        elCheckBtn.disabled = !ready;
+
+        if (!rentInfo.empty && !rentInfo.valid) {
+          elMonthRentError.textContent = "月租須為大於 0 的數字。";
+          elMonthRentError.classList.remove("hidden");
+        } else if (showErrors && !rentInfo.valid) {
+          elMonthRentError.textContent = "請輸入大於 0 的月租金額。";
+          elMonthRentError.classList.remove("hidden");
+        } else {
+          elMonthRentError.textContent = "";
+          elMonthRentError.classList.add("hidden");
+        }
+
+        if (!pingInfo.empty && !pingInfo.valid) {
+          elPingError.textContent = "坪數須為大於 0 的數字，或留空。";
+          elPingError.classList.remove("hidden");
+        } else {
+          elPingError.textContent = "";
+          elPingError.classList.add("hidden");
+        }
+
+        return {
+          ready: ready,
+          monthRent: rentInfo.value,
+          ping: pingInfo.empty ? null : pingInfo.value
+        };
+      }
+
+      // 4. 路段選單更新
+      function populateRoadSelect() {
+        elRoadSelect.textContent = "";
+
+        var optNone = document.createElement("option");
+        optNone.value = "";
+        optNone.textContent = "不指定路段";
+        elRoadSelect.appendChild(optNone);
+
+        if (!state.data || !state.district) {
+          elRoadSelect.value = "";
+          elRoadSelect.disabled = true;
+          elRoadFilterInput.disabled = true;
+          elRoadFilterInput.value = "";
+          elRoadFilterClear.classList.remove("visible");
+          elRoadCountHint.textContent = "";
+          return;
+        }
+
+        var universeKey = getUniverseKey();
+        var distBucket = state.data.stats &&
+          state.data.stats[universeKey] &&
+          state.data.stats[universeKey][state.district];
+        var roadsObj = (distBucket && distBucket.roads) || {};
+
+        var items = [];
+        var roadNames = Object.keys(roadsObj);
+        for (var i = 0; i < roadNames.length; i++) {
+          var rName = roadNames[i];
+          var rStat = roadsObj[rName] && roadsObj[rName][state.rentalType];
+          if (rStat && typeof rStat.n === "number" && rStat.n > 0) {
+            items.push({ name: rName, n: rStat.n });
+          }
+        }
+
+        items.sort(function (a, b) {
+          if (b.n !== a.n) return b.n - a.n;
+          return a.name.localeCompare(b.name, "zh-Hant-TW");
+        });
+
+        var q = state.roadFilter.trim();
+        var filtered = q
+          ? items.filter(function (it) { return it.name.indexOf(q) !== -1; })
+          : items;
+
+        var selectedIncluded = false;
+        if (state.road) {
+          for (var k = 0; k < filtered.length; k++) {
+            if (filtered[k].name === state.road) {
+              selectedIncluded = true;
+              break;
+            }
+          }
+          // 若原本已選的路段在切換條件或篩選後不在列表中，仍保留該選項以觸發正確的回退說明
+          if (!selectedIncluded) {
+            var existingStat = roadsObj[state.road] && roadsObj[state.road][state.rentalType];
+            var existingN = (existingStat && typeof existingStat.n === "number") ? existingStat.n : 0;
+            var optKeep = document.createElement("option");
+            optKeep.value = state.road;
+            optKeep.textContent = state.road + "（" + formatInt(existingN) + " 筆）";
+            elRoadSelect.appendChild(optKeep);
+          }
+        }
+
+        for (var j = 0; j < filtered.length; j++) {
+          var opt = document.createElement("option");
+          opt.value = filtered[j].name;
+          opt.textContent = filtered[j].name + "（" + formatInt(filtered[j].n) + " 筆）";
+          elRoadSelect.appendChild(opt);
+        }
+
+        elRoadSelect.value = state.road;
+        elRoadSelect.disabled = false;
+        elRoadFilterInput.disabled = items.length === 0;
+
+        if (items.length === 0) {
+          elRoadCountHint.textContent = "目前條件無路段樣本";
+        } else if (q) {
+          elRoadCountHint.textContent = "符合 " + formatInt(filtered.length) + "／" + formatInt(items.length) + " 條路段";
+        } else {
+          elRoadCountHint.textContent = "共 " + formatInt(items.length) + " 條有樣本路段";
+        }
+      }
+
+      // 5. 判斷邏輯
+      function classifyPosition(value, p25, p75) {
+        if (value < p25) {
+          return {
+            key: "low",
+            className: "is-low",
+            title: "偏低",
+            desc: "低於中間區間的下緣（第 25 百分位）。這只是和近期登錄租金比位置，不是這間房子該付或該收多少。"
+          };
+        }
+        if (value <= p75) {
+          return {
+            key: "fair",
+            className: "is-fair",
+            title: "合理",
+            desc: "落在中間區間（第 25 到第 75 百分位，含兩端）。這只是和近期登錄租金比位置，不是這間房子該付或該收多少。"
+          };
+        }
+        return {
+          key: "high",
+          className: "is-high",
+          title: "偏高",
+          desc: "高於中間區間的上緣（第 75 百分位）。這只是和近期登錄租金比位置，不是這間房子該付或該收多少。"
+        };
+      }
+
+      function createVerdictRow(label, valueText) {
+        var row = document.createElement("div");
+        row.className = "verdict-row";
+
+        var lbl = document.createElement("span");
+        lbl.className = "verdict-row-label";
+        lbl.textContent = label;
+
+        var val = document.createElement("span");
+        val.className = "verdict-row-val";
+        val.textContent = valueText;
+
+        row.appendChild(lbl);
+        row.appendChild(val);
+        return row;
+      }
+
+      function createVerdictBox(categoryLabel, verdict, rows) {
+        var box = document.createElement("div");
+        box.className = "verdict-box " + verdict.className;
+
+        var header = document.createElement("div");
+        header.className = "verdict-header";
+
+        var cat = document.createElement("span");
+        cat.className = "verdict-category";
+        cat.textContent = categoryLabel;
+
+        var title = document.createElement("span");
+        title.className = "verdict-title";
+        title.textContent = verdict.title;
+
+        header.appendChild(cat);
+        header.appendChild(title);
+
+        var desc = document.createElement("p");
+        desc.className = "verdict-desc";
+        desc.textContent = verdict.desc;
+
+        var list = document.createElement("div");
+        list.className = "verdict-rows";
+        for (var i = 0; i < rows.length; i++) {
+          list.appendChild(createVerdictRow(rows[i].label, rows[i].value));
+        }
+
+        box.appendChild(header);
+        box.appendChild(desc);
+        box.appendChild(list);
+        return box;
+      }
+
+      // 6. 執行比較並渲染結果
+      function evaluateAndRender(scrollToResult) {
+        var validation = updateButtonAndValidation(true);
+        if (!validation.ready) {
+          return;
+        }
+
+        var universeKey = getUniverseKey();
+        var thresholds = getThresholds();
+        var distBucket = state.data.stats &&
+          state.data.stats[universeKey] &&
+          state.data.stats[universeKey][state.district];
+
+        var districtStat = (distBucket && distBucket.district)
+          ? (distBucket.district[state.rentalType] || null)
+          : null;
+
+        var activeStat = districtStat;
+        var targetLabel = state.district;
+        var fallbackMessage = "";
+
+        if (state.road) {
+          var roadStat = (distBucket && distBucket.roads && distBucket.roads[state.road])
+            ? (distBucket.roads[state.road][state.rentalType] || null)
+            : null;
+          var roadN = (roadStat && typeof roadStat.n === "number") ? roadStat.n : 0;
+
+          if (roadN >= thresholds.showPrice) {
+            activeStat = roadStat;
+            targetLabel = state.district + "・" + state.road;
+          } else {
+            activeStat = districtStat;
+            targetLabel = state.district;
+            if (roadN > 0) {
+              fallbackMessage = "這個路段的樣本是 " + formatInt(roadN) + " 筆，未滿 " + thresholds.showPrice + " 筆，改用" + state.district + "的統計來比較。";
+            } else {
+              fallbackMessage = "這個路段在目前條件下沒有樣本，改用" + state.district + "的統計來比較。";
+            }
+          }
+        }
+
+        // 結果標題與條件標記
+        elResultHeading.textContent = targetLabel;
+        elResultMetaTags.textContent = "";
+
+        var tagUniverse = document.createElement("span");
+        tagUniverse.className = "meta-tag" + (state.excludeSocial ? " is-accent" : "");
+        tagUniverse.textContent = state.excludeSocial ? "已排除社宅" : "全部（含社宅）";
+        elResultMetaTags.appendChild(tagUniverse);
+
+        var tagType = document.createElement("span");
+        tagType.className = "meta-tag";
+        tagType.textContent = getRentalTypeLabel(state.rentalType);
+        elResultMetaTags.appendChild(tagType);
+
+        var wStart = state.data.window_start || "";
+        var wEnd = state.data.window_end || "";
+        elWindowLine.textContent = "近 12 個月已登錄租賃（訂約 " + wStart + "～" + wEnd + "）";
+
+        if (fallbackMessage) {
+          elFallbackNotice.textContent = fallbackMessage;
+          elFallbackNotice.classList.remove("hidden");
+        } else {
+          elFallbackNotice.textContent = "";
+          elFallbackNotice.classList.add("hidden");
+        }
+
+        // 結果內容（對實際比較層套用第 2.7 節樣本門檻）
+        elResultBody.textContent = "";
+        var n = (activeStat && typeof activeStat.n === "number") ? activeStat.n : 0;
+
+        if (n === 0) {
+          var emptyBox = document.createElement("div");
+          emptyBox.className = "notice-box";
+          emptyBox.textContent = "這個條件沒有樣本";
+          elResultBody.appendChild(emptyBox);
+        } else {
+          var sampleRow = document.createElement("div");
+          sampleRow.className = "sample-row";
+
+          var sampleCount = document.createElement("div");
+          sampleCount.className = "sample-count";
+          sampleCount.textContent = "樣本 " + formatInt(n) + " 筆";
+          sampleRow.appendChild(sampleCount);
+
+          if (n >= thresholds.flagSmall && n < thresholds.showPrice) {
+            var smallBadge = document.createElement("div");
+            smallBadge.className = "small-sample-badge";
+            smallBadge.textContent = "樣本少，不宜當穩定行情";
+            sampleRow.appendChild(smallBadge);
+          }
+
+          elResultBody.appendChild(sampleRow);
+
+          if (n < thresholds.flagSmall) {
+            var tinyBox = document.createElement("div");
+            tinyBox.className = "notice-box";
+            tinyBox.style.marginTop = "12px";
+            tinyBox.textContent = "樣本不足";
+            elResultBody.appendChild(tinyBox);
+          } else {
+            var stack = document.createElement("div");
+            stack.className = "verdicts-stack";
+            stack.style.marginTop = "14px";
+
+            var monthVerdict = null;
+            var hasMonthStats = activeStat &&
+              isFiniteNum(activeStat.month_p25) &&
+              isFiniteNum(activeStat.month_p50) &&
+              isFiniteNum(activeStat.month_p75);
+
+            if (hasMonthStats) {
+              monthVerdict = classifyPosition(validation.monthRent, activeStat.month_p25, activeStat.month_p75);
+              stack.appendChild(createVerdictBox("月租", monthVerdict, [
+                { label: "你的月租", value: formatInt(validation.monthRent) + " 元／月" },
+                { label: "中位數", value: formatInt(activeStat.month_p50) + " 元／月" },
+                { label: "25%–75%", value: formatInt(activeStat.month_p25) + "–" + formatInt(activeStat.month_p75) + " 元／月" }
+              ]));
+            }
+
+            var pingVerdict = null;
+            if (validation.ping !== null) {
+              var hasPingStats = activeStat &&
+                isFiniteNum(activeStat.ping_p25) &&
+                isFiniteNum(activeStat.ping_p50) &&
+                isFiniteNum(activeStat.ping_p75);
+
+              if (hasPingStats) {
+                var userPingRent = validation.monthRent / validation.ping;
+                pingVerdict = classifyPosition(userPingRent, activeStat.ping_p25, activeStat.ping_p75);
+                stack.appendChild(createVerdictBox("每坪月租", pingVerdict, [
+                  { label: "你的每坪月租", value: formatPing(userPingRent) + " 元／坪" },
+                  { label: "中位數", value: formatPing(activeStat.ping_p50) + " 元／坪" },
+                  { label: "25%–75%", value: formatPing(activeStat.ping_p25) + "–" + formatPing(activeStat.ping_p75) + " 元／坪" }
+                ]));
+              } else {
+                var noPingBox = document.createElement("div");
+                noPingBox.className = "verdict-box";
+
+                var noPingCat = document.createElement("div");
+                noPingCat.className = "verdict-category";
+                noPingCat.textContent = "每坪月租";
+
+                var noPingMsg = document.createElement("p");
+                noPingMsg.className = "verdict-desc";
+                noPingMsg.textContent = "這個條件沒有可用的每坪租金統計。";
+
+                noPingBox.appendChild(noPingCat);
+                noPingBox.appendChild(noPingMsg);
+                stack.appendChild(noPingBox);
+              }
+            }
+
+            if (monthVerdict && pingVerdict && monthVerdict.key !== pingVerdict.key) {
+              var divNote = document.createElement("div");
+              divNote.className = "divergence-note";
+              divNote.textContent = "月租與每坪租金落在不同位置。總額接近中間區間，不代表每坪也是；面積與比較樣本都會造成差異。";
+              stack.appendChild(divNote);
+            }
+
+            elResultBody.appendChild(stack);
+          }
+        }
+
+        state.hasResult = true;
+        elResultCard.classList.remove("hidden");
+
+        if (scrollToResult) {
+          elResultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function refreshIfResultVisible() {
+        var check = updateButtonAndValidation(false);
+        if (state.hasResult) {
+          if (check.ready) {
+            evaluateAndRender(false);
+          } else {
+            elResultCard.classList.add("hidden");
+            state.hasResult = false;
+          }
+        }
+      }
+
+      // 7. 綁定事件
+      elExcludeSocial.addEventListener("change", function () {
+        state.excludeSocial = Boolean(elExcludeSocial.checked);
+        updateSocialUI();
+        populateRoadSelect();
+        refreshIfResultVisible();
+      });
+
+      elDistrictSelect.addEventListener("change", function () {
+        state.district = elDistrictSelect.value;
+        state.road = "";
+        state.roadFilter = "";
+        elRoadFilterInput.value = "";
+        elRoadFilterClear.classList.remove("visible");
+        populateRoadSelect();
+        refreshIfResultVisible();
+      });
+
+      elRentalTypeSelect.addEventListener("change", function () {
+        state.rentalType = elRentalTypeSelect.value;
+        populateRoadSelect();
+        refreshIfResultVisible();
+      });
+
+      elRoadSelect.addEventListener("change", function () {
+        state.road = elRoadSelect.value;
+        refreshIfResultVisible();
+      });
+
+      elRoadFilterInput.addEventListener("input", function () {
+        state.roadFilter = elRoadFilterInput.value;
+        if (state.roadFilter.length > 0) {
+          elRoadFilterClear.classList.add("visible");
+        } else {
+          elRoadFilterClear.classList.remove("visible");
+        }
+        populateRoadSelect();
+      });
+
+      elRoadFilterClear.addEventListener("click", function () {
+        state.roadFilter = "";
+        elRoadFilterInput.value = "";
+        elRoadFilterClear.classList.remove("visible");
+        elRoadFilterInput.focus();
+        populateRoadSelect();
+      });
+
+      elMonthRentInput.addEventListener("input", function () {
+        refreshIfResultVisible();
+      });
+
+      elPingInput.addEventListener("input", function () {
+        refreshIfResultVisible();
+      });
+
+      elForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        evaluateAndRender(true);
+      });
+
+      // 8. 載入資料檔
+      function initControlsFromData(data) {
+        // 行政區：預設提示項 + 資料檔的八個行政區
+        elDistrictSelect.textContent = "";
+        var optPrompt = document.createElement("option");
+        optPrompt.value = "";
+        optPrompt.textContent = "請選一個行政區";
+        optPrompt.disabled = true;
+        optPrompt.selected = true;
+        elDistrictSelect.appendChild(optPrompt);
+
+        var districts = Array.isArray(data.districts) ? data.districts : [];
+        for (var i = 0; i < districts.length; i++) {
+          var optD = document.createElement("option");
+          optD.value = districts[i];
+          optD.textContent = districts[i];
+          elDistrictSelect.appendChild(optD);
+        }
+        elDistrictSelect.value = "";
+        elDistrictSelect.disabled = false;
+
+        // 出租型態：來自 data.rental_types
+        elRentalTypeSelect.textContent = "";
+        var types = Array.isArray(data.rental_types) ? data.rental_types : [];
+        for (var j = 0; j < types.length; j++) {
+          var optT = document.createElement("option");
+          optT.value = types[j].id;
+          optT.textContent = types[j].label;
+          elRentalTypeSelect.appendChild(optT);
+        }
+        elRentalTypeSelect.value = "all";
+        elRentalTypeSelect.disabled = false;
+
+        // 頁尾查證日期
+        var checkedDate = formatSlashDate(data.checked_at) || formatSlashDate(data.generated_at);
+        if (checkedDate && elFooterCheckedLine) {
+          elFooterCheckedLine.textContent = "查證日期：" + checkedDate;
+        }
+
+        populateRoadSelect();
+        updateButtonAndValidation(false);
+      }
+
+      function showLoadError() {
+        elStatusCard.textContent = "資料暫時無法載入。請稍後再試，或改用電腦開啟本頁。";
+        elStatusCard.classList.add("is-error");
+        elStatusCard.classList.remove("hidden");
+        elCheckBtn.disabled = true;
+      }
+
+      updateSocialUI();
+
+      fetch("../data/rent-12m.json")
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !data.stats || !data.stats.all || !data.stats.ex_social) {
+            throw new Error("Invalid data structure");
+          }
+          state.data = data;
+          initControlsFromData(data);
+          elStatusCard.classList.add("hidden");
+        })
+        .catch(function () {
+          showLoadError();
+        });
+    })();
+  </script>
+
+  <script src="../assets/theme.js"></script>
+  <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
