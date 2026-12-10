@@ -1273,7 +1273,7 @@
       if (Number.isFinite(loan) && loan < 0) loan = NaN;
 
       var contractRent;
-      if (rentTotal !== null && rentTotal !== 0) contractRent = rentTotal;
+      if (rentTotal !== null) contractRent = rentTotal;
       else if (rentPerRoom !== null && rooms !== null) contractRent = rentPerRoom * rooms;
       else contractRent = NaN;
 
@@ -1457,7 +1457,7 @@
         years: input.years !== DEFAULTS.years,
         rooms: input.rooms !== DEFAULTS.rooms,
         rentPerRoom: input.rentPerRoom !== DEFAULTS.rentPerRoom,
-        rentTotal: input.rentTotal !== null && input.rentTotal !== 0,
+        rentTotal: input.rentTotal !== null,
         vacancy: input.vacancy !== DEFAULTS.vacancy,
         maintenance: input.maintenance !== DEFAULTS.maintenance,
         mgmt: input.mgmt !== DEFAULTS.mgmt,
