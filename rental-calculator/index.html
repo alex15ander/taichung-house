@@ -803,7 +803,6 @@
                 <span>貸款金額</span>
                 <span class="num" data-out="loan">9,870,000.00 元</span>
               </div>
-              <p class="warn-note" id="ltv-warn" hidden></p>
               <div class="fields two">
                 <div class="field">
                   <div class="field-label">
@@ -826,7 +825,7 @@
                   </div>
                 </div>
               </div>
-              <p class="hint">以每月繳款、本息平均攤還計算（每年 12 期）。第 2 戶房貸自 2026 年 9 月 18 日起法定上限為七成且不得有寬限期，第 3 戶以上為三成，詳見<a href="https://www.cbc.gov.tw/tw/cp-459-192872-a2d83-1.html" target="_blank" rel="noopener noreferrer">央行公告</a>。</p>
+              <p class="hint">以每月繳款、本息平均攤還計算（每年 12 期）。貸款成數為試算假設，不代表銀行核貸。<a href="https://www.cbc.gov.tw/tw/cp-459-197361-20031-1.html" target="_blank" rel="noopener noreferrer">央行公告</a>。</p>
             </div>
           </section>
 
@@ -1118,7 +1117,7 @@
           <li>房屋稅要先確認使用情形，並在期限前完成申報，才可能適用出租優惠稅率；「有出租」不會自動降稅。臺中市稅率表見<a href="https://www.tax.taichung.gov.tw/4499/4592/4626/4634/4635/6094/normalPost" target="_blank" rel="noopener noreferrer">地方稅務局房屋稅稅率</a>。</li>
           <li>一般自行出租、未能列舉費用時，114 年度財政部費用標準為 43%。原文：<a href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL011699" target="_blank" rel="noopener noreferrer">台財稅字第 11404657630 號令</a>。委託合法代管或包租且租期一年以上，可能適用<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=17&amp;pcode=D0060125" target="_blank" rel="noopener noreferrer">租賃住宅市場發展及管理條例第 17 條</a>的減徵，不要與 43% 混用。</li>
           <li>公益出租或加入社會住宅包租代管，另有每屋每月租金收入 15,000 元免納綜合所得稅等規定。社宅包租代管須以一門牌為一戶出租、不得分租，隔套原則上進不了計畫。見<a href="https://thd.taichung.gov.tw/981499/981508/981529/3891515" target="_blank" rel="noopener noreferrer">臺中市社會住宅包租代管第 5 期</a>與<a href="https://www.moi.gov.tw/News_Content.aspx?n=4&amp;s=338118" target="_blank" rel="noopener noreferrer">內政部說明</a>。</li>
-          <li>央行自 2026 年 9 月 18 日起，已有一戶房貸者（第 2 戶）貸款額度最高七成且不得有寬限期；第 3 戶以上最高三成。這是法定上限，不是核貸承諾。原文：<a href="https://www.cbc.gov.tw/tw/cp-459-192872-a2d83-1.html" target="_blank" rel="noopener noreferrer">央行電子公布欄</a>。</li>
+          <li>自 2026 年 12 月 18 日起，自然人一般第 2 戶購屋貸款取消央行成數上限，仍無寬限期；第 3 戶以上及高價住宅購屋貸款上限為四成，亦無寬限期。實際條件以銀行審核為準。符合實質自住換屋者，可另洽銀行了解協處。<a href="https://www.cbc.gov.tw/tw/cp-459-197361-20031-1.html" target="_blank" rel="noopener noreferrer">央行公告</a>。</li>
         </ul>
       </div>
     </section>
@@ -1581,15 +1580,6 @@
         setOut("contractRent", fmtMoney(result.contractRent));
       } else {
         setOut("contractRent", "—");
-      }
-
-      var ltvWarn = document.getElementById("ltv-warn");
-      if (result.ok && result.ltv > 0.7 + 1e-9) {
-        ltvWarn.hidden = false;
-        ltvWarn.innerHTML = "目前貸款成數超過 70%。央行自 2026 年 9 月 18 日起，已有一戶房貸者（第 2 戶）法定上限為七成且不得有寬限期；第 3 戶以上為三成。這是法定上限，不是核貸承諾。詳見<a href=\"https://www.cbc.gov.tw/tw/cp-459-192872-a2d83-1.html\" target=\"_blank\" rel=\"noopener noreferrer\">央行公告</a>。";
-      } else {
-        ltvWarn.hidden = true;
-        ltvWarn.textContent = "";
       }
 
       if (!result.ok) {
