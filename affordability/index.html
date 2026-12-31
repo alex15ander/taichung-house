@@ -1420,7 +1420,7 @@
             </div>
             <div class="form-group flex-1 is-hidden" id="compQaSingleRateWrap">
               <label for="compQaSingleRate" class="form-label">新青安單一利率（％）</label>
-              <input type="number" id="compQaSingleRate" class="form-input" value="2.275" min="0.001" step="any">
+              <input type="number" id="compQaSingleRate" class="form-input" value="2.400" min="0.001" step="any">
             </div>
           </div>
         </div>
@@ -1497,14 +1497,14 @@
         試算不等於核貸，實際成數、利率、年限與能不能貸到，都以銀行審核為準；本頁也不是估價或投資建議，個案情形請洽專業人士。
       </div>
       <div class="footer-sources">
-        <p class="source-title">資料來源（查證日期：2026/11/30）：</p>
+        <p class="source-title">資料來源（其他項目：2026/11/30；新青安利率：2026/12/23 公告）：</p>
         <ul class="source-list">
           <li>契稅：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340105" target="_blank" rel="noopener noreferrer">契稅條例</a>第 3 條、第 13 條（買賣契稅為契價 6％；契價以評定標準價格為準）。</li>
           <li>印花稅：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340091" target="_blank" rel="noopener noreferrer">印花稅法</a>第 7 條（典賣、讓售及分割不動產契據，按金額千分之一）。</li>
           <li>登記規費：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060001" target="_blank" rel="noopener noreferrer">土地法</a>第 76 條（權利變更登記按申報地價或權利價值千分之一）；書狀費依「<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060122" target="_blank" rel="noopener noreferrer">土地或建築改良物權利書狀及申請應用地籍資料規費收費標準</a>」每張 80 元。</li>
           <li>仲介報酬上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060066" target="_blank" rel="noopener noreferrer">不動產經紀業管理條例</a>第 19 條；報酬總額合計不得超過實際成交價金 6％（此為上限，不是固定費率）。</li>
           <li>一般房貸預設利率：<a href="https://www.cbc.gov.tw/tw/cp-302-194209-e9729-1.html" target="_blank" rel="noopener noreferrer">中央銀行</a>「115 年 10 月五大銀行新承做放款平均利率」附表，購屋貸款利率 2.312％（115 年 11 月 20 日公布；115 年 11 月數字預定 115 年 12 月 22 日發布）。</li>
-          <li>新青安：財政部國庫署「<a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer">公股銀行辦理青年安心成家購屋優惠貸款原則</a>」及附表三（115 年 8 月 1 日起撥貸案件）與「<a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer">問答集</a>」。查證日仍受理申請，申請日至 118 年 7 月 31 日，撥款日至遲不得逾 118 年 10 月 31 日。</li>
+          <li>新青安：財政部國庫署「<a href="https://www.nta.gov.tw/singlehtml/108" target="_blank" rel="noopener noreferrer">公股銀行辦理青年安心成家購屋優惠貸款原則</a>」及附表三（115 年 8 月 1 日起撥貸案件）與「<a href="https://www.nta.gov.tw/singlehtml/109" target="_blank" rel="noopener noreferrer">問答集</a>」。查證日仍受理申請，申請日至 118 年 7 月 31 日，撥款日至遲不得逾 118 年 10 月 31 日。新青安分段利率採 <a href="https://www.nta.gov.tw/singlehtml/238?cntId=3549af88fd484a34a20600895e2d04b9" target="_blank" rel="noopener noreferrer">國庫署 115 年 12 月 23 日升息公告</a>；一段式機動、假設未來基準利率不再變動，實際仍依撥貸日與銀行契約。</li>
         </ul>
       </div>
       <div class="footer-brand">
@@ -1527,19 +1527,31 @@
         return Number(n).toLocaleString('zh-TW');
       }
 
-      // 新青安附表三分段利率 (115年8月1日起新申貸、一段式機動)
+      // 國庫署 115/12/23 起新青安 3.0 一段式機動利率，假設基準利率不再變動。
+      // 同一份分段表供反推、比較計算及畫面文字共用。
+      var qingAnBands = [
+        { start: 1, end: 3, rate: 0.019 },
+        { start: 4, end: 4, rate: 0.02025 },
+        { start: 5, end: 5, rate: 0.0215 },
+        { start: 6, end: 6, rate: 0.02275 },
+        { start: 7, end: Infinity, rate: 0.024 }
+      ];
       function getQingAnRate(monthIdx, yearIdx) {
-        if (yearIdx <= 3) {
-          return 0.01775;
-        } else if (yearIdx === 4) {
-          return 0.019;
-        } else if (yearIdx === 5) {
-          return 0.02025;
-        } else if (yearIdx === 6) {
-          return 0.0215;
-        } else {
-          return 0.02275;
-        }
+        return qingAnBands.find(function(b) { return yearIdx >= b.start && yearIdx <= b.end; }).rate;
+      }
+      function qingAnRateLabel(rate) {
+        return (rate * 100).toFixed(3) + '％';
+      }
+      function qingAnPeriodLabel(start, end) {
+        return start === end ? '第 ' + start + ' 年' : '第 ' + start + '–' + end + ' 年';
+      }
+      function qingAnPaymentLines(payments, startYear, endYear, isLinear) {
+        return qingAnBands.map(function(b) {
+          var start = Math.max(b.start, startYear), end = Math.min(b.end, endYear);
+          if (start > end) return '';
+          return '<p>' + qingAnPeriodLabel(start, end) + '：' + formatNum(payments[(start - 1) * 12]) +
+            ' 元／月（青安年利率 ' + qingAnRateLabel(b.rate) + (isLinear ? '；本金攤還時為該段首期' : '') + '）</p>';
+        }).join('');
       }
 
       // 貸款模擬計算函數
@@ -2528,11 +2540,16 @@ function uxNotice(ids, msg) {
 
         // 新青安參數
         var qaYears = parseInt(compQaYears.value, 10) || 40;
-        var qaGrace = parseInt(compQaGrace.value, 10) || 5;
+        var qaGrace = Number(compQaGrace.value);
+        if (compQaGrace.value.trim() === '' || !Number.isInteger(qaGrace) || qaGrace < 0 || qaGrace > 5 || qaGrace >= qaYears) {
+          uxNotice(["uxCompare"], "新青安寬限期須為 0–5 年整數，且小於貸款年限；下方仍為上次有效試算。");
+          return;
+        }
+        uxNotice(["uxCompare"], "");
         var qaQuotaWan = parseFloat(compQaQuotaId.value) || 1000;
         var qaQuotaNtd = qaQuotaWan * 10000;
         var qaUseSingle = compQaUseSingleRate.checked;
-        var qaSingleRatePct = parseFloat(compQaSingleRate.value) || 2.275;
+        var qaSingleRatePct = parseFloat(compQaSingleRate.value) || 2.400;
         var qaSingleRate = qaSingleRatePct / 100.0;
 
         // 警語判斷
@@ -2595,7 +2612,9 @@ function uxNotice(ids, msg) {
         if (qaUseSingle) {
           compTdQaRate.textContent = qaSingleRatePct.toFixed(3) + '％（單一利率）';
         } else {
-          compTdQaRate.innerHTML = '第 1–3 年：1.775％<br>第 4 年：1.9％<br>第 5 年：2.025％<br>第 6 年：2.15％<br>第 7 年起：2.275％';
+          compTdQaRate.innerHTML = qingAnBands.filter(function(b) { return b.start <= qaYears; }).map(function(b) {
+            return qingAnPeriodLabel(b.start, Math.min(b.end, qaYears)) + '：' + qingAnRateLabel(b.rate);
+          }).join('<br>') + '<br><small>115/12/23 起；假設基準利率不再變動，僅適用青安額度內。</small>';
         }
 
         if (isQaOver2000Wan) {
@@ -2620,56 +2639,19 @@ function uxNotice(ids, msg) {
         var qaPmts = qaSim.monthlyPayments;
         var qaGraceM = qaGrace * 12;
 
-        // 寬限期內月付
+        // 顯示實際寬限期與後續利率階段，不把 1 年顯示成 1–3 年。
         if (qaGrace === 0) {
           compTdQaGracePmt.textContent = '—';
+        } else if (qaUseSingle) {
+          compTdQaGracePmt.textContent = formatNum(qaPmts[0]) + ' 元／月';
         } else {
-          if (qaUseSingle) {
-            compTdQaGracePmt.textContent = formatNum(qaPmts[0]) + ' 元／月';
-          } else {
-            // 按照各年期列出
-            var linesGrace = [];
-            if (qaGrace >= 1) {
-              linesGrace.push('<p>第 1–3 年：' + formatNum(qaPmts[0]) + ' 元／月（年利率 1.775％）</p>');
-            }
-            if (qaGrace >= 4) {
-              linesGrace.push('<p>第 4 年：' + formatNum(qaPmts[36]) + ' 元／月（年利率 1.9％）</p>');
-            }
-            if (qaGrace >= 5) {
-              linesGrace.push('<p>第 5 年：' + formatNum(qaPmts[48]) + ' 元／月（年利率 2.025％）</p>');
-            }
-            compTdQaGracePmt.innerHTML = linesGrace.join('');
-          }
+          compTdQaGracePmt.innerHTML = qingAnPaymentLines(qaPmts, 1, qaGrace, false);
         }
 
-        // 寬限期後月付
         if (qaUseSingle) {
-          var pmtVal = qaPmts[qaGraceM];
-          compTdQaPostGracePmt.textContent = formatNum(pmtVal) + ' 元／月' + (isLinear ? '（首期，逐月遞減）' : '');
+          compTdQaPostGracePmt.textContent = formatNum(qaPmts[qaGraceM]) + ' 元／月' + (isLinear ? '（首期，逐月遞減）' : '');
         } else {
-          var postLines = [];
-          if (qaGrace === 5) {
-            // 第 6 年為寬限期後第一年
-            postLines.push('<p>第 6 年：' + formatNum(qaPmts[60]) + ' 元／月（年利率 2.15％）<br><span style="font-size:12px; color:var(--color-ink);">（寬限期結束，月付提高）</span></p>');
-            if (qaYears > 6) {
-              postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月（年利率 2.275％）</p>');
-            }
-          } else if (qaGrace === 0) {
-            postLines.push('<p>第 1–3 年：' + formatNum(qaPmts[0]) + ' 元／月（年利率 1.775％）</p>');
-            if (qaYears >= 4) postLines.push('<p>第 4 年：' + formatNum(qaPmts[36]) + ' 元／月（年利率 1.9％）</p>');
-            if (qaYears >= 5) postLines.push('<p>第 5 年：' + formatNum(qaPmts[48]) + ' 元／月（年利率 2.025％）</p>');
-            if (qaYears >= 6) postLines.push('<p>第 6 年：' + formatNum(qaPmts[60]) + ' 元／月（年利率 2.15％）</p>');
-            if (qaYears >= 7) postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月（年利率 2.275％）</p>');
-          } else {
-            // 任意自訂寬限期
-            var firstPostM = qaGraceM;
-            var firstPostYear = Math.floor(firstPostM / 12) + 1;
-            postLines.push('<p>第 ' + firstPostYear + ' 年：' + formatNum(qaPmts[firstPostM]) + ' 元／月 <span style="font-size:12px; color:var(--color-ink);">（寬限期結束，月付提高）</span></p>');
-            if (qaYears >= 7 && firstPostYear < 7) {
-              postLines.push('<p>第 7 年起：' + formatNum(qaPmts[72]) + ' 元／月</p>');
-            }
-          }
-          compTdQaPostGracePmt.innerHTML = postLines.join('');
+          compTdQaPostGracePmt.innerHTML = qingAnPaymentLines(qaPmts, qaGrace + 1, qaYears, isLinear);
         }
 
         // 月付增加
