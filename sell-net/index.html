@@ -596,8 +596,10 @@
       padding-top: 12px;
     }
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-sell-net">
   <div class="page-container">
     <!-- 2. 頁首 -->
     <header class="site-header">
@@ -614,11 +616,15 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#sell">電子名片 / 賣房</a><span aria-hidden="true">›</span><span aria-current="page">賣掉實拿多少</span></nav>
       <div class="header-hero">
         <h1 class="page-title">賣掉實拿多少</h1>
         <p class="page-subtitle">先算賣掉後大概能拿走多少現金。試算不是申報結果。</p>
       </div>
     </header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
     <!-- 3. 使用說明 -->
     <section class="card instructions-card" aria-label="使用說明">
@@ -889,11 +895,11 @@
       </section>
 
       <!-- 試算按鈕 -->
-      <button type="submit" class="btn-calc" id="btnSubmit">開始試算</button>
+      <p id="uxSellInput" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p><button type="submit" class="btn-calc" id="btnSubmit">開始試算</button>
     </form>
 
     <!-- 6. 結果區 -->
-    <section class="card results-card" id="resultsCard" aria-label="試算結果">
+    <section class="card results-card" id="resultsCard" aria-label="試算結果"><p id="uxSellResult" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
       <div class="net-hero">
         <div class="net-hero-label">成交後預估實拿現金</div>
         <div class="net-hero-val" id="netCashVal">0 元</div>
@@ -1195,6 +1201,20 @@
       return test;
     }
 
+function uxNotice(ids, msg) {
+      ids.forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.hidden=!msg;}});
+    }
+
+    function uxSellWarn(invalid) {
+      var hasResult=document.getElementById("resultsCard").classList.contains("visible");
+      var text=invalid ? (hasResult?"輸入無效，以下為上次有效試算；請修正後重算。":"輸入無效，請修正後重新試算。") :
+        (hasResult?"條件已變更，以下為上次有效試算；請重新試算。":"");
+      uxNotice(["uxSellInput","uxSellResult"],text);
+    }
+    var uxSellForm=document.getElementById("sellForm");
+    ["input","change"].forEach(function(event){uxSellForm.addEventListener(event,function(){uxSellWarn(false);});});
+    uxSellForm.addEventListener("invalid",function(){uxSellWarn(true);},true);
+
     function calculateNet() {
       // 1. 取得輸入值並換算為元
       var dealPriceWan = parseFloat(document.getElementById("dealPrice").value);
@@ -1202,10 +1222,12 @@
 
       if (!dealPriceWan || dealPriceWan <= 0) {
         document.getElementById("dealPrice").focus();
+        uxSellWarn(true);
         return;
       }
       if (!buyPriceWan || buyPriceWan <= 0) {
         document.getElementById("buyPrice").focus();
+        uxSellWarn(true);
         return;
       }
 
@@ -1256,10 +1278,12 @@
         var tDateStr = document.getElementById("transferDate").value;
         if (!aDateStr) {
           document.getElementById("acquireDate").focus();
+          uxSellWarn(true);
           return;
         }
         if (!tDateStr) {
           document.getElementById("transferDate").focus();
+          uxSellWarn(true);
           return;
         }
 
@@ -1269,6 +1293,7 @@
         if (dTransfer < dAcquire) {
           alert("預計交易日不可早於取得日！");
           document.getElementById("transferDate").focus();
+          uxSellWarn(true);
           return;
         }
 
@@ -1301,6 +1326,7 @@
         var yInput = parseFloat(document.getElementById("holdingYearsInput").value);
         if (isNaN(yInput) || yInput <= 0) {
           document.getElementById("holdingYearsInput").focus();
+          uxSellWarn(true);
           return;
         }
         holdingYears = yInput;
@@ -1609,6 +1635,7 @@
       document.getElementById("formulaLandTaxBox").innerText = landTaxFormulaText;
 
       // 平滑捲動至結果
+      uxNotice(["uxSellInput","uxSellResult"],"");
       resultsCard.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   </script>

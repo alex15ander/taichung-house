@@ -807,8 +807,10 @@
       font-weight: normal;
     }
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-affordability">
   <div class="page-container">
     <!-- 2. 頁首 -->
     <header class="site-header">
@@ -825,11 +827,15 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#buy">電子名片 / 買房</a><span aria-hidden="true">›</span><span aria-current="page">我買得起多少</span></nav>
       <div class="header-hero">
         <h1 class="page-title">我買得起多少</h1>
         <p class="page-subtitle">用頭期款、月付和官方費率，先算你大概買得起多少。</p>
       </div>
     </header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
     <!-- 3. 使用說明 -->
     <section class="card instructions-card" aria-label="使用說明">
@@ -1046,11 +1052,11 @@
         </div>
       </details>
 
-      <button type="button" id="btnCalcDirect" class="btn-primary">開始試算</button>
+      <p id="uxInputDirect" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p><button type="button" id="btnCalcDirect" class="btn-primary">開始試算</button>
     </section>
 
     <!-- 7. 試算這間房：結果區 -->
-    <section id="resultCardDirect" class="results-card is-hidden" aria-live="polite">
+    <section id="resultCardDirect" class="results-card is-hidden" aria-live="polite"><p id="uxResultDirect" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
       <h2 class="card-title">試算結果</h2>
       
       <div class="loan-headline" id="resDirectLoanHeadline">
@@ -1289,11 +1295,11 @@
         </div>
       </details>
 
-      <button type="button" id="btnCalcReverse" class="btn-primary">算出可負擔總價</button>
+      <p id="uxInputReverse" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p><button type="button" id="btnCalcReverse" class="btn-primary">算出可負擔總價</button>
     </section>
 
     <!-- 9. 反推可負擔總價：結果區 -->
-    <section id="resultCardReverse" class="results-card is-hidden" aria-live="polite">
+    <section id="resultCardReverse" class="results-card is-hidden" aria-live="polite"><p id="uxResultReverse" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
       <h2 class="card-title">反推可負擔結果</h2>
 
       <div class="stat-list">
@@ -1332,7 +1338,7 @@
     </section>
 
     <!-- 8. 方案比較（一般房貸 vs 新青安） -->
-    <section class="card compare-section" aria-label="方案比較">
+    <section class="card compare-section" aria-label="方案比較"><p id="uxCompare" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
       <div>
         <h2 class="card-title">方案比較</h2>
         <p class="card-subtitle" style="margin-top: 4px;">
@@ -2147,6 +2153,25 @@
       feeBrokerAmount.addEventListener('input', checkBrokerLimit);
       feeBrokerPercent.addEventListener('input', checkBrokerLimit);
 
+function uxNotice(ids, msg) {
+      ids.forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.hidden=!msg;}});
+    }
+
+      function uxAffordWarn(mode, invalid) {
+        var result=document.getElementById("resultCard"+mode);
+        var hasResult=result && !result.classList.contains("is-hidden");
+        var text=invalid ? (hasResult?"輸入無效，以下為上次有效試算；請修正後重算。":"輸入無效，請修正後重新試算。") :
+          (hasResult?"條件已變更，以下為上次有效試算；請重新試算。":"");
+        uxNotice(["uxInput"+mode,"uxResult"+mode],text);
+        if(hasResult) uxNotice(["uxCompare"],"上方條件已變更；方案比較仍為先前試算，請重新試算。");
+      }
+      ["Direct","Reverse"].forEach(function(mode){
+        var section=document.getElementById("section"+mode);
+        ["input","change"].forEach(function(event){
+          section.addEventListener(event,function(){uxAffordWarn(mode,false);});
+        });
+      });
+
       // 試算這間房 點擊計算
       btnCalcDirect.addEventListener('click', handleCalcDirect);
 
@@ -2155,6 +2180,7 @@
         var totalPriceWan = parseFloat(directTotalPrice.value);
         if (isNaN(totalPriceWan) || totalPriceWan <= 0) {
           directTotalPrice.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
 
@@ -2164,31 +2190,37 @@
 
         if (isDpPercent && (isNaN(dpPct) || dpPct <= 0 || dpPct >= 100)) {
           directDpPercent.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
         if (!isDpPercent && (isNaN(dpWan) || dpWan <= 0)) {
           directDpAmount.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
 
         var loanYears = parseInt(directLoanYears.value, 10);
         if (isNaN(loanYears) || loanYears <= 0 || loanYears > 40) {
           directLoanYears.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
 
         var interestRate = parseFloat(directInterestRate.value);
         if (isNaN(interestRate) || interestRate <= 0) {
           directInterestRate.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
 
         var graceYears = parseInt(directGraceYears.value, 10);
         if (isNaN(graceYears) || graceYears < 0 || graceYears >= loanYears) {
           directGraceYears.focus();
+          uxAffordWarn("Direct",true);
           return;
         }
 
+        uxNotice(["uxInputDirect","uxResultDirect","uxCompare"],"");
         var totalPriceNtd = totalPriceWan * 10000;
         var downpaymentNtd = isDpPercent ? (totalPriceNtd * (dpPct / 100.0)) : (dpWan * 10000);
         var loanNtd = totalPriceNtd - downpaymentNtd;
@@ -2339,15 +2371,18 @@
         var income = parseFloat(revMonthlyIncome.value);
         if (isNaN(income) || income <= 0) {
           revMonthlyIncome.focus();
+          uxAffordWarn("Reverse",true);
           return;
         }
 
         var dpWan = parseFloat(revDownpayment.value);
         if (isNaN(dpWan) || dpWan <= 0) {
           revDownpayment.focus();
+          uxAffordWarn("Reverse",true);
           return;
         }
 
+        uxNotice(["uxInputReverse","uxResultReverse","uxCompare"],"");
         var dpNtd = dpWan * 10000;
         var affordableMonthlyPmt = roundNtd(income * currentRevRatio);
 

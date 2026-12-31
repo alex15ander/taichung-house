@@ -818,8 +818,10 @@
       }
     }
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-rent-check">
   <div class="page-container">
     <!-- 頁首（導覽，不是 CTA） -->
     <header class="site-header">
@@ -836,11 +838,15 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#tenant">電子名片 / 租客</a><span aria-hidden="true">›</span><span aria-current="page">租金合不合理</span></nav>
       <div class="header-hero">
         <h1 class="page-title">租金合不合理</h1>
         <p class="page-subtitle">用近 12 個月登錄租金，看這筆月租大概落在什麼位置</p>
       </div>
     </header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
     <!-- 閱讀與使用說明（社宅、判斷規則、路段回退、屋況預設顯示，其餘可展開） -->
     <section class="card instructions-card" aria-label="閱讀與使用說明">
@@ -1595,6 +1601,7 @@
 
       function showLoadError() {
         elStatusCard.textContent = "資料暫時無法載入。請稍後再試，或改用電腦開啟本頁。";
+        elStatusCard.classList.remove("is-ready");
         elStatusCard.classList.add("is-error");
         elStatusCard.classList.remove("hidden");
         elCheckBtn.disabled = true;
@@ -1608,12 +1615,14 @@
           return res.json();
         })
         .then(function (data) {
-          if (!data || !data.stats || !data.stats.all || !data.stats.ex_social) {
+          if (!data || !data.stats || !data.stats.all || !data.stats.ex_social || !Object.keys(data.stats.all).length || !Object.keys(data.stats.ex_social).length) {
             throw new Error("Invalid data structure");
           }
           state.data = data;
           initControlsFromData(data);
-          elStatusCard.classList.add("hidden");
+          elStatusCard.classList.remove("hidden");
+          elStatusCard.classList.add("is-ready");
+          elStatusCard.textContent = "租金資料已載入，請留意資料期間。";
         })
         .catch(function () {
           showLoadError();

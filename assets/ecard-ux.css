@@ -1,0 +1,81 @@
+
+/* Shared eCard UX helpers — layered after page styles. */
+html, body { overflow-x: visible; }
+:where(.page-container,.app-container,.ecard-header-wrap,main.wrap,.wrap,footer.site-footer) { min-width:0; }
+body .app-container, body .page-container, body .ecard-header-wrap { max-width:720px; margin-inline:auto; }
+body .wrap, body footer.site-footer { max-width:720px; margin-inline:auto; }
+.site-header .brand-nav-bar { flex-wrap:wrap; gap:6px; }
+.site-header .brand-nav-link { min-height:44px; min-width:0; }
+.site-header .nav-back-pill { min-height:44px; white-space:nowrap; }
+.site-header .theme-toggle {
+  min-height:44px; min-width:44px; width:auto; height:auto;
+  padding:4px 8px; font-size:16px; border-radius:12px; gap:4px;
+}
+.theme-toggle .ecard-mode-label { font-size:13px; font-weight:600; white-space:nowrap; }
+.ecard-path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:var(--color-secondary); font-size:14px; line-height:1.5; }
+.ecard-path a { display:inline-flex; align-items:center; min-height:44px; color:var(--color-accent); text-decoration:underline; text-underline-offset:3px; }
+.ecard-path [aria-current=page] { color:var(--color-ink); font-weight:600; min-width:0; overflow-wrap:anywhere; }
+:where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) { min-width:0; max-width:100%; }
+body button:not([hidden]):not(.chartjs-tooltip button), body select, body input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]), body summary { min-height:44px; }
+body :is(a,button,input,select,textarea,summary,[role=button],[tabindex]):focus-visible { outline:3px solid var(--color-focus); outline-offset:3px; }
+body :is(.filter-btn,.chip-btn,.period-btn,.segmented-btn,.mode-btn,.tab)[aria-selected=true],
+body :is(.filter-btn,.chip-btn,.period-btn,.segmented-btn,.mode-btn,.tab).active,
+body .mode-btn.is-active { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; }
+body .segmented-item label { min-height:44px; }
+body :is(.table-scroll-container,.table-scroll,.tbl-wrap,.ltv-scroll) { max-width:100%; min-width:0; }
+body .ecard-load-status { display:block; margin:0; padding:10px 12px; font-size:14px; line-height:1.5; color:var(--color-ink); background:var(--color-chip); border-radius:10px; }
+body .ecard-load-status[data-state=ok] { color:var(--color-ok); background:var(--color-ok-bg); }
+body .ecard-load-status[data-state=warn] { color:var(--color-warn); background:var(--color-warn-bg); }
+body .ecard-load-status[data-state=error] { color:var(--color-danger); background:var(--color-danger-bg); }
+body .ecard-load-status[data-state=loading]::before { content:"● "; color:var(--color-accent); }
+body .ecard-load-status a { color:inherit; }
+body .status-indicator.status-ready { color:var(--color-ok); }
+body .status-card.is-ready { color:var(--color-ok); background:var(--color-ok-bg); }
+html[data-theme=light] { --color-tertiary:#62666e; }
+@media(max-width:399px) {
+  .site-header .brand-nav-actions { gap:4px; }
+  .site-header .brand-nav-link { gap:5px; font-size:15px; }
+  .site-header .nav-back-pill { padding-inline:8px; font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+@media print {
+  .ecard-path,.theme-toggle,.ecard-load-status { display:none !important; }
+}
+
+/* Centered 720px content: use safe card columns rather than narrowing original desktop layouts. */
+body.ecard-ux-finance-model .hero-top { flex-direction:column; align-items:stretch; }
+body.ecard-ux-finance-model .mode-toggle { min-width:0; max-width:none; width:100%; }
+body.ecard-ux-finance-model .aux-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body.ecard-ux-finance-model .mult-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+body.ecard-ux-finance-model .chart-guide { flex-direction:column; }
+body.ecard-ux-population .charts-container { display:flex; flex-direction:column; }
+body.ecard-ux-rental-calculator .layout { grid-template-columns:minmax(0,1fr); }
+body.ecard-ux-tax-calculator .grid3 { grid-template-columns:minmax(0,1fr); }
+@media(max-width:430px) {
+ body.ecard-ux-finance-model .aux-grid { grid-template-columns:minmax(0,1fr); }
+ body.ecard-ux-finance-model .mult-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Preserve clear-button hit area without covering the input value. */
+body button:not([hidden]) { min-width:44px; }
+body :is(.road-filter-input,.road-search-input) { padding-right:62px; min-height:52px; }
+body :is(.road-filter-clear,.road-search-clear) { width:44px; height:44px; right:4px; }
+html[data-theme=light] body.ecard-ux-finance-model { --purple:#7654B0; }
+body .ecard-load-status[hidden] { display:none !important; }
+/* Preserve desktop's side-by-side calculation/results at the requested 720px width. */
+@media (min-width:880px) {
+  body.ecard-ux-rental-calculator .layout { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:12px; }
+  body.ecard-ux-rental-calculator .layout > * { min-width:0; }
+  body.ecard-ux-rental-calculator .kpi .value { font-size:18px; white-space:normal; overflow-wrap:anywhere; }
+  body.ecard-ux-rental-calculator .sens .card-bd { max-width:100%; }
+}
+
+.ecard-stale-warning {
+  padding:10px 12px; margin:8px 0; color:var(--color-warning-text);
+  background:var(--color-warning-bg); border:1px solid var(--color-warning-border);
+  border-radius:10px; font-size:15px; line-height:1.5; font-weight:600;
+}
+.ecard-stale-warning[hidden] {display:none !important;}

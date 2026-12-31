@@ -614,8 +614,10 @@
     }
 
   </style>
+<link rel="stylesheet" href="assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-market">
 
 <div class="app-container">
 
@@ -634,11 +636,16 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#buy">電子名片 / 買房</a><span aria-hidden="true">›</span><span aria-current="page">全台中實價登錄</span></nav>
       <div class="header-hero">
         <h1 class="page-title">全台中實價登錄</h1>
         <p class="page-subtitle">全台中實價登錄趨勢查詢（成交價格與成交量）</p>
       </div>
-    </header>
+    <p class="ecard-load-status" id="ecardDataStatus" role="status" aria-live="polite" hidden data-state="loading">資料載入中…</p>
+</header>
+<script src="assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
   </div>
   
   <!-- Main Content -->
@@ -1505,9 +1512,11 @@ async function loadFallbackJson() {
 
 // 先畫備援資料（避免等 2 萬列試算表時畫面空白），成功讀到 Sheet 再替換成最新資料
 async function loadData() {
+  ecardDataState("loading","正在讀取行情與最新資料…");
   if (window.TAICHUNG_SUMMARY_DATA) {
     try {
       applyLoadedData(window.TAICHUNG_SUMMARY_DATA, "fallback");
+      ecardDataState("loading","已顯示備援資料，正在檢查最新資料…");
     } catch (e) {
       console.warn("備援資料無法顯示：", e);
     }
@@ -1520,6 +1529,7 @@ async function loadData() {
     if (!text || /^\s*</.test(text)) throw new Error("sheet returned non-CSV");
     const payload = csvToSummary(parseCsv(text));
     applyLoadedData(payload, "sheet");
+    ecardDataState("ok","最新資料已載入，資料期間請見頁尾。");
   } catch (err) {
     console.warn("使用內建備援資料：", err);
     if (!RAW_DATA) {
@@ -1527,10 +1537,12 @@ async function loadData() {
         applyLoadedData(await loadFallbackJson(), "fallback");
       } catch (err2) {
         console.error("無法載入行情資料：", err2);
+        ecardDataState("error","資料暫時無法載入，請重新整理後再試。");
       }
     } else if (!document.documentElement.dataset.source) {
       document.documentElement.dataset.source = "fallback";
     }
+    if (RAW_DATA) ecardDataState("warn","正在顯示備援資料，未能確認線上最新版本，請留意頁尾統計期間。");
   }
 }
 

@@ -2,6 +2,11 @@
   var key = "ecard-theme";
   var btn = document.getElementById("themeToggle");
   if (!btn) return;
+  btn.hidden = false;
+  var modeLabel = document.createElement("span");
+  modeLabel.className = "ecard-mode-label";
+  modeLabel.setAttribute("aria-hidden", "true");
+  btn.appendChild(modeLabel);
 
   function currentTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -13,6 +18,7 @@
     if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
     btn.setAttribute("aria-label", theme === "dark" ? "切換淺色模式" : "切換深色模式");
     btn.setAttribute("title", theme === "dark" ? "切換淺色" : "切換深色");
+    modeLabel.textContent = theme === "dark" ? "淺色" : "深色";
     if (persist) {
       try { localStorage.setItem(key, theme); } catch (e) {}
     }

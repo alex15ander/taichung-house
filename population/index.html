@@ -549,8 +549,10 @@
     }
 
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body data-source="fallback">
+<body class="ecard-ux-population" data-source="fallback">
 
 <div class="app-container">
 
@@ -569,11 +571,16 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#buy">電子名片 / 買房</a><span aria-hidden="true">›</span><span aria-current="page">全台／台中人口</span></nav>
       <div class="header-hero">
         <h1 class="page-title">全台／台中人口</h1>
         <p class="page-subtitle">看懂哪一區的人口在增加、年輕人多不多</p>
       </div>
-    </header>
+    <p class="ecard-load-status" id="ecardDataStatus" role="status" aria-live="polite" hidden data-state="loading">資料載入中…</p>
+</header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
   </div>
   
   <div class="empty-banner" id="empty-banner" role="status">資料載入中。若一直沒出現數字，請重新整理頁面。</div>
@@ -816,7 +823,7 @@ function parseCsv(text) {
  * 表頭：年月,縣市,區,性別,年齡組,人數
  */
 function processLongTableRows(rows) {
-  if (!rows || rows.length < 2) return;
+  if (!rows || rows.length < 2) throw new Error("人口資料為空");
   const header = rows[0].map(h => h.trim().replace(/^\ufeff/, ''));
   const colYm = header.indexOf("年月");
   const colCounty = header.indexOf("縣市");
@@ -831,6 +838,7 @@ function processLongTableRows(rows) {
 
   const map = {};
   const periodsSet = new Set();
+  const recordKeys = new Set();
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -839,7 +847,15 @@ function processLongTableRows(rows) {
     const district = r[colDistrict].trim();
     const sex = r[colSex].trim(); // 男 或 女
     const age = r[colAge].trim();
-    const count = parseInt(r[colPop].trim(), 10) || 0;
+    const countText = r[colPop].trim();
+    const count = Number(countText);
+    const key = [ym,county,district,sex,age].join("|");
+    if (!/^\d{2,3}\/(?:0[1-9]|1[0-2])$/.test(ym) || !county || !district ||
+        !["男","女"].includes(sex) || !age || !/^\d+$/.test(countText) ||
+        !Number.isSafeInteger(count) || recordKeys.has(key)) {
+      throw new Error("人口資料含無效或重複列");
+    }
+    recordKeys.add(key);
 
     periodsSet.add(ym);
 
@@ -873,6 +889,10 @@ function processLongTableRows(rows) {
     return (ay * 100 + am) - (by * 100 + bm);
   });
 
+  const latest = map[sortedPeriods[sortedPeriods.length - 1]];
+  if (!latest || !latest["臺中市"]?.["全區"]?.total || !latest["全台"]?.["全區"]?.total) {
+    throw new Error("人口資料缺少全台或台中最新合計");
+  }
   DATASET_MAP = map;
   AVAILABLE_PERIODS = sortedPeriods;
   LATEST_PERIOD = sortedPeriods[sortedPeriods.length - 1];
@@ -1412,17 +1432,21 @@ function renderApp() {
 async function initData() {
   // 1. 優先使用前端 window.POPULATION_SUMMARY_DATA
   const emptyBanner = document.getElementById("empty-banner");
+  let hasValidData = false;
+  ecardDataState("loading","正在讀取人口資料…");
   if (window.POPULATION_SUMMARY_DATA) {
     try {
       const rawText = window.POPULATION_SUMMARY_DATA;
       const rows = parseCsv(rawText);
       processLongTableRows(rows);
       document.body.dataset.source = "fallback";
+      ecardDataState("loading","已顯示備援資料，正在檢查最新資料…");
       if (emptyBanner) emptyBanner.classList.remove("is-visible");
       readHash();
       renderRegionChips();
       renderPeriodChips();
       renderApp();
+      hasValidData = true;
     } catch (err) {
       if (emptyBanner) {
         emptyBanner.textContent = "資料解析失敗，請稍後再試或重新整理。";
@@ -1444,9 +1468,13 @@ async function initData() {
         if (rows && rows.length > 500) {
           processLongTableRows(rows);
           document.body.dataset.source = "sheet";
+          if (emptyBanner) emptyBanner.classList.remove("is-visible");
           renderRegionChips();
           renderPeriodChips();
           renderApp();
+          hasValidData = true;
+          ecardDataState("ok","最新人口資料已載入，請留意統計月份。");
+          return;
         }
       }
     } catch (sheetErr) {
@@ -1454,6 +1482,8 @@ async function initData() {
       document.body.dataset.source = "fallback";
     }
   }
+  if (hasValidData) ecardDataState("warn","正在顯示備援人口資料，未能確認線上最新版本。");
+  else ecardDataState("error","人口資料暫時無法載入，請重新整理後再試。");
 }
 
 // 頁面初次載入

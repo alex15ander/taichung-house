@@ -645,8 +645,10 @@
       display: none !important;
     }
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-price-check">
 
   <div class="page-container">
 
@@ -665,11 +667,15 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#buy">電子名片 / 買房</a><span aria-hidden="true">›</span><span aria-current="page">開價合不合理</span></nav>
       <div class="header-hero">
         <h1 class="page-title">開價合不合理</h1>
         <p class="page-subtitle">用近一年實價登錄，看你的開價大概落在什麼位置。</p>
       </div>
     </header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
     <!-- 使用說明（原文，不可改字） -->
     <section class="card instructions-card" aria-label="使用說明">
@@ -770,7 +776,7 @@
         <!-- 主按鈕與狀態 -->
         <div class="filter-actions">
           <button type="button" id="btn-submit-filter" class="btn-primary" disabled>查看可比成交</button>
-          <div id="data-status-text" class="status-indicator status-loading">資料載入中…</div>
+          <div role="status" aria-live="polite" id="data-status-text" class="status-indicator status-loading">資料載入中…</div>
         </div>
       </form>
     </section>
@@ -863,11 +869,11 @@
       </div>
 
       <div class="form-group">
-        <button type="button" id="btn-check-price" class="btn-primary">看看落在哪裡</button>
+        <p id="uxPriceInput" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p><button type="button" id="btn-check-price" class="btn-primary">看看落在哪裡</button>
       </div>
 
       <!-- 判斷結果卡 -->
-      <div id="verdict-result-card" class="verdict-card is-hidden">
+      <div id="verdict-result-card" class="verdict-card is-hidden"><p id="uxPriceResult" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
         <div class="verdict-header">
           <span id="verdict-title" class="verdict-title"></span>
         </div>
@@ -891,7 +897,7 @@
     </section>
 
     <!-- 最接近的約 5 筆 -->
-    <section id="closest-comps-section" class="card is-hidden" aria-label="最接近的成交">
+    <section id="closest-comps-section" class="card is-hidden" aria-label="最接近的成交"><p id="uxPriceClosest" class="ecard-stale-warning" role="status" aria-live="polite" hidden></p>
       <h2 class="card-title">最接近的成交</h2>
 
       <div class="table-scroll-container">
@@ -1075,7 +1081,7 @@
         }
 
         // 檢核 JSON 格式
-        if (!raw || !Array.isArray(raw.rows)) {
+        if (!raw || !Array.isArray(raw.rows) || !raw.rows.length) {
           dataStatusText.textContent = '資料格式不正確，請稍後再試。';
           dataStatusText.className = 'status-indicator status-error';
           dataStatusText.classList.remove('is-hidden');
@@ -1085,7 +1091,8 @@
 
         // 資料成功載入
         compsData = raw;
-        dataStatusText.classList.add('is-hidden');
+        dataStatusText.textContent = '成交資料已載入，請設定條件開始比較。';
+        dataStatusText.className = 'status-indicator status-ready';
         btnSubmitFilter.disabled = false;
 
         // 更新頁尾資訊
@@ -1275,6 +1282,23 @@
         closestCompsSection.classList.add('is-hidden');
       }
 
+function uxNotice(ids, msg) {
+      ids.forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.hidden=!msg;}});
+    }
+
+      function uxPriceWarn(invalid) {
+        var hasResult=!verdictResultCard.classList.contains("is-hidden");
+        var text=invalid ? (hasResult?"輸入無效，以下為上次有效比較；請修正後重算。":"輸入無效，請修正後重新比較。") :
+          (hasResult?"條件已變更，以下為上次有效比較；請重新比較。":"");
+        uxNotice(["uxPriceInput","uxPriceResult","uxPriceClosest"],text);
+      }
+      [inputTotalPrice,inputTotalPing,inputUnitPrice].forEach(function(el){
+        el.addEventListener("input",function(){uxPriceWarn(false);});
+      });
+      [modeTotalRadio,modeUnitRadio].forEach(function(el){
+        el.addEventListener("change",function(){uxNotice(["uxPriceInput","uxPriceResult","uxPriceClosest"],"");});
+      });
+
       // 10. 開價判斷與最接近成交查詢
       function handleCheckPrice() {
         if (!currentStats || currentStats.count < 5) return;
@@ -1287,10 +1311,12 @@
           const ping = parseFloat(inputTotalPing.value);
           if (isNaN(total) || total <= 0) {
             inputTotalPrice.focus();
+            uxPriceWarn(true);
             return;
           }
           if (isNaN(ping) || ping <= 0) {
             inputTotalPing.focus();
+            uxPriceWarn(true);
             return;
           }
           askUnitPrice = total / ping;
@@ -1299,12 +1325,14 @@
           const unit = parseFloat(inputUnitPrice.value);
           if (isNaN(unit) || unit <= 0) {
             inputUnitPrice.focus();
+            uxPriceWarn(true);
             return;
           }
           askUnitPrice = unit;
           userPing = null;
         }
 
+        uxNotice(["uxPriceInput","uxPriceResult","uxPriceClosest"],"");
         // 判斷規則（完整精度比較，顯示四捨五入到小數第 1 位）
         verdictResultCard.classList.remove('verdict-low', 'verdict-fair', 'verdict-high');
 

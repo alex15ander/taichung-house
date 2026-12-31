@@ -610,8 +610,10 @@
       color: var(--color-tertiary);
     }
   </style>
+<link rel="stylesheet" href="../assets/ecard-ux.css">
+<noscript><style>#themeToggle{display:none}</style></noscript>
 </head>
-<body>
+<body class="ecard-ux-districts">
   <div class="page-container">
     <!-- Header -->
     <header class="site-header">
@@ -628,11 +630,16 @@
           </button>
         </div>
       </nav>
+      <nav class="ecard-path" aria-label="目前位置"><a href="https://alex15ander.github.io/ecard/#buy">電子名片 / 買房</a><span aria-hidden="true">›</span><span aria-current="page">台中行政區速查</span></nav>
       <div class="header-hero">
         <h1 class="page-title">台中行政區速查</h1>
         <p class="page-subtitle">先認識這個區的人口、行情與建設。</p>
       </div>
-    </header>
+    <p class="ecard-load-status" id="ecardDataStatus" role="status" aria-live="polite" hidden data-state="loading">資料載入中…</p>
+</header>
+<script src="../assets/ecard-ux.js"></script>
+<script>window.ecardDataState=window.ecardDataState||function(){};</script>
+<noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
     <!-- District Chips -->
     <nav class="chips-bar-wrap" aria-label="選擇行政區">
@@ -1524,6 +1531,7 @@
         renderChips();
 
         // Load all datasets concurrently
+        ecardDataState("loading","正在讀取行政區、成交及人口資料…");
         await Promise.all([
           loadDistrictsJson(),
           loadCompsJson(),
@@ -1531,6 +1539,8 @@
         ]);
 
         renderDistrictCard();
+        const loaded = Number(!!rawDistrictsData?.districts?.length)+Number(!!rawCompsData?.rows?.length)+Number(!!rawPopulationData?.periods?.length);
+        ecardDataState(loaded===3?"ok":loaded?"warn":"error",loaded===3?"三項資料已載入，請留意各區資料期間。":loaded?"部分資料未載入，可使用現有資料。":"資料暫時無法載入，請重新整理後再試。");
       }
 
       init();
