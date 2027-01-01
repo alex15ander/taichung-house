@@ -33,6 +33,7 @@
 
   <!-- Official household registration data (bundled) -->
   <script src="data/summary.js"></script>
+  <script src="data/weekly.js"></script>
 
   <style>
     :root {
@@ -699,7 +700,7 @@
   <section class="disclosure-section" aria-label="資料來源與說明">
     <p>
       資料來源：<a href="https://www.ris.gov.tw/app/portal/346" target="_blank" rel="noopener noreferrer">內政部戶政司開放資料</a>（戶籍人口，村里戶數、單一年齡人口）。
-      資料年月：<span id="footer-cur-period">115/10</span>；最新資料月份：<span id="footer-latest-period">115/10</span>。
+      資料年月：<span id="footer-cur-period">115/10</span>；最新資料月份：<span id="footer-latest-period">115/10</span>。<br><span id="population-source-state" role="status">內建備援｜官方統計月份 115/10</span>。
       歷史資料只收錄民國 107 年起每年 12 月與最新月份。
     </p>
     <p>
@@ -717,13 +718,6 @@
 /**
  * 台灣人口統計網頁小程式核心邏輯
  */
-
-// Optional public spreadsheet; fallback data is used when unset.
-const SHEET_ID = "TODO";
-const GID = "TODO";
-const GOOGLE_SHEET_CSV_URL = (SHEET_ID !== "TODO" && GID !== "TODO")
-  ? `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${GID}`
-  : null;
 
 // 22 縣市清單
 const COUNTIES_22 = [
@@ -1458,30 +1452,27 @@ async function initData() {
     emptyBanner.classList.add("is-visible");
   }
 
-  // 2. 嘗試非同步讀取 Google 試算表公開 CSV（若成功則切換為 sheet）
-  if (GOOGLE_SHEET_CSV_URL) {
+  // 2. Verified public-only chunked snapshot; older/partial/bad data never overwrite backup.
+  if (hasValidData && window.HousePopulationWeekly) {
     try {
-      const res = await fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
-      if (res.ok) {
-        const text = await res.text();
-        const rows = parseCsv(text);
-        if (rows && rows.length > 500) {
-          processLongTableRows(rows);
-          document.body.dataset.source = "sheet";
-          if (emptyBanner) emptyBanner.classList.remove("is-visible");
-          renderRegionChips();
-          renderPeriodChips();
-          renderApp();
-          hasValidData = true;
-          ecardDataState("ok","最新人口資料已載入，請留意統計月份。");
-          return;
-        }
+      const oldLatest = LATEST_PERIOD;
+      const wasLatest = state.period === oldLatest;
+      const result = await window.HousePopulationWeekly.loadPopulationData(window.POPULATION_SUMMARY_DATA, oldLatest);
+      if (result.live) {
+        processLongTableRows(parseCsv(result.data.csv));
+        if (wasLatest) state.period = LATEST_PERIOD;
+        document.body.dataset.source = "sheet";
+        if (emptyBanner) emptyBanner.classList.remove("is-visible");
+        renderRegionChips();
+        renderPeriodChips();
+        renderApp();
+        ecardDataState("ok","週更資料已驗證｜官方統計月份 " + LATEST_PERIOD);
+        document.getElementById("population-source-state").textContent = "週更資料｜官方統計月份 " + LATEST_PERIOD;
+        return;
       }
-    } catch (sheetErr) {
-      // 保持備援狀態，不拋出未處理錯誤
-      document.body.dataset.source = "fallback";
-    }
+    } catch (err) { document.body.dataset.source = "fallback"; }
   }
+  document.getElementById("population-source-state").textContent = "內建備援｜官方統計月份 " + LATEST_PERIOD + "（未確認線上更新）";
   if (hasValidData) ecardDataState("warn","正在顯示備援人口資料，未能確認線上最新版本。");
   else ecardDataState("error","人口資料暫時無法載入，請重新整理後再試。");
 }

@@ -674,6 +674,7 @@
       </div>
     </header>
 <script src="../assets/ecard-ux.js"></script>
+<script src="../assets/weekly-data.js"></script>
 <script>window.ecardDataState=window.ecardDataState||function(){};</script>
 <noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
@@ -1040,58 +1041,12 @@
         }
       }
 
-      // 3. 抓取資料（主要 URL 失敗換備援 URL）
-      async function loadCompsData() {
-        btnSubmitFilter.disabled = true;
-        dataStatusText.textContent = '資料載入中…';
-        dataStatusText.className = 'status-indicator status-loading';
-        dataStatusText.classList.remove('is-hidden');
-
-        let raw = null;
-
-        // 嘗試主要來源
-        try {
-          const res = await fetch(PRIMARY_DATA_URL, { cache: 'no-cache' });
-          if (res.ok) {
-            raw = await res.json();
-          }
-        } catch (err) {
-          // 主要失敗，續試備援
-        }
-
-        // 主要失敗時嘗試備援來源
-        if (!raw) {
-          try {
-            const res = await fetch(BACKUP_DATA_URL, { cache: 'no-cache' });
-            if (res.ok) {
-              raw = await res.json();
-            }
-          } catch (err) {
-            // 備援也失敗
-          }
-        }
-
-        // 兩者皆失敗
-        if (!raw) {
-          dataStatusText.textContent = '資料暫時讀不到，請稍後再試。本頁不會用假設的成交數字代替。';
-          dataStatusText.className = 'status-indicator status-error';
-          dataStatusText.classList.remove('is-hidden');
-          btnSubmitFilter.disabled = true;
-          return;
-        }
-
-        // 檢核 JSON 格式
-        if (!raw || !Array.isArray(raw.rows) || !raw.rows.length) {
-          dataStatusText.textContent = '資料格式不正確，請稍後再試。';
-          dataStatusText.className = 'status-indicator status-error';
-          dataStatusText.classList.remove('is-hidden');
-          btnSubmitFilter.disabled = true;
-          return;
-        }
-
-        // 資料成功載入
-        compsData = raw;
-        dataStatusText.textContent = '成交資料已載入，請設定條件開始比較。';
+      function applyCompsPayload(payload, source) {
+        compsData = payload;
+        document.documentElement.dataset.source = source;
+        dataStatusText.textContent = source === 'weekly-sheet'
+          ? '最新週更成交資料已載入，請設定條件開始比較。'
+          : '成交資料已載入，請設定條件開始比較。';
         dataStatusText.className = 'status-indicator status-ready';
         btnSubmitFilter.disabled = false;
 
@@ -1100,6 +1055,67 @@
         if (compsData.window_end) footerWindowEnd.textContent = compsData.window_end;
         if (compsData.generated_at) {
           footerUpdatedDate.textContent = formatTaipeiDate(compsData.generated_at);
+        }
+      }
+
+      // 3. 抓取資料（先讀本機備援秒開，再由公開週更分頁 週更_comps 驗證並升級至最新版）
+      async function loadCompsData() {
+        btnSubmitFilter.disabled = true;
+        dataStatusText.textContent = '資料載入中…';
+        dataStatusText.className = 'status-indicator status-loading';
+        dataStatusText.classList.remove('is-hidden');
+
+        let localFallback = null;
+        const cacheBust = '?t=' + Date.now();
+
+        // 嘗試相對路徑與公開 JSON 作為基準備援
+        try {
+          const res = await fetch(BACKUP_DATA_URL + cacheBust, { cache: 'no-store' });
+          if (res.ok) {
+            const parsed = await res.json();
+            if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+              localFallback = parsed;
+            }
+          }
+        } catch (err) {}
+
+        if (!localFallback) {
+          try {
+            const res = await fetch(PRIMARY_DATA_URL + cacheBust, { cache: 'no-store' });
+            if (res.ok) {
+              const parsed = await res.json();
+              if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+                localFallback = parsed;
+              }
+            }
+          } catch (err) {}
+        }
+
+        // 有備援資料就先啟用畫面，不等遠端試算表
+        if (localFallback) {
+          applyCompsPayload(localFallback, 'fallback');
+        }
+
+        // 嘗試從公開 eCard 試算表 週更_comps 讀取並驗簽最新版（較舊或損壞會自動拒絕並保留備援）
+        if (window.ecardWeekly && typeof window.ecardWeekly.load === 'function') {
+          const weeklyRes = await window.ecardWeekly.load('comps', localFallback, { timeoutMs: 3500 });
+          if (weeklyRes && weeklyRes.live && weeklyRes.data) {
+            applyCompsPayload(weeklyRes.data, 'weekly-sheet');
+            // 若使用者已經查過條件，同步重算以保持數字一致
+            if (!summarySection.classList.contains('is-hidden') && districtSelect.value && typeSelect.value && ageSelect.value && pingSelect.value) {
+              filterComps();
+            }
+            return;
+          }
+        }
+
+        // 若本機與週更來源皆失敗
+        if (!compsData) {
+          dataStatusText.textContent = '資料暫時讀不到，請稍後再試。本頁不會用假設的成交數字代替。';
+          dataStatusText.className = 'status-indicator status-error';
+          dataStatusText.classList.remove('is-hidden');
+          btnSubmitFilter.disabled = true;
+          return;
         }
       }
 

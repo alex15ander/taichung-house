@@ -638,6 +638,8 @@
     <p class="ecard-load-status" id="ecardDataStatus" role="status" aria-live="polite" hidden data-state="loading">資料載入中…</p>
 </header>
 <script src="../assets/ecard-ux.js"></script>
+<script src="../assets/weekly-data.js"></script>
+<script src="../population/data/weekly.js"></script>
 <script>window.ecardDataState=window.ecardDataState||function(){};</script>
 <noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
@@ -898,15 +900,16 @@
         renderDistrictCard();
       }
 
-      // Data Loaders
+      // Data Loaders（強制 no-store + 時間戳，確保資料庫更新即呈最新版）
       async function loadDistrictsJson() {
+        const cb = '?t=' + Date.now();
         const urls = [
-          'https://alex15ander.github.io/taichung-house/data/districts.json',
-          '../data/districts.json'
+          '../data/districts.json' + cb,
+          'https://alex15ander.github.io/taichung-house/data/districts.json' + cb
         ];
         for (const url of urls) {
           try {
-            const res = await fetch(url);
+            const res = await fetch(url, { cache: 'no-store' });
             if (res.ok) {
               rawDistrictsData = await res.json();
               return;
@@ -917,31 +920,49 @@
       }
 
       async function loadCompsJson() {
+        const cb = '?t=' + Date.now();
         const urls = [
-          'https://alex15ander.github.io/taichung-house/data/comps-12m.json',
-          '../data/comps-12m.json'
+          '../data/comps-12m.json' + cb,
+          'https://alex15ander.github.io/taichung-house/data/comps-12m.json' + cb
         ];
+        let localFallback = null;
         for (const url of urls) {
           try {
-            const res = await fetch(url);
+            const res = await fetch(url, { cache: 'no-store' });
             if (res.ok) {
-              rawCompsData = await res.json();
-              return;
+              const parsed = await res.json();
+              if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+                localFallback = parsed;
+                break;
+              }
             }
           } catch (e) {}
         }
-        rawCompsData = null;
+
+        // 與開價合不合理共用 週更_comps（ecard-v1 驗簽＋防降版），失敗則保留相對 JSON 備援
+        if (window.ecardWeekly && typeof window.ecardWeekly.load === 'function') {
+          const weeklyRes = await window.ecardWeekly.load('comps', localFallback, { timeoutMs: 3500 });
+          if (weeklyRes && weeklyRes.live && weeklyRes.data) {
+            rawCompsData = weeklyRes.data;
+            document.documentElement.dataset.compsSource = 'weekly-sheet';
+            return;
+          }
+        }
+
+        rawCompsData = localFallback;
+        document.documentElement.dataset.compsSource = localFallback ? 'fallback' : 'error';
       }
 
       async function loadPopulationData() {
+        const cb = '?t=' + Date.now();
         const urls = [
-          'https://alex15ander.github.io/taichung-house/population/data/summary.js',
-          '../population/data/summary.js'
+          '../population/data/summary.js' + cb,
+          'https://alex15ander.github.io/taichung-house/population/data/summary.js' + cb
         ];
         let csvText = '';
         for (const url of urls) {
           try {
-            const res = await fetch(url);
+            const res = await fetch(url, { cache: 'no-store' });
             if (res.ok) {
               const text = await res.text();
               const firstQuote = text.indexOf('"');
@@ -979,6 +1000,20 @@
         if (!csvText) {
           rawPopulationData = null;
           return;
+        }
+
+        // The fallback CSV already located by the existing loader is passed in.
+        if (window.HousePopulationWeekly) {
+          try {
+            const months = csvText.trim().split(/\r?\n/).slice(1).map(line => line.split(',')[0]);
+            const floor = months.sort((a, b) => Number(a.replace('/', '')) - Number(b.replace('/', ''))).at(-1);
+            const result = await window.HousePopulationWeekly.loadPopulationData(csvText, floor);
+            csvText = result.data.csv.replace(/\r\n/g, '\n');
+            document.body.dataset.populationSource = result.live ? 'sheet' : 'fallback';
+            document.body.dataset.populationPeriod = result.data.latest_period;
+          } catch (error) {
+            document.body.dataset.populationSource = 'fallback';
+          }
         }
 
         // Parse CSV
@@ -1133,7 +1168,10 @@
         const periods = rawPopulationData.periods;
         const latestPeriod = periods[periods.length - 1]; // e.g. "115/10"
         const [latestY, latestM] = latestPeriod.split('/').map(Number);
-        popMetaLine.textContent = `資料月份：${latestPeriod}`;
+        const popSourceLabel = document.body.dataset.populationSource === 'sheet'
+          ? '週更資料庫'
+          : '內建備援';
+        popMetaLine.textContent = `資料月份：${latestPeriod}（${popSourceLabel}）`;
 
         const data = rawPopulationData.data;
 

@@ -1,0 +1,41 @@
+{
+  "updated_at": "2027-01-01T23:02:53+08:00",
+  "latest_season": "115S4",
+  "summary_latest_month": "115/12",
+  "summary_rows": 60251,
+  "summary_total_clean": 481585,
+  "comps_window": [
+    "114/12",
+    "115/11"
+  ],
+  "comps_n": 11071,
+  "rent_window": [
+    "2025-11-21",
+    "2026-11-20"
+  ],
+  "rent_n_all": 17093,
+  "rent_n_ex_social": 5719,
+  "source_seasons_fetched": [
+    "114S3",
+    "114S4",
+    "115S1",
+    "115S2",
+    "115S3",
+    "115S4"
+  ],
+  "active_batches_fetched": [
+    "b_lvr_land_a.csv",
+    "b_lvr_land_c.csv"
+  ],
+  "summary_latest_complete_month": "115/10",
+  "summary_partial_months": [
+    {
+      "m": "115/11",
+      "c": 121
+    },
+    {
+      "m": "115/12",
+      "c": 2
+    }
+  ]
+}

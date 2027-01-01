@@ -1,0 +1,136 @@
+name: Weekly Taichung MOI Candidate Refresh
+
+on:
+  schedule:
+    # 每週五台灣時間 12:30（UTC 週五 04:30）產出經驗收之週更資料候選 artifact，不自動寫入遠端
+    - cron: "30 4 * * 5"
+  workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: "從 101S1 完整重算所有歷史季別（預設僅增量重算最近 6 季＋最新批次）"
+        required: false
+        default: false
+        type: boolean
+      allow_shrink:
+        description: "略過防縮水閘門（僅於查證官方更正後啟用）"
+        required: false
+        default: false
+        type: boolean
+      force_upload:
+        description: "即使來源與 repo 現版一致，仍產出並上傳 seed 候選 artifact"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: weekly-moi-candidate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository (read-only, no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache MOI season CSVs
+        uses: actions/cache@v4
+        with:
+          path: /tmp/moi_weekly_cache
+          key: moi-seasons-v1-${{ github.run_id }}
+          restore-keys: |
+            moi-seasons-v1-
+
+      - name: Run weekly MOI ETL & validation gates
+        id: etl
+        run: |
+          ARGS="--skip-if-unchanged"
+          if [ "${{ inputs.full_rebuild }}" = "true" ]; then
+            ARGS="$ARGS --full"
+          fi
+          if [ "${{ inputs.allow_shrink }}" = "true" ]; then
+            ARGS="$ARGS --allow-shrink"
+          fi
+          python3 tools/weekly_moi_refresh.py $ARGS
+          if git diff --quiet data/summary.json data/comps-12m.json data/rent-12m.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build & verify ecard-v1 seed candidate
+        id: seeds
+        if: steps.etl.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.force_upload)
+        run: |
+          python3 tools/build_weekly_seeds.py
+          python3 - <<'PY'
+          import base64, csv, hashlib, json
+          from pathlib import Path
+
+          manifest = json.loads(Path("staged/manifest.json").read_text(encoding="utf-8"))
+          assert manifest["schema"] == "ecard-v1"
+          ds_names = {e["dataset"] for e in manifest["datasets"]}
+          assert {"summary", "comps", "rent"}.issubset(ds_names), f"missing datasets: {ds_names}"
+
+          for entry in manifest["datasets"]:
+              name = entry["dataset"]
+              csv_path = Path(entry["seed_csv"])
+              with csv_path.open("r", encoding="ascii", newline="") as f:
+                  rows = [r[0] for r in csv.reader(f) if r]
+              h = rows[0].split(":")
+              assert len(h) == 7 and h[0] == "ecard-v1" and h[1] == name
+              chunks = rows[1:]
+              assert int(h[4]) == len(chunks) <= 2000
+              b64_parts = []
+              for i, cell in enumerate(chunks, start=1):
+                  prefix = f"{i:04d}:"
+                  assert cell.startswith(prefix) and len(cell) <= 20005
+                  b64_parts.append(cell[len(prefix):])
+              raw = base64.b64decode("".join(b64_parts), validate=True)
+              assert len(raw) == int(h[5]) <= 15_000_000
+              assert hashlib.sha256(raw).hexdigest() == h[3]
+              parsed = json.loads(raw.decode("utf-8"))
+              if name == "summary":
+                  assert parsed["total_clean"] == int(h[6])
+              elif name == "comps":
+                  assert parsed["n"] == len(parsed["rows"]) == int(h[6])
+              elif name == "rent":
+                  assert parsed["n_universe"]["all"] == int(h[6])
+              elif name == "housepop":
+                  assert len(parsed["csv"].strip().splitlines()) - 1 == int(h[6])
+              print(f"Verified roundtrip OK: {entry['tab_name']} ({h[2]}, {len(chunks)} chunks, {len(raw):,} bytes)")
+          PY
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified weekly candidate artifact
+        if: steps.seeds.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: taichung-house-weekly-candidate
+          path: |
+            staged/週更_summary.csv
+            staged/summary.json
+            staged/週更_comps.csv
+            staged/comps.json
+            staged/週更_rent.csv
+            staged/rent.json
+            staged/manifest.json
+            staged/README.md
+            data/refresh-meta.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Report idempotency skip
+        if: steps.seeds.outputs.ready != 'true'
+        run: echo "No source data changes detected; idempotency gate skipped artifact upload."

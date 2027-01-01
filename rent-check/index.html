@@ -845,6 +845,7 @@
       </div>
     </header>
 <script src="../assets/ecard-ux.js"></script>
+<script src="../assets/weekly-data.js"></script>
 <script>window.ecardDataState=window.ecardDataState||function(){};</script>
 <noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
 
@@ -1609,24 +1610,67 @@
 
       updateSocialUI();
 
-      fetch("../data/rent-12m.json")
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (!data || !data.stats || !data.stats.all || !data.stats.ex_social || !Object.keys(data.stats.all).length || !Object.keys(data.stats.ex_social).length) {
-            throw new Error("Invalid data structure");
+      function isValidRentPayload(data) {
+        return !!(data && data.stats && data.stats.all && data.stats.ex_social &&
+          Object.keys(data.stats.all).length && Object.keys(data.stats.ex_social).length);
+      }
+
+      function applyRentData(data, source, preserveSelection) {
+        var prevDist = elDistrictSelect.value;
+        var prevType = elRentalTypeSelect.value;
+        var prevRoad = elRoadSelect.value;
+        state.data = data;
+        document.documentElement.dataset.source = source;
+        initControlsFromData(data);
+        if (preserveSelection) {
+          if (prevDist && Array.from(elDistrictSelect.options).some(function (o) { return o.value === prevDist; })) {
+            elDistrictSelect.value = prevDist;
+            state.district = prevDist;
           }
-          state.data = data;
-          initControlsFromData(data);
-          elStatusCard.classList.remove("hidden");
-          elStatusCard.classList.add("is-ready");
-          elStatusCard.textContent = "租金資料已載入，請留意資料期間。";
-        })
-        .catch(function () {
+          if (prevType && Array.from(elRentalTypeSelect.options).some(function (o) { return o.value === prevType; })) {
+            elRentalTypeSelect.value = prevType;
+            state.rentalType = prevType;
+          }
+          populateRoadSelect();
+          if (prevRoad && Array.from(elRoadSelect.options).some(function (o) { return o.value === prevRoad; })) {
+            elRoadSelect.value = prevRoad;
+            state.road = prevRoad;
+          }
+          updateButtonAndValidation(false);
+        }
+        elStatusCard.classList.remove("hidden");
+        elStatusCard.classList.remove("is-error");
+        elStatusCard.classList.add("is-ready");
+        elStatusCard.textContent = source === "weekly-sheet"
+          ? "最新週更租金資料已載入，請留意資料期間。"
+          : "租金資料已載入，請留意資料期間。";
+      }
+
+      (async function loadRentDataset() {
+        var localFallback = null;
+        try {
+          var res = await fetch("../data/rent-12m.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            var parsed = await res.json();
+            if (isValidRentPayload(parsed)) {
+              localFallback = parsed;
+              applyRentData(parsed, "fallback", false);
+            }
+          }
+        } catch (e) {}
+
+        if (window.ecardWeekly && typeof window.ecardWeekly.load === "function") {
+          var weeklyRes = await window.ecardWeekly.load("rent", localFallback, { timeoutMs: 3500 });
+          if (weeklyRes && weeklyRes.live && isValidRentPayload(weeklyRes.data)) {
+            applyRentData(weeklyRes.data, "weekly-sheet", !!localFallback);
+            return;
+          }
+        }
+
+        if (!state.data) {
           showLoadError();
-        });
+        }
+      })();
     })();
   </script>
 

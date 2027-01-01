@@ -644,6 +644,7 @@
     <p class="ecard-load-status" id="ecardDataStatus" role="status" aria-live="polite" hidden data-state="loading">資料載入中…</p>
 </header>
 <script src="assets/ecard-ux.js"></script>
+<script src="assets/weekly-data.js"></script>
 <script>window.ecardDataState=window.ecardDataState||function(){};</script>
 <noscript><p class="ecard-path" style="margin:12px auto;max-width:720px;padding:0 16px">此工具需要 JavaScript 才能查詢或試算，請啟用後重新整理。</p></noscript>
   </div>
@@ -793,7 +794,7 @@
       資料來源：內政部不動產成交案件實際資訊，已排除特殊交易，以中位數彙總；僅供參考。
     </p>
     <p class="footer-note">
-      資料涵蓋期間：民國 <span id="footer-start-year">101</span> 年至 <span id="footer-season">最新已彙總季別</span>。
+      資料涵蓋期間：民國 <span id="footer-start-year">101</span> 年至 <span id="footer-season">最新已彙總季別</span>。<span id="footer-partial-note"></span>
     </p>
     <p class="footer-credit">
       翔買鶴厝
@@ -1488,12 +1489,25 @@ function dataRangeFrom(payload) {
   };
 }
 
+function formatPartialMonthsNote(payload) {
+  const pm = payload && Array.isArray(payload.partial_months) ? payload.partial_months : [];
+  if (!pm.length) return "";
+  const parts = pm.map(x => `${x.m}（僅 ${x.c} 筆）`).join("、");
+  const complete = payload.latest_complete_month ? `，最近完整月份為 ${payload.latest_complete_month}` : "";
+  return `（註：${parts}尚未完整揭露${complete}）`;
+}
+
 function applyFooter(payload) {
   const range = dataRangeFrom(payload);
   const startEl = document.getElementById("footer-start-year");
   const seasonEl = document.getElementById("footer-season");
+  const partialEl = document.getElementById("footer-partial-note");
   if (startEl && range.startYear) startEl.textContent = range.startYear;
-  if (seasonEl) seasonEl.textContent = (payload && payload.updated_season) || range.season || seasonEl.textContent;
+  if (seasonEl) {
+    const seasonLabel = (payload && payload.updated_season) || range.season || seasonEl.textContent;
+    seasonEl.textContent = range.maxYm ? `${seasonLabel}（至 ${range.maxYm}）` : seasonLabel;
+  }
+  if (partialEl) partialEl.textContent = formatPartialMonthsNote(payload);
 }
 
 function applyLoadedData(payload, source) {
@@ -1504,45 +1518,102 @@ function applyLoadedData(payload, source) {
   renderApp();
 }
 
-async function loadFallbackJson() {
-  const res = await fetch("data/summary.json", { cache: "no-store" });
+async function loadLiveSummaryJson() {
+  const res = await fetch("data/summary.json?t=" + Date.now(), { cache: "no-store" });
   if (!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
+  const payload = await res.json();
+  if (!payload || !payload.data) throw new Error("invalid summary.json");
+  return payload;
 }
 
-// 先畫備援資料（避免等 2 萬列試算表時畫面空白），成功讀到 Sheet 再替換成最新資料
+async function loadSheetSummary() {
+  const res = await fetch(SUMMARY_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const text = await res.text();
+  if (!text || /^\s*</.test(text)) throw new Error("sheet returned non-CSV");
+  return csvToSummary(parseCsv(text));
+}
+
+function payloadMaxYmVal(payload) {
+  const range = dataRangeFrom(payload);
+  return range && range.maxYm ? parseYm(range.maxYm) : -1;
+}
+
+function payloadTsMs(payload) {
+  if (!payload || !payload.generated_at) return -1;
+  const t = Date.parse(payload.generated_at);
+  return Number.isNaN(t) ? -1 : t;
+}
+
+function isNewerSummary(candidate, baseline) {
+  if (!candidate || !candidate.data) return false;
+  if (!baseline || !baseline.data) return true;
+  const cmp = payloadMaxYmVal(candidate) - payloadMaxYmVal(baseline);
+  if (cmp !== 0) return cmp > 0;
+  return payloadTsMs(candidate) > payloadTsMs(baseline);
+}
+
+// 先畫內建備援（避免白屏），再載入本機最新 JSON 作基準，並從公開週更分頁（週更_summary）取得驗證最新版；舊試算表僅作最後備援且絕不覆蓋較新資料
 async function loadData() {
   ecardDataState("loading","正在讀取行情與最新資料…");
+  let baseline = null;
+  let baselineSource = null;
+
   if (window.TAICHUNG_SUMMARY_DATA) {
     try {
       applyLoadedData(window.TAICHUNG_SUMMARY_DATA, "fallback");
-      ecardDataState("loading","已顯示備援資料，正在檢查最新資料…");
+      baseline = window.TAICHUNG_SUMMARY_DATA;
+      baselineSource = "fallback";
+      ecardDataState("loading","已顯示備援資料，正在檢查週更資料庫…");
     } catch (e) {
       console.warn("備援資料無法顯示：", e);
     }
   }
 
+  // 1. 先嘗試讀取同站相對 data/summary.json，與內建 summary.js 取較新版作為基準備援
   try {
-    const res = await fetch(SUMMARY_CSV_URL + "&t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const text = await res.text();
-    if (!text || /^\s*</.test(text)) throw new Error("sheet returned non-CSV");
-    const payload = csvToSummary(parseCsv(text));
-    applyLoadedData(payload, "sheet");
-    ecardDataState("ok","最新資料已載入，資料期間請見頁尾。");
-  } catch (err) {
-    console.warn("使用內建備援資料：", err);
-    if (!RAW_DATA) {
-      try {
-        applyLoadedData(await loadFallbackJson(), "fallback");
-      } catch (err2) {
-        console.error("無法載入行情資料：", err2);
-        ecardDataState("error","資料暫時無法載入，請重新整理後再試。");
-      }
-    } else if (!document.documentElement.dataset.source) {
-      document.documentElement.dataset.source = "fallback";
+    const localJson = await loadLiveSummaryJson();
+    if (isNewerSummary(localJson, baseline) || !baseline) {
+      baseline = localJson;
+      baselineSource = "local-json";
+      applyLoadedData(localJson, "local-json");
     }
-    if (RAW_DATA) ecardDataState("warn","正在顯示備援資料，未能確認線上最新版本，請留意頁尾統計期間。");
+  } catch (e) {
+    console.warn("略過相對 summary.json：", e);
+  }
+
+  // 2. 主來源：從公開 eCard Google Sheet 的 週更_summary 分頁（ecard-v1 base64+SHA256）讀取並驗證
+  if (window.ecardWeekly && typeof window.ecardWeekly.load === "function") {
+    const weeklyRes = await window.ecardWeekly.load("summary", baseline, { timeoutMs: 8000 });
+    if (weeklyRes && weeklyRes.live && weeklyRes.data) {
+      applyLoadedData(weeklyRes.data, "weekly-sheet");
+      const range = dataRangeFrom(weeklyRes.data);
+      const pm = Array.isArray(weeklyRes.data.partial_months) ? weeklyRes.data.partial_months : [];
+      const pmShort = pm.length ? `（${pm.map(x => x.m + "僅" + x.c + "筆尚未完整").join("、")}）` : "";
+      ecardDataState("ok", range && range.maxYm
+        ? `已載入週更官方實登資料，涵蓋至 ${range.maxYm}${pmShort}。`
+        : "已載入週更官方實登資料，資料期間請見頁尾。");
+      return;
+    }
+  }
+
+  // 3. 備援檢查：舊版試算表（僅當月份「嚴格較新」或無任何基準時才採用，絕不覆蓋較新資料）
+  try {
+    const sheetPayload = await loadSheetSummary();
+    if (!baseline || payloadMaxYmVal(sheetPayload) > payloadMaxYmVal(baseline)) {
+      applyLoadedData(sheetPayload, "sheet");
+      ecardDataState("ok", "最新資料已載入，資料期間請見頁尾。");
+      return;
+    }
+  } catch (err) {
+    console.warn("舊版試算表備援不可用：", err);
+  }
+
+  // 4. 維持本機／內建備援資料
+  if (baseline) {
+    ecardDataState("warn","正在顯示備援資料，未能確認雲端週更最新版本，請留意頁尾統計期間。");
+  } else {
+    ecardDataState("error","資料暫時無法載入，請重新整理後再試。");
   }
 }
 
