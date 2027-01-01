@@ -241,17 +241,19 @@
 <main class="wrap view" id="view-simple" role="tabpanel" aria-labelledby="tab-simple">
 <section class="card">
   <div class="s-q">
-    <div><label for="s_rent">每月租金（每間）</label><input id="s_rent" type="number" inputmode="numeric" value="12000" min="0"></div>
-    <div><label for="s_units">幾間（戶／門牌）</label><input id="s_units" type="number" inputmode="numeric" value="1" min="0"></div>
-    <div><label for="s_months">一年租幾個月</label><input id="s_months" type="number" inputmode="numeric" value="12" min="0" max="12"></div>
+    <div><label for="s_rent">每個門牌的月租合計</label><input id="s_rent" type="number" inputmode="numeric" value="12000" min="0" aria-describedby="s_addressHint s_inputError"></div>
+    <div><label for="s_units">出租門牌數（非套房數）</label><input id="s_units" type="number" inputmode="numeric" value="1" min="0" aria-describedby="s_addressHint s_inputError"></div>
+    <div><label for="s_months">一年租幾個月</label><input id="s_months" type="number" inputmode="numeric" value="12" min="0" max="12" aria-describedby="s_inputError"></div>
     <div><label for="s_rate">你的綜所稅級距</label><select id="s_rate"><option value="0.05" selected>5%</option><option value="0.12">12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
   </div>
+  <p class="s-hint" id="s_addressHint">同一門牌三間套房各 12,000 元：請填 <strong>36,000 元、1 個門牌</strong>，不是 12,000 元、3 個門牌。不同門牌租金不同，請分開試算再按實際資格核對。公益出租免稅每門牌每月最多 15,000 元，並非每套房各一份。<a href="https://thd.taichung.gov.tw/media/1088414/%E5%85%AC%E7%9B%8A%E5%87%BA%E7%A7%9F%E4%BA%BA%E5%95%8F%E8%88%87%E7%AD%941120920.pdf" target="_blank" rel="noopener noreferrer">市府問答第 3、4 題</a>。</p>
+  <p class="warn" id="s_inputError" role="status" aria-live="polite" hidden></p>
   <p class="s-hint" id="s_rateHint"></p>
 </section>
 <section class="s-cards" id="s_cards"></section>
 <section class="card">
   <p class="warn" style="margin:0">⚠️ <strong>簡易估算</strong>：用你選的級距直接乘，<strong>未含房屋稅、地價稅、押金、補充保費</strong>；租金加進去後若跨到下一級距，實際稅額會略高。精算請看詳細版。</p>
-  <p style="margin:10px 0 0;font-size:15px">📌 <strong>資格提醒：</strong>公益出租人的租客必須是領租金補貼的人；社宅包租代管必須整戶（整個門牌）出租、不能分租，一個門牌隔成多間的隔套進不去。</p>
+  <p style="margin:10px 0 0;font-size:15px">📌 <strong>資格提醒：</strong>公益出租試算假設出租期間均符合並經認定，免稅按門牌而非租約數。社宅欄僅為符合資格的假設比較；該方案須整門牌出租，同門牌隔套分租不適用；不可作為核准或減稅承諾。</p>
   <button type="button" class="s-btn" id="s_toDetail">用相同數字看詳細版 →</button>
   <p class="note" style="margin-top:12px">依據：住宅法§15、§23、所得稅法、財政部 115 年度級距公告等，<a href="#sources" id="s_srcLink">看詳細版的官方來源</a>。本頁僅供試算，實際以稅捐機關核定為準。</p>
 </section>
@@ -296,9 +298,9 @@
     <div class="field"><label for="year">適用年度</label>
       <select id="year"><option value="115" selected>115年度（2026 年租金，2027/5 申報）</option><option value="114">114年度（2025 年租金，2026/5 申報）</option></select>
       <details><summary>說明</summary>2026 年收的租金屬 115 年度所得，2027 年 5 月申報，適用財政部 114/11/27 公告的 115 年度級距與免稅額 <a href="#S8">S8</a>。</details></div>
-    <div class="field"><label for="rent">每戶月租金（一般房東）<span class="unit">元／月</span></label><input id="rent" type="number" inputmode="numeric" value="12000" min="0">
+    <div class="field"><label for="rent">每個門牌月租合計（一般房東）<span class="unit">元／月</span></label><input id="rent" type="number" inputmode="numeric" value="12000" min="0">
       <details><summary>說明</summary>以「一屋（一個門牌）」為單位。免稅額是「每屋每月」計，若一個門牌隔成多間套房，整個門牌只有一份免稅額。</details></div>
-    <div class="field"><label for="units">戶數（門牌數）<span class="unit">戶</span></label><input id="units" type="number" inputmode="numeric" value="1" min="0"></div>
+    <div class="field"><label for="units">出租門牌數（非套房數）<span class="unit">門牌</span></label><input id="units" type="number" inputmode="numeric" value="1" min="0"></div>
     <div class="field"><label for="months">全年出租月數<span class="unit">月</span></label><input id="months" type="number" inputmode="numeric" value="12" min="0" max="12"></div>
     <div class="field"><label for="rentCharity">公益出租人月租金（空白＝同上）</label><input id="rentCharity" type="number" inputmode="numeric" placeholder="同一般房東">
       <details><summary>說明</summary>補貼戶租客能負擔的租金可能較低，可另填比較。</details></div>
@@ -804,8 +806,8 @@ var TaxEngine = (function () {
   var R = TaxEngine.R, Y = TaxEngine.YEARS["115"];
   var HOW = {
     general: "租金扣掉 " + R.generalExpenseRate * 100 + "% 費用，剩下 " + Math.round((1 - R.generalExpenseRate) * 100) + "% 算所得，再乘你的稅率。",
-    charity: "每間每月前 " + fm(R.charityExempt) + " 元免稅，超過的部分扣 " + R.charityExpenseRate * 100 + "% 費用，剩下的算所得再乘稅率。",
-    social: "每間每月前 " + fm(R.socialExempt) + " 元免稅，超過的部分扣 " + R.socialExpenseRate * 100 + "% 費用，剩下的算所得再乘稅率。"
+    charity: "每屋（門牌）每月前 " + fm(R.charityExempt) + " 元免稅，超過的部分扣 " + R.charityExpenseRate * 100 + "% 費用，剩下的算所得再乘稅率。",
+    social: "每屋（門牌）每月前 " + fm(R.socialExempt) + " 元免稅，超過的部分扣 " + R.socialExpenseRate * 100 + "% 費用，剩下的算所得再乘稅率。"
   };
   var NAMES = { general: "一般房東", charity: "公益出租人", social: "社宅包租代管" };
   // 級距說明（115 年度）
@@ -814,6 +816,25 @@ var TaxEngine = (function () {
   $("s_rateHint").innerHTML = "不知道選哪個？看去年報稅單上的「綜合所得淨額」（已扣完免稅額、扣除額）：" + parts.join("、") + "（115 年度級距）。";
   function renderSimple() {
     var inp = { rent: $("s_rent").value, units: $("s_units").value, months: $("s_months").value, rate: $("s_rate").value };
+    var fields = [
+      { id: "s_rent", label: "每門牌月租合計", max: Infinity, integer: false },
+      { id: "s_units", label: "出租門牌數", max: Infinity, integer: true },
+      { id: "s_months", label: "全年出租月數", max: 12, integer: true }
+    ];
+    var errors = [];
+    fields.forEach(function(f) {
+      var e = $(f.id), n = Number(e.value), ok = e.value.trim() !== "" && Number.isFinite(n) && n >= 0 && n <= f.max && (!f.integer || Number.isInteger(n));
+      e.setAttribute("aria-invalid", String(!ok));
+      if (!ok) errors.push(f.label + (f.id === "s_months" ? "須為 0–12 的整數" : (f.integer ? "須為 0 以上整數" : "須為 0 以上數值")));
+    });
+    var err = $("s_inputError");
+    err.hidden = errors.length === 0;
+    err.textContent = errors.length ? errors.join("；") + "。請修正後再試算。" : "";
+    $("s_toDetail").disabled = errors.length > 0;
+    if (errors.length) {
+      $("s_cards").innerHTML = "";
+      return;
+    }
     var o = TaxEngine.simple(inp), h = "";
     ["general", "charity", "social"].forEach(function (t) {
       var x = o[t], cls = { general: "", charity: "c", social: "s" }[t];
@@ -822,7 +843,9 @@ var TaxEngine = (function () {
         + "<div><span>要報稅的租賃所得</span><b>" + fm(x.rentalIncome) + " 元</b></div></div>"
         + "<div class='s-tax'><div class='t'>大約要多繳所得稅</div><div class='v num' data-tax='" + x.tax + "'>" + fm(x.tax) + " 元</div></div>"
         + "<div class='s-save'>" + (t === "general" ? "（比較基準）" : (x.saving > 0 ? "比一般房東省 <span class='pos'>" + fm(x.saving) + " 元</span>" : "與一般房東相同")) + "</div>"
-        + "<p class='s-how'>" + HOW[t] + "</p></article>";
+        + "<p class='s-how'>" + HOW[t] + "</p>" +
+        (t === "charity" ? "<p class='note'>僅估算符合公益出租資格期間；同一門牌共用一份免稅額。</p>" :
+          t === "social" ? "<p class='warn'>資格未核實：同門牌隔套分租不適用此方案。此數字僅供符合資格的整戶出租比較。</p>" : "") + "</article>";
     });
     $("s_cards").innerHTML = h;
   }
@@ -853,6 +876,7 @@ var TaxEngine = (function () {
 
   // 帶相同數字到詳細版
   $("s_toDetail").addEventListener("click", function () {
+    if ($("s_toDetail").disabled) return;
     function set(id, v) { var el = $(id); el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }
     set("year", "115"); set("rent", $("s_rent").value); set("units", $("s_units").value); set("months", $("s_months").value);
     set("rentCharity", ""); set("rentSocial", ""); set("expenseMode", "std");
@@ -863,7 +887,7 @@ var TaxEngine = (function () {
       set("otherNet", lo || 1);
     }
     show("detail"); setUrl("detail");
-    var n = $("prefillNote"); if (n) n.textContent = "已帶入簡易版的租金、間數、月數；「其他綜合所得淨額」暫填 " + fm(Number($("otherNet").value)) + "（" + Math.round(rate * 100) + "% 級距起點），請改成你的實際數字。";
+    var n = $("prefillNote"); if (n) n.textContent = "已帶入簡易版的每門牌月租合計、出租門牌數、月數；「其他綜合所得淨額」暫填 " + fm(Number($("otherNet").value)) + "（簡易版所選 " + Math.round(rate * 100) + "% 級距），請改成你的實際數字。";
     $("inputs").scrollIntoView();
   });
 })();
